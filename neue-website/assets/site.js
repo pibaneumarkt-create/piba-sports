@@ -4,3 +4,6 @@ if(b){b.addEventListener('click',function(){var o=m.classList.toggle('open');b.s
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
 document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
 })();
+document.querySelectorAll('.video[data-yt]').forEach(function(v){var b=v.querySelector('.vplay');if(!b)return;
+ b.addEventListener('click',function(){var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+v.dataset.yt+'?autoplay=1&rel=0';
+ f.title='Pickleball-Regeln einfach erklärt';f.allow='accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;v.innerHTML='';v.appendChild(f)})});
