@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Baut die statische Piba-Sports-Website. Aufruf: python3 build.py"""
-import json, pathlib, html
+import re, json, pathlib, html
 OUT = pathlib.Path(__file__).parent
 
 # ───────── KONFIGURATION (hier pflegen) ─────────
@@ -358,6 +358,7 @@ for slug, t in (("impressum","Impressum"),("datenschutz","Datenschutzerklärung"
 
 for k, v in pages.items():
     p = OUT / ("index.html" if k == "index" else f"{k}/index.html")
+    v = re.sub(r"(\d) €", "\\1\u00a0€", v)  # Zahl und € nie trennen
     p.parent.mkdir(exist_ok=True); p.write_text(v, encoding="utf-8")
 
 urls = [k for k in pages if k not in ("impressum","datenschutz")]
