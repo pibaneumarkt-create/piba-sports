@@ -28,8 +28,8 @@ C = dict(
            ("NN Neumarkt","press-nn.jpg","https://www.nn.de/region/neumarkt/trendsportart-aus-den-usa-neumarkter-eroffnen-pickleball-platze-und-so-wird-gespielt-1.14300495"),
            ("Mittelbayerische","press-mittelbayerische.jpg",None)],
     # Turniere 2027 (name/date/info leer lassen, bis bekannt; url = Anmeldeseite)
-    tournaments=[dict(name="Volksfest Open", date="", info="", img="turnier-zuschauer", url="https://pickleball-tournament.de/de/tournament/d7994660-6f20-4157-b68f-cd81ab418343"),
-                 dict(name="Altstadtfest Open", date="", info="", img="gruppe-turnier", url="https://pickleball-tournament.de/de/tournament/a6b820eb-10c6-4142-bdce-066691e5a92a")],
+    tournaments=[dict(name="Altstadtfest Open", date="Juni 2027", info="", img="gruppe-turnier", url="https://pickleball-tournament.de/de/tournament/d7994660-6f20-4157-b68f-cd81ab418343"),
+                 dict(name="Volksfest Open", date="August 2027", info="", img="turnier-zuschauer", url="https://pickleball-tournament.de/de/tournament/a6b820eb-10c6-4142-bdce-066691e5a92a")],
     # Presseberichte (Titel aus der Adresse abgeleitet, bitte prüfen)
     articles=[("Joyn / Sat.1 Bayern","Bayern Sport: Pickleball in Neumarkt in der Oberpfalz","https://www.joyn.de/play/clip/bayernsport-pickleball-in-neumarkt-in-der-oberpfalz"),
               ("Heimatsport","Pickleball: Der US-Trendsport, der auch Agassi und Graf begeistert","https://www.heimatsport.de/sportmix/oberpfalz/mit-video-pickleball-das-ist-der-us-trendsport-der-auch-agassi-und-graf-begeistert-16140852"),
@@ -318,7 +318,7 @@ event_page("geburtstage",
 
 # ───── TURNIERE (eigene, ausgebaute Seite) ─────
 def tournaments_page():
-    T_FAQ=[("Wann sind die Turniere?","Die Volksfest Open und die Altstadtfest Open finden im nächsten Jahr bei uns statt. Datum, Format und Startgebühr stehen auf der jeweiligen Anmeldeseite."),
+    T_FAQ=[("Wann sind die Turniere?","Die Altstadtfest Open findet im Juni und die Volksfest Open im August statt. Genaue Termine, Format und Startgebühr stehen auf der jeweiligen Anmeldeseite."),
            ("Wie melde ich mich an?","Über die Buttons „Details & Anmeldung“. Die Anmeldung läuft über pickleball-tournament.de."),
            ("Kann ich allein teilnehmen?","Das hängt vom Turnierformat und steht bei der jeweiligen Ausschreibung."),
            ("Kann ich ein eigenes Turnier für Firma oder Verein veranstalten?","Ja, dafür gibt es unsere Firmenevents. Schreib uns deinen Wunschtermin.")]
