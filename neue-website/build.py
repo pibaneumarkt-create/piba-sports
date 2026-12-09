@@ -335,13 +335,13 @@ about = f"""<section class="page-hero"><div class="wrap split"><div><p class="cr
 <div class="cta-row"><a class="btn" href="/platz-buchen">Platz buchen</a><a class="btn ghost" href="/kontakt">Kontakt</a></div></div>
 {img("team-pokale",1350,1800,"Das Piba-Sports-Team und Turnierteilnehmer mit Pokalen auf den Courts in Neumarkt","aspect-ratio:4/5;object-fit:cover;object-position:center 30%")}</div></section>
 <div class="press"><div class="wrap"><small>Bekannt aus</small>{"".join(f"<b>{e(p)}</b>" for p in C['press'])}</div></div>
-<section><div class="wrap"><div class="stats"><div><b>April 2024</b><span>Eröffnung der Courts</span></div><div><b>700+</b><span>Spielerinnen &amp; Spieler aus ganz Deutschland</span></div><div><b>3</b><span>Outdoor-Courts</span></div><div><b>Rebound Ace</b><span>Profi-Belag</span></div></div></div></section>
+<section><div class="wrap"><div class="stats"><div><b>April 2024</b><span>Eröffnung der Courts</span></div><div><b>1.000+</b><span>Spielerinnen &amp; Spieler aus ganz Deutschland</span></div><div><b>3</b><span>Outdoor-Courts</span></div><div><b>Rebound Ace</b><span>Profi-Belag</span></div></div></div></section>
 <section style="padding-top:0"><div class="wrap split"><div class="prose"><h2>Die Idee: Indianapolis, Mai 2023</h2>
 <p>Im Mai 2023 sind wir – Moritz und Rene – für eine Marketing-Konferenz nach Indianapolis (USA) gereist. Was als Business-Trip begann, wurde zur Entdeckungsreise: Wir wurden eingeladen, Pickleball auszuprobieren – ein Sport, den dort scheinbar jeder kannte, von dem wir aber noch nie gehört hatten.</p>
 <p>Schon nach dem ersten Spiel war klar: Pickleball ist einfach genial. Schnell, spaßig, leicht zu lernen – und perfekt, um Menschen zusammenzubringen. Zurück in Neumarkt haben wir uns gefragt: Warum gibt’s das bei uns eigentlich noch nicht?</p>
 <h2>Vom Tennisplatz zu echten Courts</h2>
 <p>Kurzerhand haben wir auf dem alten Tennisplatz von Moritz’ Großeltern improvisierte Pickleball-Felder abgeklebt und Freunde eingeladen. Die Reaktion: Begeisterung pur. Für uns war das der Startschuss, Pickleball in Neumarkt groß zu machen.</p>
-<p>Heute stehen auf genau diesem Platz unsere professionellen Pickleball-Courts mit hochwertigem Rebound-Ace-Belag. Seit April 2024 haben über 700 Spielerinnen und Spieler aus ganz Deutschland bei uns gespielt – darunter auch einige der besten Pickleball-Spieler Europas.</p></div>
+<p>Heute stehen auf genau diesem Platz unsere professionellen Pickleball-Courts mit hochwertigem Rebound-Ace-Belag. Seit April 2024 haben über 1.000 Spielerinnen und Spieler aus ganz Deutschland bei uns gespielt – darunter auch einige der besten Pickleball-Spieler Europas.</p></div>
 {img("gruppe-abend",1800,1350,"Gruppenfoto nach dem Pickleball-Abend bei Piba Sports in Neumarkt")}</div></section>
 <section class="dark"><div class="wrap split"><div><p class="eyebrow">Unsere Vision</p><h2>Pickleball in Deutschland bekannter machen.</h2>
 <p class="lead">Wir wollen eine Community schaffen, die diesen Sport gemeinsam lebt. Ob Anfänger oder Profi – bei uns kann jeder Pickleball in Neumarkt spielen, trainieren und erleben. Die Reise hat gerade erst begonnen, und wir freuen uns, wenn du Teil davon wirst.</p>
@@ -349,7 +349,7 @@ about = f"""<section class="page-hero"><div class="wrap split"><div><p class="cr
 {img("luftbild-top",1791,1206,"Luftbild der drei Pickleball-Courts von Piba Sports in Neumarkt")}</div></section>
 <section><div class="wrap"><div class="head"><p class="eyebrow">Einblicke</p><h2>Turniere, Open Play, Abende</h2></div><div class="gallery">{img("sonnenuntergang",1350,1800,"Sonnenuntergang über den Courts von Piba Sports")}{img("turnier-zuschauer",1350,1800,"Zuschauer bei einem Turnier auf der Anlage")}{img("gruppe-turnier",1800,1350,"Teilnehmer eines Pickleball-Turniers in Neumarkt")}</div></div></section>"""
 pages["ueber-uns"] = layout("ueber-uns","Über uns – Wie Pickleball Neumarkt entstand | Piba Sports",
- "So entstand Pickleball Neumarkt: Von der Idee in Indianapolis zu 3 Outdoor-Courts mit Rebound-Ace-Belag. Über 700 Spieler seit April 2024. Bekannt aus Bayern 3, Sat.1, BR24, NN und Mittelbayerische.", about,[org_schema()])
+ "So entstand Pickleball Neumarkt: Von der Idee in Indianapolis zu 3 Outdoor-Courts mit Rebound-Ace-Belag. Über 1.000 Spieler seit April 2024. Bekannt aus Bayern 3, Sat.1, BR24, NN und Mittelbayerische.", about,[org_schema()])
 
 # ───────── REGIONSSEITEN (jeweils eigener Inhalt, nicht aus der Startseite verlinkt) ─────────
 def region(slug, town, nearby, h1, intro, why, faq, title, desc, photo):
