@@ -37,11 +37,11 @@ COURT_SVG = '''<svg viewBox="0 0 400 480" role="img" aria-label="Pickleball-Cour
 
 FAQ = [
  ("Was kostet Pickleball in Neumarkt?", f"Open Play kostet {C['price_open']} € pro Person (Schläger-Verleih inklusive). Ein kompletter Court kostet {C['price_court']} € pro Stunde für bis zu 4 Spieler. Für Firmenevents und die exklusive Buchung der gesamten Anlage erstellen wir ein individuelles Angebot."),
- ("Brauche ich eigene Ausrüstung?", "Nein. Schläger und Bälle kannst du bei uns leihen – beim Open Play ist das im Preis enthalten. Wir empfehlen Hallensportschuhe mit heller Sohle."),
+ ("Brauche ich eigene Ausrüstung?", "Nein. Schläger und Bälle kannst du bei uns leihen – beim Open Play ist das im Preis enthalten. Wir empfehlen Sportschuhe mit heller Sohle."),
  ("Was ist der Unterschied zwischen Open Play und Platzbuchung?", "Beim Open Play kommst du allein oder mit Freunden und spielst gemeinsam mit anderen Teilnehmern – ideal zum Einsteigen und Leute kennenlernen. Bei der Platzbuchung hast du den gesamten Court exklusiv für deine Gruppe."),
  ("Kann ich als kompletter Anfänger kommen?", "Unbedingt. Pickleball ist eine der einsteigerfreundlichsten Racketsportarten. Nach ca. 10 Minuten Einweisung spielst du mit – Anfänger sind bei jedem Open Play ausdrücklich willkommen."),
  ("Wie buche ich einen Platz?", "Online über unseren Buchungskalender (CircleSquare) oder in der CircleSquare-App. Dort siehst du alle freien Zeiten in Echtzeit."),
- ("Gibt es Parkplätze und wie komme ich hin?", f"Ja, kostenlose Parkplätze direkt an der Anlage ({ADDR}). Mit dem Auto über die A3, Ausfahrt Neumarkt. Vom Bahnhof Neumarkt (Oberpf.) sind es ca. 10 Minuten mit dem Fahrrad oder Taxi."),
+ ("Wo finde ich die Courts?", f"Unsere 3 Outdoor-Courts liegen in {ADDR}."),
  ("Kann ich Firmenevent, Geburtstag oder Teamausflug buchen?", "Ja. Wir vermieten die gesamte Anlage exklusiv – auf Wunsch mit Trainer und eigenem Barbetrieb. Schreib uns am besten mindestens eine Woche vorher."),
  ("Gibt es Gutscheine?", "Ja – Pickleball-Gutscheine sind ein perfektes Geschenk für Geburtstag, Weihnachten oder als Dankeschön fürs Team."),
 ]
@@ -82,7 +82,7 @@ def layout(path, title, desc, body, schema=None, noindex=False, dark_footer=True
 </main>
 <footer><div class="wrap"><div class="fgrid">
 <div><a class="logo" href="/" style="color:#fff"><i></i>piba<span style="font-weight:400">sports</span></a>
-<p style="color:#9a9a9a;margin-top:16px;max-width:300px;font-size:15px">Die Pickleball-Halle in Neumarkt in der Oberpfalz. Bekannt aus Bayern 3, Sat.1, BR24, NN &amp; Mittelbayerische.</p></div>
+<p style="color:#9a9a9a;margin-top:16px;max-width:300px;font-size:15px">Die Outdoor-Pickleball-Anlage in Neumarkt in der Oberpfalz. Bekannt aus Bayern 3, Sat.1, BR24, NN &amp; Mittelbayerische.</p></div>
 <div><h4>Spielen</h4><ul><li><a href="/platz-buchen">Platz buchen</a></li><li><a href="/platz-buchen#open-play">Open Play</a></li><li><a href="/pickleball-lernen">Pickleball lernen</a></li><li><a href="/firmenevents">Firmenevents</a></li></ul></div>
 <div><h4>Piba</h4><ul><li><a href="{C['gutschein_url']}">Gutschein</a></li><li><a href="/kontakt">Kontakt &amp; Anfahrt</a></li><li><a href="{C['app_store']}" rel="noopener">CircleSquare App</a></li>{f'<li><a href="{C["instagram"]}" rel="noopener">Instagram</a></li>' if C['instagram'] else ''}</ul></div>
 <div><h4>Besuch uns</h4><p style="color:#e5e5e5;font-size:15px">{C['street']}<br>{C['zip']} {C['city']}<br><br><a href="mailto:{C['email']}">{C['email']}</a>{('<br>'+C['phone']) if C['phone'] else ''}</p></div>
@@ -96,14 +96,14 @@ BOOK_JS = f'''<script src="https://circlesquare.app/ext-scripts/embed.js" type="
 
 def org_schema():
     return {"@context":"https://schema.org","@type":"SportsActivityLocation","@id":C["domain"]+"/#club","name":"Piba Sports – Pickleball Neumarkt",
-     "description":"Pickleball-Halle in Neumarkt in der Oberpfalz mit 3 Profi-Courts: Open Play, Platzbuchung, Firmenevents, Gutscheine.",
+     "description":"Outdoor-Pickleball-Anlage in Neumarkt in der Oberpfalz mit 3 Courts: Open Play, Platzbuchung, Firmenevents, Gutscheine.",
      "url":C["domain"],"image":C["domain"]+"/assets/og-image.jpg","email":C["email"],**({"telephone":C["phone"]} if C["phone"] else {}),
      "sport":"Pickleball","priceRange":"€€","currenciesAccepted":"EUR","areaServed":["Neumarkt in der Oberpfalz","Nürnberg","Regensburg","Amberg","Altdorf"],
      "address":{"@type":"PostalAddress","streetAddress":C["street"],"postalCode":C["zip"],"addressLocality":"Neumarkt in der Oberpfalz","addressRegion":"Bayern","addressCountry":"DE"},
      "geo":{"@type":"GeoCoordinates","latitude":49.2816,"longitude":11.4613},
      "openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"09:00","closes":"22:00"},
         {"@type":"OpeningHoursSpecification","dayOfWeek":["Saturday","Sunday"],"opens":"09:00","closes":"21:00"}],
-     "amenityFeature":[{"@type":"LocationFeatureSpecification","name":"Kostenloser Parkplatz","value":True},{"@type":"LocationFeatureSpecification","name":"Schläger-Verleih","value":True}]}
+     "amenityFeature":[{"@type":"LocationFeatureSpecification","name":"Schläger-Verleih","value":True}]}
 
 def faq_schema():
     return {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in FAQ]}
@@ -133,18 +133,18 @@ def cards(book_link="/platz-buchen"):
 pages = {}
 
 # ───────── STARTSEITE ─────────
-feats = [("🏓","3 Profi-Courts","Rebound-Ace-Belag in Turnierqualität – gelenkschonend und griffig."),("🎽","Equipment inklusive","Schläger und Bälle leihen. Du brauchst nur Sportschuhe."),
- ("👋","Anfänger willkommen","10 Minuten Einweisung, dann spielst du mit. Garantiert."),("🅿️","Kostenlos parken","Direkt vor der Anlage – ohne Parkhaus, ohne Stress."),
+feats = [("🏓","3 Outdoor-Courts","Rebound-Ace-Belag – griffig, gelenkschonend und für Pickleball gemacht."),("🎽","Equipment inklusive","Schläger und Bälle leihen. Du brauchst nur Sportschuhe."),
+ ("👋","Anfänger willkommen","10 Minuten Einweisung, dann spielst du mit. Garantiert."),
  ("📅","Echtzeit-Buchung","Freie Zeiten online oder in der CircleSquare-App sehen."),("🎉","Events &amp; Firmen","Teamevent, Geburtstag oder Vereinsausflug – exklusiv bei uns.")]
-steps = [("Termin wählen","Open Play oder eigenen Court im Online-Kalender buchen."),("Vorbeikommen",f"{ADDR} – kostenlose Parkplätze direkt vor der Halle."),
+steps = [("Termin wählen","Open Play oder eigenen Court im Online-Kalender buchen."),("Vorbeikommen",f"Zu unseren Outdoor-Courts: {ADDR}."),
  ("Schläger holen","Leih-Equipment ist bei jedem Open Play inklusive."),("Losspielen","Kurze Einweisung, und das erste Match läuft.")]
 home = f'''
 <section class="hero"><div class="wrap"><div>
 <p class="eyebrow">Pickleball Neumarkt · Oberpfalz</p>
 <h1>Pickleball spielen in <em>Neumarkt.</em></h1>
-<p class="lead">3 Profi-Courts, Leih-Equipment und eine Community, die jeden Anfänger willkommen heißt. Open Play ab {C['price_open']} €, ganzer Court ab {C['price_court']} € pro Stunde.</p>
+<p class="lead">3 Outdoor-Courts, Leih-Equipment und eine Community, die jeden Anfänger willkommen heißt. Open Play ab {C['price_open']} €, ganzer Court ab {C['price_court']} € pro Stunde.</p>
 <div class="cta-row"><a class="btn" href="/platz-buchen">Platz buchen</a><a class="btn ghost" href="/platz-buchen#open-play">Open Play entdecken</a><a class="btn lime" href="{C['gutschein_url']}">🎁 Gutschein</a></div>
-<div class="pills"><span>📍 Neumarkt i. d. Opf.</span><span>🅿️ Kostenlos parken</span><span>🎽 Verleih inklusive</span><span>{e(C['booking_open_text']) if not C['booking_open'] else '✅ Jetzt buchbar'}</span></div>
+<div class="pills"><span>📍 Neumarkt i. d. Opf.</span><span>☀️ Outdoor-Courts</span><span>🎽 Verleih inklusive</span><span>{e(C['booking_open_text']) if not C['booking_open'] else '✅ Jetzt buchbar'}</span></div>
 </div><div class="court" aria-hidden="false">{COURT_SVG}</div></div></section>
 
 <div class="press"><div class="wrap"><small>Bekannt aus</small>{"".join(f"<b>{e(p)}</b>" for p in C['press'])}</div></div>
@@ -166,12 +166,11 @@ home = f'''
 <p class="lead" style="margin-top:8px">Pickleball kombiniert Tennis, Badminton und Tischtennis – und ist in Minuten gelernt.</p>
 <ul style="list-style:none;margin-bottom:28px;display:grid;gap:10px"><li>🏓 <b>Aufschlag von unten</b>, diagonal ins gegnerische Feld</li><li>⚡ <b>Double-Bounce-Regel:</b> Der Ball muss nach Aufschlag und Return je einmal aufspringen</li><li>🚫 <b>Kitchen-Regel:</b> Kein Volley in der 2,13 m Zone am Netz</li></ul>
 <a class="btn" href="/pickleball-lernen">Alle Regeln &amp; Einsteigertipps</a></div>
-<div class="photo-slot" role="img" aria-label="Pickleball-Spieler bei Piba Sports in Neumarkt" style="background-image:url(/assets/images/halle.jpg);display:flex;align-items:center;justify-content:center;color:#999;font-size:14px;text-align:center;padding:20px">Platz für dein Foto:<br>assets/images/halle.jpg</div></div></section>
+<div class="photo-slot" role="img" aria-label="Pickleball-Spieler bei Piba Sports in Neumarkt" style="background-image:url(/assets/images/courts.jpg);display:flex;align-items:center;justify-content:center;color:#999;font-size:14px;text-align:center;padding:20px">Platz für dein Foto:<br>assets/images/courts.jpg</div></div></section>
 
 <section class="dark" id="anfahrt"><div class="wrap"><div class="head"><p class="eyebrow">Wann &amp; wo</p><h2>Öffnungszeiten &amp; Anfahrt</h2></div>
 <div class="grid2"><div class="feat"><h3 style="margin-bottom:12px">Öffnungszeiten</h3><ul class="hours" style="color:#fff">{"".join(f'<li style="border-color:#2a2a2a"><span>{a}</span><b>{b}</b></li>' for a,b in HOURS)}</ul><p style="margin-top:14px;font-size:14px;color:#9a9a9a">Open-Play-Termine variieren – aktuelle Zeiten im Buchungskalender.</p></div>
-<div class="feat info"><h3 style="margin-bottom:16px">So findest du uns</h3><p><strong>Adresse</strong>{C['street']}, {C['zip']} {C['city']}</p><p><strong>Mit dem Auto</strong>A3, Ausfahrt Neumarkt · kostenlose Parkplätze an der Anlage</p><p><strong>Mit der Bahn</strong>Bahnhof Neumarkt (Oberpf.) · ca. 10 Min per Rad oder Taxi</p><p><strong>Entfernungen</strong>Nürnberg ~30 Min · Regensburg ~45 Min · Fürth ~40 Min · Altdorf ~15 Min</p>
-<a class="btn lime sm" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query={e(ADDR.replace(' ','+'))}">Route planen</a></div></div></div></section>
+<div class="feat info"><h3 style="margin-bottom:16px">So findest du uns</h3><p><strong>Adresse</strong>{C['street']}, {C['zip']} {C['city']}</p><a class="btn lime sm" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query={e(ADDR.replace(' ','+'))}">Route planen</a></div></div></div></section>
 
 <section id="faq"><div class="wrap" style="max-width:860px"><div class="head"><p class="eyebrow">FAQ</p><h2>Häufige Fragen zu Pickleball in Neumarkt</h2></div>{faq_html()}</div></section>
 
@@ -190,7 +189,7 @@ book = f'''<section class="page-hero"><div class="wrap"><p class="crumbs"><a hre
 <div class="booking-box"><div id="circlesquare-events"></div></div></div></section>
 <section class="dark"><div class="wrap" style="max-width:860px"><div class="head"><h2>Fragen zur Buchung</h2></div><div class="faqdark">{faq_html().replace("<details>","<details style='border-color:#2a2a2a'>").replace("<p>","<p style='color:#b5b5b5'>")}</div></div></section>'''
 pages["platz-buchen"] = layout("platz-buchen", "Pickleball Platz buchen Neumarkt | Open Play & Court ab 20 € – Piba Sports",
-    f"Pickleball-Platz in Neumarkt online buchen: Open Play {C['price_open']} € pro Person, Court {C['price_court']} € pro Stunde. Echtzeit-Kalender, Schläger-Verleih, kostenlose Parkplätze.", book, [org_schema(), faq_schema()])
+    f"Pickleball-Platz in Neumarkt online buchen: Open Play {C['price_open']} € pro Person, Court {C['price_court']} € pro Stunde. Echtzeit-Kalender, Schläger-Verleih inklusive.", book, [org_schema(), faq_schema()])
 
 # ───────── GUTSCHEIN ─────────
 gs = f'''<section class="page-hero"><div class="wrap split"><div><p class="crumbs"><a href="/">Start</a> / Gutschein</p><h1>Pickleball verschenken in Neumarkt</h1>
@@ -211,7 +210,7 @@ learn = '''<section class="page-hero"><div class="wrap"><p class="crumbs"><a hre
 <section style="padding-top:0"><div class="wrap prose">
 <h2>Was ist Pickleball?</h2><p>Pickleball ist ein Racketsport aus einer Mischung von Tennis, Badminton und Tischtennis. Gespielt wird meist im Doppel auf einem Court so groß wie ein Badmintonfeld, mit einem Paddle und einem Lochball. Der Sport ist leicht zu lernen und macht schon im ersten Spiel Spaß – für Jung und Alt.</p>
 <h2>Die wichtigsten Regeln</h2><ul><li><b>Aufschlag:</b> unterhalb der Hüfte, diagonal ins gegnerische Aufschlagfeld.</li><li><b>Double-Bounce-Regel:</b> Aufschlag und Return müssen je einmal aufspringen, erst danach darf volley gespielt werden.</li><li><b>Kitchen-Regel:</b> In der Non-Volley-Zone (2,13 m vor dem Netz) darf nicht volley gespielt werden.</li><li><b>Punkte:</b> Nur das aufschlagende Team kann punkten. Gespielt wird bis 11, mit 2 Punkten Vorsprung.</li></ul>
-<h2>Was brauche ich?</h2><p>Nur Hallensportschuhe mit heller Sohle und bequeme Kleidung. Schläger und Bälle leihst du bei uns.</p>
+<h2>Was brauche ich?</h2><p>Nur Sportschuhe mit heller Sohle und bequeme Kleidung – bei Bedarf wetterfest. Schläger und Bälle leihst du bei uns.</p>
 <h2>Dein erster Besuch bei Piba Sports</h2><p>Buche ein Open Play, komm ein paar Minuten früher, hol dein Equipment und lass dir die Grundlagen zeigen. Nach ca. 10 Minuten stehst du auf dem Court.</p>
 <p style="margin-top:32px"><a class="btn" href="/platz-buchen#open-play">Open Play buchen</a></p></div></section>
 <section class="dark"><div class="wrap" style="max-width:860px"><div class="head"><h2>Häufige Anfängerfragen</h2></div>''' + faq_html().replace("<details>","<details style='border-color:#2a2a2a'>").replace("<p>","<p style='color:#b5b5b5'>") + '</div></section>'
@@ -234,10 +233,9 @@ pages["firmenevents"] = layout("firmenevents", "Firmenevent & Teamausflug Neumar
 # ───────── KONTAKT ─────────
 ct = f'''<section class="page-hero"><div class="wrap"><p class="crumbs"><a href="/">Start</a> / Kontakt</p><h1>Kontakt &amp; Anfahrt</h1></div></section>
 <section style="padding-top:0"><div class="wrap grid2"><div class="feat info"><h3 style="margin-bottom:16px">Piba Sports Neumarkt</h3><p><strong>Adresse</strong>{ADDR}</p><p><strong>E-Mail</strong><a href="mailto:{C['email']}">{C['email']}</a></p>{f'<p><strong>Telefon</strong>{C["phone"]}</p>' if C['phone'] else ''}
-<p><strong>Mit dem Auto</strong>A3, Ausfahrt Neumarkt · kostenlose Parkplätze</p><p><strong>Mit der Bahn</strong>Bahnhof Neumarkt (Oberpf.) · ca. 10 Min per Rad oder Taxi</p>
 <a class="btn sm" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query={e(ADDR.replace(' ','+'))}">Route in Google Maps</a></div>
 <div class="feat"><h3 style="margin-bottom:12px">Öffnungszeiten</h3><ul class="hours">{"".join(f"<li><span>{a}</span><b>{b}</b></li>" for a,b in HOURS)}</ul></div></div></section>'''
-pages["kontakt"] = layout("kontakt", "Kontakt & Anfahrt | Piba Sports Pickleball Neumarkt", f"Piba Sports, {ADDR}. Öffnungszeiten, Anfahrt mit Auto und Bahn, kostenlose Parkplätze, Kontakt.", ct, [org_schema()])
+pages["kontakt"] = layout("kontakt", "Kontakt & Anfahrt | Piba Sports Pickleball Neumarkt", f"Piba Sports, {ADDR}. Adresse, Öffnungszeiten, Kontakt.", ct, [org_schema()])
 
 # ───────── RECHTLICHES (Platzhalter!) ─────────
 for slug, t in (("impressum","Impressum"),("datenschutz","Datenschutzerklärung")):
