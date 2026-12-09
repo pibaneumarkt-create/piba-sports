@@ -27,6 +27,9 @@ C = dict(
            ("BR24","press-br24.jpg",None),
            ("NN Neumarkt","press-nn.jpg","https://www.nn.de/region/neumarkt/trendsportart-aus-den-usa-neumarkter-eroffnen-pickleball-platze-und-so-wird-gespielt-1.14300495"),
            ("Mittelbayerische","press-mittelbayerische.jpg",None)],
+    # Turniere 2027 (name/date/info leer lassen, bis bekannt; url = Anmeldeseite)
+    tournaments=[dict(name="", date="", info="", url="https://pickleball-tournament.de/de/tournament/d7994660-6f20-4157-b68f-cd81ab418343"),
+                 dict(name="", date="", info="", url="https://pickleball-tournament.de/de/tournament/a6b820eb-10c6-4142-bdce-066691e5a92a")],
     # Presseberichte (Titel aus der Adresse abgeleitet, bitte prüfen)
     articles=[("Joyn / Sat.1 Bayern","Bayern Sport: Pickleball in Neumarkt in der Oberpfalz","https://www.joyn.de/play/clip/bayernsport-pickleball-in-neumarkt-in-der-oberpfalz"),
               ("Heimatsport","Pickleball: Der US-Trendsport, der auch Agassi und Graf begeistert","https://www.heimatsport.de/sportmix/oberpfalz/mit-video-pickleball-das-ist-der-us-trendsport-der-auch-agassi-und-graf-begeistert-16140852"),
@@ -278,6 +281,15 @@ def mail(subject, body):
     from urllib.parse import quote
     return f"mailto:{C['email']}?subject={quote(subject)}&body={quote(body)}"
 
+def tournament_cards():
+    out=[]
+    for n,t in enumerate(C['tournaments'],1):
+        name=e(t['name']) if t['name'] else f"Turnier {n} · 2027"
+        date=f"<p><b>{e(t['date'])}</b></p>" if t['date'] else ""
+        info=f"<p>{e(t['info'])}</p>" if t['info'] else "<p>Datum, Format und Anmeldung findest du auf der Turnierseite.</p>"
+        out.append(f'<div class="feat"><div class="ic">🏆</div><h3>{name}</h3>{date}{info}<a class="btn lime" style="margin-top:18px" href="{e(t["url"])}" target="_blank" rel="noopener">Details &amp; Anmeldung ↗</a></div>')
+    return '<div class="head" style="margin-top:56px"><h2>Turniere 2027</h2></div><div class="grid3" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr))">'+"".join(out)+'</div>'
+
 def event_page(slug, title, desc, crumb, h1, lead, img, alt, cta, mailto, cards_, faq, extra=""):
     cards_html = "".join(f'<div class="feat"><div class="ic">{i}</div><h3>{t}</h3><p>{p}</p></div>' for i,t,p in cards_)
     faq_h = "".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q,a in faq)
@@ -311,12 +323,12 @@ event_page("turniere",
   "siegerehrung.jpg", "Siegerehrung bei einem Pickleball-Turnier von Piba Sports in Neumarkt", "Turnier-Infos anfragen",
   mail("Turnier-Infos Piba Sports","Hallo, ich interessiere mich für Turniere bei Piba Sports.\n\nName:\nSpielniveau:"),
   [("🏆","Für alle Level","Von lockeren Einsteiger-Turnieren bis zu starken Feldern. Das Format steht jeweils in der Ausschreibung."),
-   ("📅","Termine","Kommende Turniere stehen hier, sobald sie feststehen. Aktuell sind keine Termine eingetragen."),
-   ("📩","Anmeldung","Per E-Mail oder über die Buchung. Die Details nennen wir bei jedem Turnier.")],
-  [("Wann ist das nächste Turnier?","Sobald ein Termin feststeht, veröffentlichen wir ihn hier und bei der Buchung. Schreib uns gern, dann informieren wir dich."),
+   ("📅","Termine 2027","Zwei Turniere im nächsten Jahr. Datum und Format findest du direkt bei der Anmeldung."),
+   ("📩","Anmeldung","Du meldest dich direkt auf der Turnierseite bei pickleball-tournament.de an.")],
+  [("Wann sind die nächsten Turniere?","Im nächsten Jahr finden zwei Turniere bei uns statt. Datum und Details stehen auf der jeweiligen Turnierseite, die du über die Buttons oben erreichst."),
    ("Kann ich allein teilnehmen?","Das hängt vom Turnierformat. Bei der jeweiligen Ausschreibung steht, ob Einzel, Doppel oder Team gespielt wird."),
    ("Kann ich ein Turnier für meine Firma oder meinen Verein veranstalten?","Ja, dafür gibt es unsere Firmenevents. Schreib uns deinen Wunschtermin.")],
-  extra='<p class="notice" style="margin-top:32px"><b>Aktuell:</b> Termine folgen. Wir tragen sie hier ein, sobald sie feststehen.</p>')
+  extra=tournament_cards())
 
 event_page("feriencamps",
   "Pickleball Feriencamps für Kinder in Neumarkt | Piba Sports",
