@@ -28,8 +28,8 @@ C = dict(
            ("NN Neumarkt","press-nn.jpg","https://www.nn.de/region/neumarkt/trendsportart-aus-den-usa-neumarkter-eroffnen-pickleball-platze-und-so-wird-gespielt-1.14300495"),
            ("Mittelbayerische","press-mittelbayerische.jpg",None)],
     # Turniere 2027 (name/date/info leer lassen, bis bekannt; url = Anmeldeseite)
-    tournaments=[dict(name="", date="", info="", url="https://pickleball-tournament.de/de/tournament/d7994660-6f20-4157-b68f-cd81ab418343"),
-                 dict(name="", date="", info="", url="https://pickleball-tournament.de/de/tournament/a6b820eb-10c6-4142-bdce-066691e5a92a")],
+    tournaments=[dict(name="Volksfest Open", date="", info="", img="turnier-zuschauer", url="https://pickleball-tournament.de/de/tournament/d7994660-6f20-4157-b68f-cd81ab418343"),
+                 dict(name="Altstadtfest Open", date="", info="", img="gruppe-turnier", url="https://pickleball-tournament.de/de/tournament/a6b820eb-10c6-4142-bdce-066691e5a92a")],
     # Presseberichte (Titel aus der Adresse abgeleitet, bitte prüfen)
     articles=[("Joyn / Sat.1 Bayern","Bayern Sport: Pickleball in Neumarkt in der Oberpfalz","https://www.joyn.de/play/clip/bayernsport-pickleball-in-neumarkt-in-der-oberpfalz"),
               ("Heimatsport","Pickleball: Der US-Trendsport, der auch Agassi und Graf begeistert","https://www.heimatsport.de/sportmix/oberpfalz/mit-video-pickleball-das-ist-der-us-trendsport-der-auch-agassi-und-graf-begeistert-16140852"),
@@ -315,20 +315,41 @@ event_page("geburtstage",
    ("Brauchen wir Vorkenntnisse?","Nein. Pickleball ist leicht zu lernen, die wichtigsten Regeln erklären wir zu Beginn."),
    ("Wo findet die Feier statt?",f"Auf unseren Outdoor-Courts in Neumarkt, {ADDR}.")])
 
-event_page("turniere",
-  "Pickleball Turniere in Neumarkt | Termine & Anmeldung – Piba Sports",
-  "Pickleball-Turniere in Neumarkt in der Oberpfalz: Termine, Anmeldung und Infos zu den Turnieren von Piba Sports.",
-  "Turniere", "Pickleball-Turniere in Neumarkt",
-  "Auf unserer Anlage haben schon Spielerinnen und Spieler aus ganz Deutschland gespielt, darunter einige der besten Europas. Hier findest du kommende Turniere.",
-  "siegerehrung.jpg", "Siegerehrung bei einem Pickleball-Turnier von Piba Sports in Neumarkt", "Turnier-Infos anfragen",
-  mail("Turnier-Infos Piba Sports","Hallo, ich interessiere mich für Turniere bei Piba Sports.\n\nName:\nSpielniveau:"),
-  [("🏆","Für alle Level","Von lockeren Einsteiger-Turnieren bis zu starken Feldern. Das Format steht jeweils in der Ausschreibung."),
-   ("📅","Termine 2027","Zwei Turniere im nächsten Jahr. Datum und Format findest du direkt bei der Anmeldung."),
-   ("📩","Anmeldung","Du meldest dich direkt auf der Turnierseite bei pickleball-tournament.de an.")],
-  [("Wann sind die nächsten Turniere?","Im nächsten Jahr finden zwei Turniere bei uns statt. Datum und Details stehen auf der jeweiligen Turnierseite, die du über die Buttons oben erreichst."),
-   ("Kann ich allein teilnehmen?","Das hängt vom Turnierformat. Bei der jeweiligen Ausschreibung steht, ob Einzel, Doppel oder Team gespielt wird."),
-   ("Kann ich ein Turnier für meine Firma oder meinen Verein veranstalten?","Ja, dafür gibt es unsere Firmenevents. Schreib uns deinen Wunschtermin.")],
-  extra=tournament_cards())
+
+# ───── TURNIERE (eigene, ausgebaute Seite) ─────
+def tournaments_page():
+    T_FAQ=[("Wann sind die Turniere?","Die Volksfest Open und die Altstadtfest Open finden im nächsten Jahr bei uns statt. Datum, Format und Startgebühr stehen auf der jeweiligen Anmeldeseite."),
+           ("Wie melde ich mich an?","Über die Buttons „Details & Anmeldung“. Die Anmeldung läuft über pickleball-tournament.de."),
+           ("Kann ich allein teilnehmen?","Das hängt vom Turnierformat und steht bei der jeweiligen Ausschreibung."),
+           ("Kann ich ein eigenes Turnier für Firma oder Verein veranstalten?","Ja, dafür gibt es unsere Firmenevents. Schreib uns deinen Wunschtermin.")]
+    cards=""
+    for n,t in enumerate(C['tournaments'],1):
+        date=f'<p class="tdate">{e(t["date"])}</p>' if t['date'] else ''
+        info=e(t['info']) if t['info'] else 'Datum, Format und Startgebühr findest du auf der Anmeldeseite.'
+        cards+=f"""<article class="tcard reveal" style="--bg:url('/assets/images/{t['img']}.jpg')"><div class="tnum">0{n}</div><span class="ttag">2027 · Neumarkt</span>
+<h3>{e(t['name'])}</h3>{date}<p>{info}</p><a class="btn lime" href="{e(t['url'])}" target="_blank" rel="noopener">Details &amp; Anmeldung ↗</a></article>"""
+    gal="".join(f'<img class="photo reveal" src="/assets/images/{n}.jpg" width="1350" height="1800" loading="lazy" alt="{e(a)}">' for n,a in [
+        ("siegerehrung","Siegerehrung mit Pokalen bei einem Pickleball-Turnier in Neumarkt"),
+        ("team-pokale","Team mit Pokalen nach einem Turnier bei Piba Sports"),
+        ("turnier-zuschauer","Zuschauer und Spieler bei einem Pickleball-Turnier in Neumarkt")])
+    faq_h="".join(f"<details><summary>{e(q)}</summary><p>{e(a)}</p></details>" for q,a in T_FAQ)
+    fs={"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in T_FAQ]}
+    body=f"""<section class="thero"><div class="wrap split"><div><p class="crumbs" style="color:#bbb"><a href="/">Start</a> / Events / Turniere</p><p class="eyebrow" style="color:var(--lime)">Turniere 2027</p>
+<h1>Hier wird um den Sieg gespielt.</h1>
+<p class="lead">Volksfest Open und Altstadtfest Open: zwei Highlights im Turnierjahr auf unseren Outdoor-Courts in Neumarkt. Bei uns haben schon Spielerinnen und Spieler aus ganz Deutschland gespielt, darunter einige der besten Europas.</p>
+<div class="cta-row"><a class="btn lime" href="#highlights">Zu den Turnieren</a><a class="btn ghostw" href="/kontakt">Kontakt &amp; Anfahrt</a></div>
+<div class="tstats"><div><b>1.000+</b><span>Spieler bisher</span></div><div><b>2</b><span>Turniere 2027</span></div><div><b>3</b><span>Outdoor-Courts</span></div></div></div>
+<img class="photo thero-img" src="/assets/images/siegerehrung.jpg" width="1350" height="1800" alt="Siegerehrung mit Pokalen bei einem Pickleball-Turnier von Piba Sports in Neumarkt"></div></section>
+<section class="dark" id="highlights" style="padding-top:0"><div class="wrap"><div class="head"><p class="eyebrow">Highlights</p><h2>Die Turniere 2027</h2></div><div class="tgrid">{cards}</div></div></section>
+<section><div class="wrap"><div class="head"><p class="eyebrow">Rückblick</p><h2>So sehen Turniere bei uns aus</h2></div><div class="grid3 tgal">{gal}</div></div></section>
+<section style="padding-top:0"><div class="wrap"><div class="grid3">
+<div class="feat"><div class="ic">🏟️</div><h3>Profi-Belag</h3><p>3 Outdoor-Courts mit hochwertigem Rebound-Ace-Belag.</p></div>
+<div class="feat"><div class="ic">🌍</div><h3>Spieler aus ganz Deutschland</h3><p>Über 1.000 Spielerinnen und Spieler haben seit April 2024 bei uns gespielt.</p></div>
+<div class="feat"><div class="ic">🤝</div><h3>Community</h3><p>Pickleball verbindet: gemeinsam spielen, feiern und Pokale verteilen.</p></div></div></div></section>
+<section class="dark"><div class="wrap" style="max-width:860px"><div class="head"><h2>Häufige Fragen</h2></div><div class="faqdark">{faq_h.replace("<details>","<details style='border-color:#2a2a2a'>").replace("<p>","<p style='color:#b5b5b5'>")}</div></div></section>"""
+    pages["turniere"]=layout("turniere","Pickleball Turniere in Neumarkt | Volksfest Open & Altstadtfest Open – Piba Sports",
+        "Pickleball-Turniere in Neumarkt in der Oberpfalz: Volksfest Open und Altstadtfest Open 2027. Infos und Anmeldung bei Piba Sports.",body,[org_schema(),fs])
+tournaments_page()
 
 event_page("feriencamps",
   "Pickleball Feriencamps für Kinder in Neumarkt | Piba Sports",
