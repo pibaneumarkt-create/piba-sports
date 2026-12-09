@@ -25,7 +25,11 @@ C = dict(
 )
 HOURS = [("Montag – Freitag", "09:00 – 22:00 Uhr"), ("Samstag", "09:00 – 21:00 Uhr"), ("Sonntag", "09:00 – 21:00 Uhr")]
 NAV = [("Platz buchen", "/platz-buchen"), ("Training", "/training"), ("Pickleball lernen", "/pickleball-lernen"),
-       ("Firmenevents", "/firmenevents"), ("Über uns", "/ueber-uns"), ("Kontakt", "/kontakt")]
+       ("Über uns", "/ueber-uns"), ("Kontakt", "/kontakt")]
+EVENTS = [("🏢","Firmenevents","Teambuilding & Firmenfeiern","/firmenevents"),
+          ("🎂","Geburtstage","Feiern auf den Courts","/geburtstage"),
+          ("🏆","Turniere","Turniere & Anmeldung","/turniere"),
+          ("☀️","Feriencamps","Pickleball-Camps für Kinder","/feriencamps")]
 e = html.escape
 ADDR = f'{C["street"]}, {C["zip"]} {C["city"]}'
 
@@ -55,7 +59,9 @@ def link(h):  # relative to root, works on any static host
 
 def layout(path, title, desc, body, schema=None, noindex=False, dark_footer=True):
     url = C["domain"] + ("" if path == "index" else "/" + path)
-    nav = "".join(f'<li><a href="{h}">{e(t)}</a></li>' for t, h in NAV)
+    nav = "".join(f'<li><a href="{h}">{e(t)}</a></li>' for t, h in NAV[:3])
+    nav += '<li class="dd"><button class="ddbtn" aria-expanded="false" aria-haspopup="true">Events <span aria-hidden="true">▾</span></button><ul class="ddmenu">' + "".join(f'<li><a href="{h}"><span class="ddi">{i}</span><span><b>{e(t)}</b><small>{e(d)}</small></span></a></li>' for i,t,d,h in EVENTS) + '</ul></li>'
+    nav += "".join(f'<li><a href="{h}">{e(t)}</a></li>' for t, h in NAV[3:])
     ld = ""
     for s in (schema or []):
         ld += f'<script type="application/ld+json">{json.dumps(s, ensure_ascii=False)}</script>\n'
@@ -87,7 +93,7 @@ def layout(path, title, desc, body, schema=None, noindex=False, dark_footer=True
 <footer><div class="wrap"><div class="fgrid">
 <div><a class="logo" href="/" style="color:#fff"><span class="wm">PIBA SPORTS</span></a>
 <p style="color:#9a9a9a;margin-top:16px;max-width:300px;font-size:15px">Die Outdoor-Pickleball-Anlage in Neumarkt in der Oberpfalz. Bekannt aus Bayern 3, Sat.1, BR24, NN &amp; Mittelbayerische.</p></div>
-<div><h4>Spielen</h4><ul><li><a href="/platz-buchen">Platz buchen</a></li><li><a href="/platz-buchen#open-play">Open Play</a></li><li><a href="/training">Training</a></li><li><a href="/pickleball-lernen">Pickleball lernen</a></li><li><a href="/firmenevents">Firmenevents</a></li></ul></div>
+<div><h4>Spielen</h4><ul><li><a href="/platz-buchen">Platz buchen</a></li><li><a href="/platz-buchen#open-play">Open Play</a></li><li><a href="/training">Training</a></li><li><a href="/pickleball-lernen">Pickleball lernen</a></li><li><a href="/firmenevents">Firmenevents</a></li><li><a href="/geburtstage">Geburtstage</a></li><li><a href="/turniere">Turniere</a></li><li><a href="/feriencamps">Feriencamps</a></li></ul></div>
 <div><h4>Piba</h4><ul><li><a href="/ueber-uns">Über uns</a></li><li><a href="{C['gutschein_url']}">Gutschein</a></li><li><a href="/kontakt">Kontakt &amp; Anfahrt</a></li><li><a href="{C['app_store']}" rel="noopener">CircleSquare App</a></li>{f'<li><a href="{C["instagram"]}" rel="noopener">Instagram</a></li>' if C['instagram'] else ''}</ul></div>
 <div><h4>Region</h4><ul><li><a href="/pickleball-nuernberg">Pickleball Nürnberg</a></li><li><a href="/pickleball-regensburg">Pickleball Regensburg</a></li></ul><h4 style="margin-top:22px">Besuch uns</h4><p style="color:#e5e5e5;font-size:15px">{C['street']}<br>{C['zip']} {C['city']}<br><br><a href="mailto:{C['email']}">{C['email']}</a>{('<br>'+C['phone']) if C['phone'] else ''}</p></div>
 </div><div class="fbot"><span>© 2026 {C['name']} · Pickleball Neumarkt</span><span><a href="/impressum">Impressum</a> · <a href="/datenschutz">Datenschutz</a></span></div></div></footer>
@@ -250,6 +256,67 @@ ev = f'''<section class="page-hero"><div class="wrap split"><div><p class="crumb
 <p class="notice" style="margin-top:32px"><b>Tipp:</b> Bitte mindestens 1 Woche im Voraus anfragen. Wir melden uns mit einem individuellen Angebot.</p></div></section>'''
 pages["firmenevents"] = layout("firmenevents", "Firmenevent & Teamausflug Neumarkt | Pickleball Teambuilding – Piba Sports",
     "Firmenevent, Teambuilding oder Geburtstag in Neumarkt: Pickleball-Anlage exklusiv mieten – mit Trainer, Verleih und Barbetrieb. Jetzt unverbindlich anfragen.", ev, [org_schema()])
+
+
+# ───────── EVENT-SEITEN ─────────
+def mail(subject, body):
+    from urllib.parse import quote
+    return f"mailto:{C['email']}?subject={quote(subject)}&body={quote(body)}"
+
+def event_page(slug, title, desc, crumb, h1, lead, img, alt, cta, mailto, cards_, faq, extra=""):
+    cards_html = "".join(f'<div class="feat"><div class="ic">{i}</div><h3>{t}</h3><p>{p}</p></div>' for i,t,p in cards_)
+    faq_h = "".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q,a in faq)
+    fs = {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in faq]}
+    body = f"""<section class="page-hero"><div class="wrap split"><div><p class="crumbs"><a href="/">Start</a> / Events / {crumb}</p><h1>{h1}</h1><p class="lead">{lead}</p>
+<div class="cta-row"><a class="btn" href="{mailto}">{cta}</a><a class="btn ghost" href="/kontakt">Kontakt &amp; Anfahrt</a></div></div>
+<img class="photo" src="/assets/images/{img}" width="1800" height="1200" alt="{alt}" style="aspect-ratio:4/3;object-fit:cover"></div></section>
+<section style="padding-top:0"><div class="wrap"><div class="grid3">{cards_html}</div>{extra}</div></section>
+<section style="padding-top:0"><div class="wrap" style="max-width:860px"><div class="head"><h2>Häufige Fragen</h2></div><div class="faq">{faq_h}</div></div></section>"""
+    pages[slug] = layout(slug, title, desc, body, [org_schema(), fs])
+
+event_page("geburtstage",
+  "Pickleball Geburtstag feiern in Neumarkt | Piba Sports",
+  "Geburtstag auf der Pickleball-Anlage in Neumarkt feiern: Courts, Schläger-Verleih und Spielleitung. Jetzt unverbindlich anfragen.",
+  "Geburtstage", "Geburtstag feiern auf dem Pickleball-Court",
+  "Ob Kindergeburtstag oder runder Geburtstag: Wir feiern mit euch auf unseren 3 Outdoor-Courts in Neumarkt. Schläger und Bälle sind dabei, Vorkenntnisse braucht niemand.",
+  "gruppe-abend.jpg", "Geburtstagsgruppe beim Pickleball auf den Courts von Piba Sports in Neumarkt", "Geburtstag anfragen",
+  mail("Anfrage Geburtstag Piba Sports","Hallo, wir interessieren uns für eine Geburtstagsfeier.\n\nWunschtermin:\nAnzahl Personen:\nAlter der Gäste:"),
+  [("🎂","Für jedes Alter","Kinder, Jugendliche oder Erwachsene: Wir stimmen Spielformat und Ablauf auf eure Gruppe ab."),
+   ("🏓","Alles dabei","Schläger und Bälle stellen wir. Ihr müsst nur Lust aufs Spielen mitbringen."),
+   ("📩","Einfach anfragen","Schreib uns Termin und Gruppengröße, wir melden uns mit einem Angebot.")],
+  [("Was kostet eine Geburtstagsfeier?","Der Preis hängt von Gruppengröße, Dauer und Wunschleistungen ab. Schick uns eine Anfrage, dann bekommst du ein individuelles Angebot."),
+   ("Brauchen wir Vorkenntnisse?","Nein. Pickleball ist leicht zu lernen, die wichtigsten Regeln erklären wir zu Beginn."),
+   ("Wo findet die Feier statt?",f"Auf unseren Outdoor-Courts in Neumarkt, {ADDR}.")])
+
+event_page("turniere",
+  "Pickleball Turniere in Neumarkt | Termine & Anmeldung – Piba Sports",
+  "Pickleball-Turniere in Neumarkt in der Oberpfalz: Termine, Anmeldung und Infos zu den Turnieren von Piba Sports.",
+  "Turniere", "Pickleball-Turniere in Neumarkt",
+  "Auf unserer Anlage haben schon Spielerinnen und Spieler aus ganz Deutschland gespielt, darunter einige der besten Europas. Hier findest du kommende Turniere.",
+  "siegerehrung.jpg", "Siegerehrung bei einem Pickleball-Turnier von Piba Sports in Neumarkt", "Turnier-Infos anfragen",
+  mail("Turnier-Infos Piba Sports","Hallo, ich interessiere mich für Turniere bei Piba Sports.\n\nName:\nSpielniveau:"),
+  [("🏆","Für alle Level","Von lockeren Einsteiger-Turnieren bis zu starken Feldern. Das Format steht jeweils in der Ausschreibung."),
+   ("📅","Termine","Kommende Turniere stehen hier, sobald sie feststehen. Aktuell sind keine Termine eingetragen."),
+   ("📩","Anmeldung","Per E-Mail oder über die Buchung. Die Details nennen wir bei jedem Turnier.")],
+  [("Wann ist das nächste Turnier?","Sobald ein Termin feststeht, veröffentlichen wir ihn hier und bei der Buchung. Schreib uns gern, dann informieren wir dich."),
+   ("Kann ich allein teilnehmen?","Das hängt vom Turnierformat. Bei der jeweiligen Ausschreibung steht, ob Einzel, Doppel oder Team gespielt wird."),
+   ("Kann ich ein Turnier für meine Firma oder meinen Verein veranstalten?","Ja, dafür gibt es unsere Firmenevents. Schreib uns deinen Wunschtermin.")],
+  extra='<p class="notice" style="margin-top:32px"><b>Aktuell:</b> Termine folgen. Wir tragen sie hier ein, sobald sie feststehen.</p>')
+
+event_page("feriencamps",
+  "Pickleball Feriencamps für Kinder in Neumarkt | Piba Sports",
+  "Pickleball-Feriencamps für Kinder in Neumarkt in der Oberpfalz: spielerisch Pickleball lernen in den Schulferien. Infos und Anfrage.",
+  "Feriencamps", "Feriencamps für Kinder",
+  "In den Schulferien Pickleball ausprobieren oder vertiefen: draußen, mit Spaß und mit Trainerinnen und Trainern. Termine geben wir hier bekannt.",
+  "schmetterball.jpg", "Pickleball-Spieler beim Schmetterball auf den Courts von Piba Sports in Neumarkt", "Camp-Infos anfragen",
+  mail("Anfrage Feriencamp Piba Sports","Hallo, wir interessieren uns für ein Feriencamp.\n\nAlter des Kindes:\nWunschzeitraum:"),
+  [("☀️","Draußen spielen","Unsere Courts liegen im Freien in Neumarkt. Das Camp findet bei passendem Wetter statt."),
+   ("🧒","Für Kinder","Spielerisch Technik und Regeln lernen, ohne Leistungsdruck."),
+   ("📅","Termine folgen","Wir tragen die Ferientermine hier ein, sobald sie feststehen.")],
+  [("Für welches Alter sind die Camps?","Die Altersgruppen legen wir bei den Terminen fest. Schreib uns das Alter deines Kindes, wir melden uns."),
+   ("Was muss mein Kind mitbringen?","Sportkleidung und Sportschuhe sowie etwas zu trinken. Schläger können wir stellen."),
+   ("Wann gibt es Termine?","Sobald sie feststehen, stehen sie hier. Mit einer Anfrage informieren wir dich direkt.")],
+  extra='<p class="notice" style="margin-top:32px"><b>Aktuell:</b> Termine folgen. Wir tragen sie hier ein, sobald sie feststehen.</p>')
 
 # ───────── KONTAKT ─────────
 ct = f'''<section class="page-hero"><div class="wrap"><p class="crumbs"><a href="/">Start</a> / Kontakt</p><h1>Kontakt &amp; Anfahrt</h1></div></section>
