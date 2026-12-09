@@ -21,7 +21,16 @@ C = dict(
     gs_items={25:"5d900bb7-7cac-4e87-90c4-ead124ca8b7e",50:"13e253a6-e5e1-4021-b716-29843651a5e7"},
     price_open=14, price_court=22,
     youtube_id="RawM8smk6Bs",
-    press=["Bayern 3", "Sat.1", "BR24", "NN Neumarkt", "Mittelbayerische"],
+    # (Name, Logo, Link zum Bericht oder None)
+    press=[("Bayern 3","press-bayern3.jpg",None),
+           ("Sat.1","press-sat1.jpg","https://www.joyn.de/play/clip/bayernsport-pickleball-in-neumarkt-in-der-oberpfalz"),
+           ("BR24","press-br24.jpg",None),
+           ("NN Neumarkt","press-nn.jpg","https://www.nn.de/region/neumarkt/trendsportart-aus-den-usa-neumarkter-eroffnen-pickleball-platze-und-so-wird-gespielt-1.14300495"),
+           ("Mittelbayerische","press-mittelbayerische.jpg",None)],
+    # Presseberichte (Titel aus der Adresse abgeleitet, bitte prüfen)
+    articles=[("Joyn / Sat.1 Bayern","Bayern Sport: Pickleball in Neumarkt in der Oberpfalz","https://www.joyn.de/play/clip/bayernsport-pickleball-in-neumarkt-in-der-oberpfalz"),
+              ("Heimatsport","Pickleball: Der US-Trendsport, der auch Agassi und Graf begeistert","https://www.heimatsport.de/sportmix/oberpfalz/mit-video-pickleball-das-ist-der-us-trendsport-der-auch-agassi-und-graf-begeistert-16140852"),
+              ("Nürnberger Nachrichten","Trendsportart aus den USA: Neumarkter eröffnen Pickleball-Plätze","https://www.nn.de/region/neumarkt/trendsportart-aus-den-usa-neumarkter-eroffnen-pickleball-platze-und-so-wird-gespielt-1.14300495")],
 )
 HOURS = [("Montag – Freitag", "09:00 – 22:00 Uhr"), ("Samstag", "09:00 – 21:00 Uhr"), ("Sonntag", "09:00 – 21:00 Uhr")]
 NAV = [("Platz buchen", "/platz-buchen"), ("Training", "/training"), ("Pickleball lernen", "/pickleball-lernen"),
@@ -119,6 +128,12 @@ def org_schema():
 def faq_schema():
     return {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in FAQ]}
 
+def press_html():
+    def item(n,img,url):
+        im=f'<img src="/assets/images/{img}" width="160" height="160" alt="{e(n)} Logo" loading="lazy">'
+        return f'<a href="{e(url)}" target="_blank" rel="noopener" title="Bericht bei {e(n)} lesen">{im}</a>' if url else f'<span title="{e(n)}">{im}</span>'
+    return '<div class="press"><div class="wrap"><small>Bekannt aus</small><div class="plogos">'+"".join(item(*p) for p in C['press'])+'</div></div></div>'
+
 def faq_html():
     return "".join(f"<details><summary>{e(q)}</summary><p>{e(a)}</p></details>" for q,a in FAQ)
 
@@ -168,7 +183,7 @@ home = f'''
 <div class="pills"><span>📍 Neumarkt i. d. Opf.</span><span>☀️ Outdoor-Courts</span><span>🎽 Verleih inklusive</span><span>{e(C['booking_open_text']) if not C['booking_open'] else '✅ Jetzt buchbar'}</span></div>
 </div></section>
 
-<div class="press"><div class="wrap"><small>Bekannt aus</small>{"".join(f"<b>{e(p)}</b>" for p in C['press'])}</div></div>
+{press_html()}
 
 <section id="angebote"><div class="wrap"><div class="head"><p class="eyebrow">Angebote</p><h2>Wie willst du spielen?</h2><p>Ob allein, mit Freunden oder als ganzes Team – hier findest du dein Format.</p></div>
 {notice()}{cards()}</div></section>
@@ -334,7 +349,7 @@ about = f"""<section class="page-hero"><div class="wrap split"><div><p class="cr
 <p class="lead">Aus einem Marketing-Trip nach Indianapolis wurde ein Tennisplatz voller Pickleball-Begeisterung – heute spielen bei uns Menschen aus ganz Deutschland.</p>
 <div class="cta-row"><a class="btn" href="/platz-buchen">Platz buchen</a><a class="btn ghost" href="/kontakt">Kontakt</a></div></div>
 {img("team-pokale",1350,1800,"Das Piba-Sports-Team und Turnierteilnehmer mit Pokalen auf den Courts in Neumarkt","aspect-ratio:4/5;object-fit:cover;object-position:center 30%")}</div></section>
-<div class="press"><div class="wrap"><small>Bekannt aus</small>{"".join(f"<b>{e(p)}</b>" for p in C['press'])}</div></div>
+{press_html()}
 <section><div class="wrap"><div class="stats"><div><b>April 2024</b><span>Eröffnung der Courts</span></div><div><b>1.000+</b><span>Spielerinnen &amp; Spieler aus ganz Deutschland</span></div><div><b>3</b><span>Outdoor-Courts</span></div><div><b>Rebound Ace</b><span>Profi-Belag</span></div></div></div></section>
 <section style="padding-top:0"><div class="wrap split"><div class="prose"><h2>Die Idee: Indianapolis, Mai 2023</h2>
 <p>Im Mai 2023 sind wir – Moritz und Rene – für eine Marketing-Konferenz nach Indianapolis (USA) gereist. Was als Business-Trip begann, wurde zur Entdeckungsreise: Wir wurden eingeladen, Pickleball auszuprobieren – ein Sport, den dort scheinbar jeder kannte, von dem wir aber noch nie gehört hatten.</p>
@@ -347,7 +362,9 @@ about = f"""<section class="page-hero"><div class="wrap split"><div><p class="cr
 <p class="lead">Wir wollen eine Community schaffen, die diesen Sport gemeinsam lebt. Ob Anfänger oder Profi – bei uns kann jeder Pickleball in Neumarkt spielen, trainieren und erleben. Die Reise hat gerade erst begonnen, und wir freuen uns, wenn du Teil davon wirst.</p>
 <div class="cta-row"><a class="btn lime" href="/platz-buchen">Jetzt Spiel buchen</a><a class="btn ghostw" href="/training">Training anfragen</a></div></div>
 {img("luftbild-top",1791,1206,"Luftbild der drei Pickleball-Courts von Piba Sports in Neumarkt")}</div></section>
-<section><div class="wrap"><div class="head"><p class="eyebrow">Einblicke</p><h2>Turniere, Open Play, Abende</h2></div><div class="gallery">{img("sonnenuntergang",1350,1800,"Sonnenuntergang über den Courts von Piba Sports")}{img("turnier-zuschauer",1350,1800,"Zuschauer bei einem Turnier auf der Anlage")}{img("gruppe-turnier",1800,1350,"Teilnehmer eines Pickleball-Turniers in Neumarkt")}</div></div></section>"""
+<section><div class="wrap"><div class="head"><p class="eyebrow">Einblicke</p><h2>Turniere, Open Play, Abende</h2></div><div class="gallery">{img("sonnenuntergang",1350,1800,"Sonnenuntergang über den Courts von Piba Sports")}{img("turnier-zuschauer",1350,1800,"Zuschauer bei einem Turnier auf der Anlage")}{img("gruppe-turnier",1800,1350,"Teilnehmer eines Pickleball-Turniers in Neumarkt")}</div></div></section>
+<section style="padding-top:0"><div class="wrap" style="max-width:860px"><div class="head"><p class="eyebrow">Presse</p><h2>Berichte über Piba Sports</h2></div>
+<ul class="articles">{"".join(f'<li><a href="{e(u)}" target="_blank" rel="noopener"><small>{e(src)}</small><b>{e(t)}</b><span aria-hidden="true">↗</span></a></li>' for src,t,u in C['articles'])}</ul></div></section>"""
 pages["ueber-uns"] = layout("ueber-uns","Über uns – Wie Pickleball Neumarkt entstand | Piba Sports",
  "So entstand Pickleball Neumarkt: Von der Idee in Indianapolis zu 3 Outdoor-Courts mit Rebound-Ace-Belag. Über 1.000 Spieler seit April 2024. Bekannt aus Bayern 3, Sat.1, BR24, NN und Mittelbayerische.", about,[org_schema()])
 
