@@ -25,8 +25,9 @@
 
 # Gleiche Adresse bleibt: /gutschein  /impressum  (und die Startseite)
 
+/hansefit                           /mitgliedschaften             301
+
 # OFFEN – brauchen eine Entscheidung (Funktion der alten Seite, nicht nur Inhalt):
-# /hansefit               Seite für Hansefit-Mitglieder (316 Wörter). Gibt es das Angebot noch? Dann neue Seite /hansefit.
 # /guthaben               "Guthaben einlösen / aufladen" per Vertrauens-Kasse für Getränke (Wix-Mitgliederbereich).
 # /payment-request-page   Zahlungs-Seite (Wix), leer.
 # pibasports.de und pickleball-sports.de müssen weiter auf die Hauptdomain umleiten.

@@ -76,7 +76,7 @@ def layout(path, title, desc, body, schema=None, noindex=False, dark_footer=True
     nav += '<li class="dd"><button class="ddbtn" aria-expanded="false" aria-haspopup="true">Events <span aria-hidden="true">▾</span></button><ul class="ddmenu">' + "".join(f'<li><a href="{h}"><span class="ddi">{i}</span><span><b>{e(t)}</b><small>{e(d)}</small></span></a></li>' for i,t,d,h in EVENTS) + '</ul></li>'
     nav += "".join(f'<li><a href="{h}">{e(t)}</a></li>' for t, h in NAV[3:])
     ld = ""
-    CR = {"platz-buchen":"Platz buchen","gutschein":"Gutschein","pickleball-lernen":"Pickleball lernen","firmenevents":"Firmenevents","geburtstage":"Geburtstage","turniere":"Turniere","feriencamps":"Feriencamps","pickleball-brunch":"Pickleball & Brunch","kontakt":"Kontakt","ueber-uns":"Über uns","training":"Training","pickleball-nuernberg":"Pickleball Nürnberg","pickleball-regensburg":"Pickleball Regensburg","pickleball-amberg":"Pickleball Amberg","preise":"Preise","pickleball-ausruestung":"Pickleball Ausrüstung"}
+    CR = {"platz-buchen":"Platz buchen","gutschein":"Gutschein","pickleball-lernen":"Pickleball lernen","firmenevents":"Firmenevents","geburtstage":"Geburtstage","turniere":"Turniere","feriencamps":"Feriencamps","pickleball-brunch":"Pickleball & Brunch","kontakt":"Kontakt","ueber-uns":"Über uns","training":"Training","pickleball-nuernberg":"Pickleball Nürnberg","pickleball-regensburg":"Pickleball Regensburg","pickleball-amberg":"Pickleball Amberg","preise":"Preise","mitgliedschaften":"Mitgliedschaften","pickleball-ausruestung":"Pickleball Ausrüstung"}
     schema = list(schema or [])
     if path in CR:
         schema.append({"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Start","item":C["domain"]+"/"},{"@type":"ListItem","position":2,"name":CR[path],"item":url}]})
@@ -110,7 +110,7 @@ def layout(path, title, desc, body, schema=None, noindex=False, dark_footer=True
 <footer><div class="wrap"><div class="fgrid">
 <div><a class="logo" href="/" style="color:#fff"><span class="wm">PIBA NEUMARKT</span></a>
 <p style="color:#9a9a9a;margin-top:16px;max-width:300px;font-size:15px">Die Outdoor-Pickleball-Anlage in Neumarkt in der Oberpfalz. Bekannt aus Bayern 3, Sat.1, BR24, NN &amp; Mittelbayerische.</p></div>
-<div><h4>Spielen</h4><ul><li><a href="/platz-buchen">Platz buchen</a></li><li><a href="/platz-buchen#open-play">Open Play</a></li><li><a href="/preise">Preise</a></li><li><a href="/pickleball-ausruestung">Ausrüstung</a></li><li><a href="/training">Training</a></li><li><a href="/pickleball-lernen">Pickleball lernen</a></li><li><a href="/firmenevents">Firmenevents</a></li><li><a href="/geburtstage">Geburtstage</a></li><li><a href="/turniere">Turniere</a></li><li><a href="/feriencamps">Feriencamps</a></li></ul></div>
+<div><h4>Spielen</h4><ul><li><a href="/platz-buchen">Platz buchen</a></li><li><a href="/platz-buchen#open-play">Open Play</a></li><li><a href="/preise">Preise</a></li><li><a href="/mitgliedschaften">Mit Mitgliedschaft spielen</a></li><li><a href="/pickleball-ausruestung">Ausrüstung</a></li><li><a href="/training">Training</a></li><li><a href="/pickleball-lernen">Pickleball lernen</a></li><li><a href="/firmenevents">Firmenevents</a></li><li><a href="/geburtstage">Geburtstage</a></li><li><a href="/turniere">Turniere</a></li><li><a href="/feriencamps">Feriencamps</a></li></ul></div>
 <div><h4>Piba</h4><ul><li><a href="/ueber-uns">Über uns</a></li><li><a href="{C['gutschein_url']}">Gutschein</a></li><li><a href="/kontakt">Kontakt &amp; Anfahrt</a></li><li><a href="{C['app_store']}" rel="noopener">CircleSquare App</a></li>{f'<li><a href="{C["instagram"]}" rel="noopener">Instagram</a></li>' if C['instagram'] else ''}</ul></div>
 <div><h4>Region</h4><ul><li><a href="/pickleball-nuernberg">Pickleball Nürnberg</a></li><li><a href="/pickleball-regensburg">Pickleball Regensburg</a></li><li><a href="/pickleball-amberg">Pickleball Amberg</a></li></ul><h4 style="margin-top:22px">Besuch uns</h4><p style="color:#e5e5e5;font-size:15px">{C['street']}<br>{C['zip']} {C['city']}<br><br><a href="mailto:{C['email']}">{C['email']}</a>{('<br>'+C['phone']) if C['phone'] else ''}</p></div>
 </div><div class="fbot"><span>© 2026 {C['name']}</span><span><a href="/impressum">Impressum</a> · <a href="/datenschutz">Datenschutz</a></span></div></div></footer>
@@ -515,6 +515,7 @@ info_page("preise","Pickleball Preise Neumarkt | Open Play & Court – Piba",
 <p>Der genaue Preis hängt vom Termin ab und steht im Buchungskalender, sobald die Buchung geöffnet ist. Schläger und Bälle leihst du bei uns, beim Open Play ist das im Preis enthalten.</p>
 <h2>Open Play oder ganzer Court?</h2>
 <p>Beim <b>Open Play</b> kommst du allein oder mit Freunden und spielst mit anderen Teilnehmern. Das ist ideal zum Einsteigen. Beim <b>ganzen Court</b> hast du den Platz exklusiv für deine Gruppe, zum Beispiel für ein Doppel mit vier Spielern.</p>
+<h2>Mit Hansefit, Wellpass &amp; Co.</h2><p>Mit einer Mitgliedschaft kannst du beim Open Play kostenlos mitspielen. Alle Infos auf der Seite <a href="/mitgliedschaften">Mit Mitgliedschaft spielen</a>.</p>
 <h2>Gutscheine verschenken</h2><p>Unsere <a href="{C['gutschein_url']}">Gutscheine</a> gibt es mit 25 € und 50 €. Sie sind für Court und Open Play einlösbar und kommen sofort per E-Mail.</p>
 <h2>Firmen, Vereine und Feiern</h2><p>Für <a href="/firmenevents">Firmenevents</a>, <a href="/geburtstage">Geburtstage</a> und Vereinsausflüge erstellen wir ein individuelles Angebot.</p>
 <p style="margin-top:28px"><a class="btn" href="/platz-buchen">Platz buchen</a></p>''',
@@ -535,6 +536,24 @@ info_page("pickleball-ausruestung","Pickleball Ausrüstung: Schläger, Bälle, S
  [("Brauche ich einen eigenen Schläger?","Nein. Schläger und Bälle kannst du bei uns leihen."),
   ("Welche Schuhe sind geeignet?","Sportschuhe mit heller Sohle und gutem Halt."),
   ("Spielt man Pickleball mit Tennisbällen?","Nein. Gespielt wird mit einem Lochball. Draußen eignen sich Bälle mit kleineren Löchern.")])
+
+info_page("mitgliedschaften","Pickleball mit Hansefit, ePassi, Wellpass & Urban Sports – Neumarkt",
+ "Pickleball in Neumarkt mit Hansefit, ePassi, Wellpass oder Urban Sports Club: Beim Open Play spielst du mit gültiger Mitgliedschaft kostenlos. So funktioniert die Buchung.",
+ "Pickleball mit Mitgliedschaft",
+ "Du hast Hansefit, ePassi, Wellpass oder den Urban Sports Club? Dann spielst du bei Piba Neumarkt beim Open Play kostenlos.",
+ f'''<h2>Das gilt für Mitglieder</h2>
+<ul><li><b>Hansefit (jetzt ePassi)</b></li><li><b>Wellpass</b></li><li><b>Urban Sports Club</b></li></ul>
+<p>Mit einer dieser Mitgliedschaften nimmst du beim <b>Open Play</b> kostenlos teil. Du kommst allein oder mit Freunden und spielst mit anderen Teilnehmern. Schläger und Bälle leihst du bei uns.</p>
+<h2>So buchst du</h2>
+<ol><li>Im <a href="/platz-buchen#open-play">Buchungskalender</a> ein Open Play auswählen.</li><li>Beim Buchen im Checkout angeben, dass du mit Mitgliedschaft spielst.</li><li>Zum Termin kommen, Schläger leihen und loslegen. Eine kurze Einweisung bekommst du vor Ort.</li></ol>
+<h2>Eigenen Court buchen</h2>
+<p>Du möchtest zu zweit oder mit mehreren einen ganzen Court? Auch dafür kannst du deine Mitgliedschaft nutzen. Wie viele Check-ins ihr dafür braucht und was gegebenenfalls zu zahlen bleibt, steht im Buchungskalender. Bei Fragen schreib uns an <a href="mailto:{C['email']}">{C['email']}</a>. Pro Check-in zählt eine Person, die wirklich spielt.</p>
+<p style="margin-top:28px"><a class="btn" href="/platz-buchen#open-play">Open Play buchen</a></p>''',
+ [("Ist Open Play mit Mitgliedschaft wirklich kostenlos?","Ja. Mit einer gültigen Mitgliedschaft nimmst du beim Open Play kostenlos teil."),
+  ("Welche Mitgliedschaften werden akzeptiert?","Hansefit (jetzt ePassi), Wellpass und Urban Sports Club."),
+  ("Brauche ich eigenes Equipment?","Nein, Schläger und Bälle kannst du bei uns leihen."),
+  ("Kann ich auch einen ganzen Court mit Mitgliedschaft buchen?","Ja. Wie viele Check-ins dafür nötig sind, steht im Buchungskalender. Frag uns bei Unklarheiten."),
+  ("Brauche ich Vorkenntnisse?","Nein. Beim Open Play sind Anfänger willkommen, wir erklären die Regeln vor dem Spiel.")])
 
 region("pickleball-amberg","Amberg","Amberg, Sulzbach-Rosenberg, Oberpfalz",
  "Pickleball Amberg – spielen bei Piba Neumarkt",
