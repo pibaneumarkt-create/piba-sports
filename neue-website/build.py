@@ -1,7 +1,13 @@
 #!/usr/bin/env python3
 """Baut die statische Piba-Neumarkt-Website. Aufruf: python3 build.py"""
 import re, json, pathlib, html
-OUT = pathlib.Path(__file__).parent
+SRC = pathlib.Path(__file__).parent
+OUT = SRC / "public"   # fertige Seite: dieser Ordner wird veröffentlicht
+import shutil
+shutil.rmtree(OUT, ignore_errors=True); OUT.mkdir()
+shutil.copytree(SRC / "assets", OUT / "assets")
+for _f in ("_redirects", "_headers"):
+    if (SRC / _f).exists(): shutil.copy(SRC / _f, OUT / _f)
 
 # ───────── KONFIGURATION (hier pflegen) ─────────
 C = dict(

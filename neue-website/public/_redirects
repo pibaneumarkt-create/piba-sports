@@ -1,0 +1,21 @@
+# Weiterleitungen alte Wix-Seite -> neue Seite (Cloudflare Pages, 301 = dauerhaft)
+/platzbuchung /platz-buchen 301
+/platzbuchung-openplay /platz-buchen 301
+/book-online /platz-buchen 301
+/events /firmenevents 301
+/gift-card /gutschein 301
+/wir /ueber-uns 301
+/pickleball-nürnberg /pickleball-nuernberg 301
+/pickleball-n%C3%BCrnberg /pickleball-nuernberg 301
+/blog /pickleball-lernen 301
+/down-for-maintenance / 301
+/hansefit /mitgliedschaften 301
+/details-registrierung/turnier /turniere 301
+/details-registrierung/offentliches-training /platz-buchen 301
+/post/pickleball-beginner /pickleball-lernen 301
+/post/pickleball-regeln-alles-was-du-wissen-musst /pickleball-lernen 301
+/post/dein-titel-für-was-bist-du-experte /pickleball-lernen 301
+/post/dein-titel-f%C3%BCr-was-bist-du-experte /pickleball-lernen 301
+/post/das-richtige-pickleball-equipment /pickleball-ausruestung 301
+/post/so-kannst-du-bei-uns-pickleball-spielen /platz-buchen 301
+/post/pickleball-elite-trainiert-in-neumarkt /ueber-uns 301

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Erzeugt eine flache Vorschau mit relativen Links: python3 preview.py ZIELORDNER"""
 import re, sys, pathlib, shutil
-src = pathlib.Path(__file__).parent; dst = pathlib.Path(sys.argv[1]); shutil.rmtree(dst, ignore_errors=True); dst.mkdir(parents=True)
+src = pathlib.Path(__file__).parent / "public"; dst = pathlib.Path(sys.argv[1]); shutil.rmtree(dst, ignore_errors=True); dst.mkdir(parents=True)
 shutil.copytree(src/"assets", dst/"assets")
 meta = '<meta name="claude:search" content="Vorschau der neuen Website einer Outdoor-Pickleball-Anlage: Startseite mit Fotos, Angeboten, Preisen, Gutschein, Regeln, Öffnungszeiten und FAQ sowie Unterseiten zu Buchung, Events, Über uns und Regionen. Weiße Seite mit dunklen Abschnitten und blauem Akzent, ähnlich einer modernen Sportclub-Landingpage.">'
 for f in src.glob("**/index.html"):
