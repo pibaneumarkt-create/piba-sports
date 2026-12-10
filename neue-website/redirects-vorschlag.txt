@@ -1,0 +1,32 @@
+# VORSCHLAG – noch nichts davon ist eingerichtet. Stand: Sitemaps der alten Wix-Seite (Dezember 2026).
+# Format: alte Adresse  neue Adresse  Status 301 (= dauerhaft)
+# Gilt erst beim Umzug der Domain; vorher ändert sich an der echten Seite nichts.
+
+/platzbuchung                       /platz-buchen                 301
+/platzbuchung-openplay              /platz-buchen                 301
+/book-online                        /platz-buchen                 301
+/events                             /firmenevents                 301
+/gift-card                          /gutschein                    301
+/wir                                /ueber-uns                    301
+/pickleball-nürnberg                /pickleball-nuernberg         301
+/pickleball-n%C3%BCrnberg           /pickleball-nuernberg         301
+/blog                               /pickleball-lernen            301
+/down-for-maintenance               /                             301
+/details-registrierung/turnier                /turniere           301
+/details-registrierung/offentliches-training  /platz-buchen       301
+
+# Blog-Beiträge (vorläufig; besser wäre, die Texte als eigene Seiten zu übernehmen)
+/post/pickleball-beginner                          /pickleball-lernen        301
+/post/pickleball-regeln-alles-was-du-wissen-musst  /pickleball-lernen        301
+/post/dein-titel-für-was-bist-du-experte           /pickleball-lernen        301
+/post/das-richtige-pickleball-equipment            /pickleball-ausruestung   301
+/post/so-kannst-du-bei-uns-pickleball-spielen      /platz-buchen             301
+/post/pickleball-elite-trainiert-in-neumarkt       /ueber-uns                301
+
+# Gleiche Adresse bleibt: /gutschein  /impressum  (und die Startseite)
+
+# OFFEN – brauchen eine Entscheidung (Funktion der alten Seite, nicht nur Inhalt):
+# /hansefit               Seite für Hansefit-Mitglieder (316 Wörter). Gibt es das Angebot noch? Dann neue Seite /hansefit.
+# /guthaben               "Guthaben einlösen / aufladen" per Vertrauens-Kasse für Getränke (Wix-Mitgliederbereich).
+# /payment-request-page   Zahlungs-Seite (Wix), leer.
+# pibasports.de und pickleball-sports.de müssen weiter auf die Hauptdomain umleiten.

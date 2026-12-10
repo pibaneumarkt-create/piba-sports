@@ -1,8 +1,0 @@
-# ENTWURF – noch nichts davon ist eingerichtet.
-# Nur Adressen, die du mir genannt hast. Die vollständige Liste fehlt noch (Sitemap oder Search-Console-Export der alten Seite).
-# Format: alte Adresse  ->  neue Adresse  (dauerhaft, 301)
-/platzbuchung   /platz-buchen   301
-/wir            /ueber-uns      301
-# /gutschein bleibt gleich, keine Weiterleitung nötig.
-# Noch offen: Adressen der Turnier-, Kontakt- und Trainingsseiten der alten Seite sowie aller Unterseiten, die bei Google ranken.
-# pibasports.de und pickleball-sports.de müssen auf die Hauptdomain umleiten.
