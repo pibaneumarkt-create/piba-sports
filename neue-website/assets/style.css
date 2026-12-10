@@ -234,3 +234,7 @@ fieldset{min-width:0}.opt{position:relative}.wizard{overflow:hidden}
 .tgal{grid-template-columns:repeat(4,1fr)}
 @media(max-width:980px){.tgal{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:560px){.tgal{grid-template-columns:1fr}}
+
+.tcard{background:linear-gradient(160deg,#1a1f27 0%,#0d0d0d 70%)}
+.tthumb{position:absolute;top:24px;right:24px;width:150px;height:190px;object-fit:cover;object-position:center 30%;border-radius:18px;transform:rotate(3deg);box-shadow:0 14px 30px -10px rgba(0,0,0,.7);border:3px solid rgba(255,255,255,.9)}
+@media(max-width:560px){.tthumb{width:110px;height:140px;top:18px;right:18px}}
