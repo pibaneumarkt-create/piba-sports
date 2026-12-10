@@ -93,11 +93,11 @@ def layout(path, title, desc, body, schema=None, noindex=False, dark_footer=True
 <link rel="stylesheet" href="/assets/style.css">
 {ld}</head><body>
 <a class="skip" href="#main">Zum Inhalt springen</a>
-<div class="bar">🎁 Pickleball verschenken? <a href="{C['gutschein_url']}">Gutschein holen →</a></div>
+<div class="bar"><svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="10" width="18" height="11" rx="2" fill="var(--g1)"/><rect x="2" y="7" width="20" height="4.5" rx="1.5" fill="var(--g1)"/><rect x="10.5" y="7" width="3" height="14" fill="var(--g2)"/><path d="M12 7C9 7 7 6 7 4.5S9.5 2.5 12 7zM12 7c3 0 5-1 5-2.5S14.5 2.5 12 7z" fill="var(--g2)"/></svg> Pickleball verschenken? <a href="{C['gutschein_url']}">Gutschein holen →</a></div>
 <header class="site"><div class="wrap nav">
 <a class="logo" href="/" aria-label="Piba Sports Neumarkt – Startseite"><span class="wm">PIBA SPORTS</span></a>
 <button class="burger" aria-label="Menü" aria-expanded="false"><span></span><span></span><span></span></button>
-<ul class="menu">{nav}<li><a class="giftlink" href="{C['gutschein_url']}">🎁 Gutschein</a></li><li><a class="btn sm" style="color:#fff;margin-top:0" href="/platz-buchen">Platz buchen</a></li></ul>
+<ul class="menu">{nav}<li><a class="giftlink" href="{C['gutschein_url']}"><svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="10" width="18" height="11" rx="2" fill="var(--g1)"/><rect x="2" y="7" width="20" height="4.5" rx="1.5" fill="var(--g1)"/><rect x="10.5" y="7" width="3" height="14" fill="var(--g2)"/><path d="M12 7C9 7 7 6 7 4.5S9.5 2.5 12 7zM12 7c3 0 5-1 5-2.5S14.5 2.5 12 7z" fill="var(--g2)"/></svg> Gutschein</a></li><li><a class="btn sm" style="color:#fff;margin-top:0" href="/platz-buchen">Platz buchen</a></li></ul>
 </div></header>
 <main id="main">
 {body}
@@ -182,8 +182,8 @@ home = f'''
 <p class="eyebrow">Pickleball Neumarkt · Oberpfalz</p>
 <h1>Pickleball spielen in <em>Neumarkt.</em></h1>
 <p class="lead">3 Outdoor-Courts, Leih-Equipment und eine Community, die jeden Anfänger willkommen heißt. Open Play ab {C['price_open']} €, ganzer Court ab {C['price_court']} € pro Stunde.</p>
-<div class="cta-row"><a class="btn lime" href="/platz-buchen">Platz buchen</a><a class="btn white" href="/platz-buchen#open-play">Open Play entdecken</a><a class="btn ghostw" href="{C['gutschein_url']}">🎁 Gutschein</a></div>
-<div class="pills"><span>📍 Neumarkt i. d. Opf.</span><span>☀️ Outdoor-Courts</span><span>🎽 Verleih inklusive</span><span>{e(C['booking_open_text']) if not C['booking_open'] else '✅ Jetzt buchbar'}</span></div>
+<div class="cta-row"><a class="btn lime" href="/platz-buchen">Platz buchen</a><a class="btn white" href="/platz-buchen#open-play">Open Play entdecken</a><a class="btn ghostw" href="{C['gutschein_url']}"><svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="10" width="18" height="11" rx="2" fill="var(--g1)"/><rect x="2" y="7" width="20" height="4.5" rx="1.5" fill="var(--g1)"/><rect x="10.5" y="7" width="3" height="14" fill="var(--g2)"/><path d="M12 7C9 7 7 6 7 4.5S9.5 2.5 12 7zM12 7c3 0 5-1 5-2.5S14.5 2.5 12 7z" fill="var(--g2)"/></svg> Gutschein</a></div>
+<div class="pills"><span>Neumarkt i. d. Opf.</span><span>Outdoor-Courts</span><span>Verleih inklusive</span><span>{e(C['booking_open_text']) if not C['booking_open'] else 'Jetzt buchbar'}</span></div>
 </div></section>
 
 {press_html()}

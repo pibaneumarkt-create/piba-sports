@@ -227,3 +227,6 @@ fieldset{min-width:0}.opt{position:relative}.wizard{overflow:hidden}
 .pull{font-size:clamp(1.4rem,2.6vw,2rem);line-height:1.2;letter-spacing:-.03em;border-left:6px solid var(--accent);padding-left:18px;margin:24px 0}
 .pull strong{font-weight:900}
 .gift .eyebrow{color:#fff}.gift .eyebrow:before{background:#fff}
+
+.gi{display:inline-block;width:1.2em;height:1.2em;vertical-align:-.22em;margin-right:4px;--g1:var(--accent-hi);--g2:#fff}
+.menu a.giftlink .gi{--g1:#fff;--g2:var(--accent)}
