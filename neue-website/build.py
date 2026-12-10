@@ -47,8 +47,8 @@ ADDR = f'{C["street"]}, {C["zip"]} {C["city"]}'
 
 COURT_SVG = '''<svg viewBox="0 0 400 480" role="img" aria-label="Pickleball-Court Illustration mit Kitchen-Zone und Netz">
 <rect width="400" height="480" fill="#1c6b4a"/><rect x="30" y="30" width="340" height="420" fill="#2a8a60" stroke="#fff" stroke-width="4"/>
-<rect x="30" y="150" width="340" height="90" fill="#d9ff3f" fill-opacity=".9" stroke="#fff" stroke-width="4"/>
-<rect x="30" y="240" width="340" height="90" fill="#d9ff3f" fill-opacity=".9" stroke="#fff" stroke-width="4"/>
+<rect x="30" y="150" width="340" height="90" fill="#2da0ff" fill-opacity=".9" stroke="#fff" stroke-width="4"/>
+<rect x="30" y="240" width="340" height="90" fill="#2da0ff" fill-opacity=".9" stroke="#fff" stroke-width="4"/>
 <line x1="200" y1="30" x2="200" y2="150" stroke="#fff" stroke-width="4"/><line x1="200" y1="330" x2="200" y2="450" stroke="#fff" stroke-width="4"/>
 <line x1="14" y1="240" x2="386" y2="240" stroke="#0a0a0a" stroke-width="7"/>
 <text x="200" y="200" text-anchor="middle" font-family="Arial" font-weight="900" font-size="20" fill="#0a0a0a" letter-spacing="3">KITCHEN</text>
@@ -178,7 +178,7 @@ feats = [("🏓","3 Outdoor-Courts","Rebound-Ace-Belag – griffig, gelenkschone
 steps = [("Termin wählen","Open Play oder eigenen Court im Online-Kalender buchen."),("Vorbeikommen",f"Zu unseren Outdoor-Courts: {ADDR}."),
  ("Schläger holen","Leih-Equipment ist bei jedem Open Play inklusive."),("Losspielen","Kurze Einweisung, und das erste Match läuft.")]
 home = f'''
-<section class="hero-photo"><img class="bg" src="/assets/images/drohne-courts.jpg" width="1800" height="1200" fetchpriority="high" alt="Drohnenaufnahme der drei Piba-Sports-Pickleball-Courts in Neumarkt mit spielenden Gästen"><div class="shade"></div><div class="wrap">
+<section class="hero-photo"><img class="bg" src="/assets/images/drohne-top.jpg" width="1800" height="1199" fetchpriority="high" alt="Drohnenaufnahme von oben: die drei Piba-Sports-Pickleball-Courts in Neumarkt mit spielenden Gästen"><div class="shade"></div><div class="wrap">
 <p class="eyebrow">Pickleball Neumarkt · Oberpfalz</p>
 <h1>Pickleball spielen in <em>Neumarkt.</em></h1>
 <p class="lead">3 Outdoor-Courts, Leih-Equipment und eine Community, die jeden Anfänger willkommen heißt. Open Play ab {C['price_open']} €, ganzer Court ab {C['price_court']} € pro Stunde.</p>
@@ -191,7 +191,7 @@ home = f'''
 <section id="angebote"><div class="wrap"><div class="head"><p class="eyebrow">Angebote</p><h2>Wie willst du spielen?</h2><p>Ob allein, mit Freunden oder als ganzes Team – hier findest du dein Format.</p></div>
 {notice()}{cards()}</div></section>
 
-<section class="dark" id="warum"><div class="wrap"><div class="head"><p class="eyebrow">Warum Piba Sports</p><h2>Alles da. Du bringst nur Lust mit.</h2></div>
+<section class="dark" id="warum"><div class="wrap"><div class="head"><p class="eyebrow">Warum Piba Sports</p><h2>Alles da. Du kannst direkt loslegen.</h2></div>
 <div class="grid3">{"".join(f'<div class="feat reveal"><div class="ic">{i}</div><h3>{t}</h3><p>{d}</p></div>' for i,t,d in feats)}</div></div></section>
 
 <section id="ablauf"><div class="wrap"><div class="head"><p class="eyebrow">So einfach geht's</p><h2>In 4 Schritten zum ersten Match</h2><p>Keine Vorkenntnisse, keine eigene Ausrüstung – einfach buchen und loslegen.</p></div>
@@ -309,7 +309,7 @@ event_page("geburtstage",
   "gruppe-abend.jpg", "Geburtstagsgruppe beim Pickleball auf den Courts von Piba Sports in Neumarkt", "Geburtstag anfragen",
   mail("Anfrage Geburtstag Piba Sports","Hallo, wir interessieren uns für eine Geburtstagsfeier.\n\nWunschtermin:\nAnzahl Personen:\nAlter der Gäste:"),
   [("🎂","Für jedes Alter","Kinder, Jugendliche oder Erwachsene: Wir stimmen Spielformat und Ablauf auf eure Gruppe ab."),
-   ("🏓","Alles dabei","Schläger und Bälle stellen wir. Ihr müsst nur Lust aufs Spielen mitbringen."),
+   ("🏓","Alles dabei","Schläger und Bälle stellen wir, ihr könnt direkt losspielen."),
    ("📩","Einfach anfragen","Schreib uns Termin und Gruppengröße, wir melden uns mit einem Angebot.")],
   [("Was kostet eine Geburtstagsfeier?","Der Preis hängt von Gruppengröße, Dauer und Wunschleistungen ab. Schick uns eine Anfrage, dann bekommst du ein individuelles Angebot."),
    ("Brauchen wir Vorkenntnisse?","Nein. Pickleball ist leicht zu lernen, die wichtigsten Regeln erklären wir zu Beginn."),
@@ -379,7 +379,7 @@ def img(n,w,h,alt,extra=""):
 
 # ───────── ÜBER UNS ─────────
 about = f"""<section class="page-hero"><div class="wrap split"><div><p class="crumbs"><a href="/">Start</a> / Über uns</p><h1>Wie Pickleball Neumarkt entstand</h1>
-<p class="lead">Aus einem Marketing-Trip nach Indianapolis wurde ein Tennisplatz voller Pickleball-Begeisterung – heute spielen bei uns Menschen aus ganz Deutschland.</p>
+<p class="lead">Aus einem Marketing-Trip nach Indianapolis wurde Pickleball auf Omas Tennisplatz – heute spielen bei uns Menschen aus ganz Deutschland.</p>
 <div class="cta-row"><a class="btn" href="/platz-buchen">Platz buchen</a><a class="btn ghost" href="/kontakt">Kontakt</a></div></div>
 {img("team-pokale",1350,1800,"Das Piba-Sports-Team und Turnierteilnehmer mit Pokalen auf den Courts in Neumarkt","aspect-ratio:4/5;object-fit:cover;object-position:center 30%")}</div></section>
 {press_html()}
@@ -388,7 +388,8 @@ about = f"""<section class="page-hero"><div class="wrap split"><div><p class="cr
 <p>Im Mai 2023 sind wir – Moritz und Rene – für eine Marketing-Konferenz nach Indianapolis (USA) gereist. Was als Business-Trip begann, wurde zur Entdeckungsreise: Wir wurden eingeladen, Pickleball auszuprobieren – ein Sport, den dort scheinbar jeder kannte, von dem wir aber noch nie gehört hatten.</p>
 <p>Schon nach dem ersten Spiel war klar: Pickleball ist einfach genial. Schnell, spaßig, leicht zu lernen – und perfekt, um Menschen zusammenzubringen. Zurück in Neumarkt haben wir uns gefragt: Warum gibt’s das bei uns eigentlich noch nicht?</p>
 <h2>Vom Tennisplatz zu echten Courts</h2>
-<p>Kurzerhand haben wir auf dem alten Tennisplatz von Moritz’ Großeltern improvisierte Pickleball-Felder abgeklebt und Freunde eingeladen. Die Reaktion: Begeisterung pur. Für uns war das der Startschuss, Pickleball in Neumarkt groß zu machen.</p>
+<p class="pull"><strong>Auf Omas Tennisplatz.</strong> Dem alten Tennisplatz von Moritz’ Oma und Opa.</p>
+<p>Kurzerhand haben wir dort improvisierte Pickleball-Felder abgeklebt und Freunde eingeladen. Die Reaktion: Begeisterung pur. Für uns war das der Startschuss, Pickleball in Neumarkt groß zu machen.</p>
 <p>Heute stehen auf genau diesem Platz unsere professionellen Pickleball-Courts mit hochwertigem Rebound-Ace-Belag. Seit April 2024 haben über 1.000 Spielerinnen und Spieler aus ganz Deutschland bei uns gespielt – darunter auch einige der besten Pickleball-Spieler Europas.</p></div>
 {img("gruppe-abend",1800,1350,"Gruppenfoto nach dem Pickleball-Abend bei Piba Sports in Neumarkt")}</div></section>
 <section class="dark"><div class="wrap split"><div><p class="eyebrow">Unsere Vision</p><h2>Pickleball in Deutschland bekannter machen.</h2>
@@ -482,5 +483,5 @@ urls = [k for k in pages if k not in ("impressum","datenschutz")]
 (OUT/"sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
   "".join(f'<url><loc>{C["domain"]}{"/" if k=="index" else "/"+k}</loc><changefreq>weekly</changefreq></url>\n' for k in urls) + '</urlset>')
 (OUT/"robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {C['domain']}/sitemap.xml\n")
-(OUT/"assets/favicon.svg").write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#0a0a0a"/><text x="16" y="23" text-anchor="middle" font-family="Arial" font-weight="900" font-size="20" fill="#d9ff3f">P</text></svg>')
+(OUT/"assets/favicon.svg").write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#0a0a0a"/><text x="16" y="23" text-anchor="middle" font-family="Arial" font-weight="900" font-size="20" fill="#2da0ff">P</text></svg>')
 print("gebaut:", ", ".join(pages))
