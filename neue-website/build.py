@@ -177,7 +177,7 @@ def video(cover="drohne-courts"):
 pages = {}
 
 # ───────── STARTSEITE ─────────
-feats = [("🏓","3 Outdoor-Courts","Rebound-Ace-Belag – griffig, gelenkschonend und für Pickleball gemacht."),("🎽","Equipment inklusive","Schläger und Bälle leihen. Du brauchst nur Sportschuhe."),
+feats = [("🏓","3 Outdoor-Courts","Rebound-Ace-Belag – griffig, gelenkschonend und für Pickleball gemacht."),("🎾","Equipment inklusive","Schläger und Bälle leihen. Du brauchst nur Sportschuhe."),
  ("👋","Anfänger willkommen","10 Minuten Einweisung, dann spielst du mit. Garantiert."),
  ("📅","Echtzeit-Buchung","Freie Zeiten online oder in der CircleSquare-App sehen."),("🎉","Events &amp; Firmen","Teamevent, Geburtstag oder Vereinsausflug – exklusiv bei uns.")]
 steps = [("Termin wählen","Open Play oder eigenen Court im Online-Kalender buchen."),("Vorbeikommen",f"Zu unseren Outdoor-Courts: {ADDR}."),
