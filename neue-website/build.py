@@ -15,7 +15,7 @@ C = dict(
     name="Piba Neumarkt",
     street="Dreiangelweg 2a", zip="92318", city="Neumarkt in der Oberpfalz",
     email="pibaneumarkt@gmail.com",
-    phone="",                      # TODO: Telefonnummer eintragen (optional)
+    phone="+49 151 68126520",       # Annahme: +49 (Deutschland), vom Kunden bestaetigen
     instagram="",                  # TODO: Instagram-URL eintragen (optional)
     booking_open=False,            # True setzen, sobald Plätze in Circle Square offen sind
     booking_open_text="Buchungen starten im neuen Jahr",
@@ -401,7 +401,7 @@ event_page("pickleball-brunch",
 
 # ───────── KONTAKT ─────────
 ct = f'''<section class="page-hero"><div class="wrap"><p class="crumbs"><a href="/">Start</a> / Kontakt</p><h1>Kontakt &amp; Anfahrt</h1></div></section>
-<section style="padding-top:0"><div class="wrap grid2"><div class="feat info"><h3 style="margin-bottom:16px">Piba Neumarkt</h3><p><strong>Adresse</strong>{ADDR}</p><p><strong>E-Mail</strong><a href="mailto:{C['email']}">{C['email']}</a></p>{f'<p><strong>Telefon</strong>{C["phone"]}</p>' if C['phone'] else ''}
+<section style="padding-top:0"><div class="wrap grid2"><div class="feat info"><h3 style="margin-bottom:16px">Piba Neumarkt</h3><p><strong>Adresse</strong>{ADDR}</p><p><strong>E-Mail</strong><a href="mailto:{C['email']}">{C['email']}</a></p>{f'<p><strong>Telefon</strong><a href="tel:{C["phone"].replace(" ","")}">{C["phone"]}</a></p>' if C['phone'] else ''}
 <a class="btn sm" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query={e(ADDR.replace(' ','+'))}">Route in Google Maps</a></div>
 <div class="feat"><h3 style="margin-bottom:12px">Öffnungszeiten</h3><ul class="hours">{"".join(f"<li><span>{a}</span><b>{b}</b></li>" for a,b in HOURS)}</ul></div></div></section>'''
 pages["kontakt"] = layout("kontakt", "Kontakt & Anfahrt | Piba Neumarkt Pickleball Neumarkt", f"Piba Neumarkt, {ADDR}. Adresse, Öffnungszeiten, Kontakt.", ct, [org_schema()])
@@ -576,7 +576,7 @@ region("pickleball-amberg","Amberg","Amberg, Sulzbach-Rosenberg, Oberpfalz",
 # ───────── RECHTLICHES (Platzhalter!) ─────────
 IMPRESSUM = """<h1>Impressum</h1>
 <p>Moritz Mümmler und Rene Zeltner, PIBA Neumarkt GbR<br>Dreiangelweg 2a<br>92318 Neumarkt<br>Deutschland</p>
-<p>Telefon: <a href="tel:+4917680825335">0176 80825335</a><br>E-Mail: <a href="mailto:pibaneumarkt@gmail.com">pibaneumarkt@gmail.com</a></p>
+<p>Telefon: <a href="tel:+4915168126520">+49 151 68126520</a><br>E-Mail: <a href="mailto:pibaneumarkt@gmail.com">pibaneumarkt@gmail.com</a></p>
 <h2>Vertretungsberechtigte Gesellschafter</h2>
 <p>Moritz Mümmler, Rene Zeltner</p>
 <h2>Umsatzsteuer-Identifikationsnummer gemäß § 27a UStG</h2>
