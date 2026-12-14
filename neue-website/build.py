@@ -88,11 +88,15 @@ def reviews_h():
     link=f'<p style="margin-top:28px"><a class="btn ghost" href="{C["google_reviews_url"]}" rel="noopener" target="_blank">Alle Bewertungen bei Google</a></p>' if C["google_reviews_url"] else ""
     return f'<section style="padding-top:0"><div class="wrap"><div class="head"><p class="eyebrow">Bewertungen</p><h2>Das sagen unsere Spielerinnen und Spieler.</h2></div><div class="grid2 revs">{cards}</div>{link}</div></section>'
 
-GIFTCARD = """<div class="giftcard" aria-hidden="true"{style}>
-<svg class="gc-court" viewBox="0 0 320 200" fill="none" stroke="#fff" stroke-width="1.5"><rect x="150" y="14" width="156" height="172" rx="2"/><path d="M150 100h156M150 52h156M150 148h156M228 52v96"/></svg>
-<div class="gc-top"><span class="gc-brand"><svg viewBox="0 0 729 323" fill="#fff"><rect width="237" height="153"/><rect y="170" width="237" height="153"/><rect x="255" width="102" height="323"/><rect x="373" width="102" height="323"/><rect x="492" width="237" height="153"/><rect x="492" y="170" width="237" height="153"/></svg>PIBA NEUMARKT</span><span class="gc-tag">GIFT CARD</span></div>
-<div class="gc-mid"><strong>Gutschein</strong><em>Eine Runde Pickleball</em></div>
-<div class="gc-bot"><span class="gc-code">•••• •••• ••••</span><svg class="gc-ball" viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#2da0ff"/><g fill="#0a0a0a" opacity=".55"><circle cx="20" cy="9" r="2.4"/><circle cx="11" cy="15" r="2.4"/><circle cx="29" cy="15" r="2.4"/><circle cx="20" cy="20" r="2.4"/><circle cx="11" cy="26" r="2.4"/><circle cx="29" cy="26" r="2.4"/><circle cx="20" cy="31" r="2.4"/></g></svg></div></div>"""
+def giftcard(val, href, rot=""):
+    return f"""<a class="giftcard" href="{href}" aria-label="{val} € Gutschein ansehen"{rot}>
+<svg class="gc-court" viewBox="0 0 320 200" fill="none" stroke="#fff" stroke-width="1.5" aria-hidden="true"><rect x="150" y="14" width="156" height="172" rx="2"/><path d="M150 100h156M150 52h156M150 148h156M228 52v96"/></svg>
+<span class="gc-top"><span class="gc-brand"><svg viewBox="0 0 729 323" fill="#fff" aria-hidden="true"><rect width="237" height="153"/><rect y="170" width="237" height="153"/><rect x="255" width="102" height="323"/><rect x="373" width="102" height="323"/><rect x="492" width="237" height="153"/><rect x="492" y="170" width="237" height="153"/></svg>PIBA NEUMARKT</span><span class="gc-tag">GIFT CARD</span></span>
+<span class="gc-mid"><strong>Gutschein</strong><em>Eine Runde Pickleball</em></span>
+<span class="gc-bot"><span class="gc-val">{val}&nbsp;€</span><svg class="gc-ball" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#2da0ff"/><g fill="#0a0a0a" opacity=".55"><circle cx="20" cy="9" r="2.4"/><circle cx="11" cy="15" r="2.4"/><circle cx="29" cy="15" r="2.4"/><circle cx="20" cy="20" r="2.4"/><circle cx="11" cy="26" r="2.4"/><circle cx="29" cy="26" r="2.4"/><circle cx="20" cy="31" r="2.4"/></g></svg></span></a>"""
+
+def giftpair(href):
+    return '<div class="gcpair">'+giftcard(25,href)+giftcard(50,href)+'</div>'
 
 def layout(path, title, desc, body, schema=None, noindex=False, dark_footer=True):
     url = C["domain"] + ("" if path == "index" else "/" + path)
@@ -234,7 +238,7 @@ home = f'''
 
 <section style="padding-top:0"><div class="wrap"><div class="gift reveal"><div><p class="eyebrow" style="color:#0a0a0a">Geschenkidee</p><h2>Verschenke eine Runde Pickleball.</h2>
 <p>Ob Geburtstag, Weihnachten oder Dankeschön: Mit dem Piba-Gutschein schenkst du Bewegung, Spaß und neue Kontakte.</p><a class="btn" href="{C['gutschein_url']}">Gutschein ansehen</a></div>
-{GIFTCARD.format(style="")}</div></div></section>
+{giftpair(C["gutschein_url"]+"#gutscheine")}</div></div></section>
 
 <section style="padding-top:0"><div class="wrap split"><div><p class="eyebrow">Neu beim Pickleball?</p><h2>Die Regeln in 60 Sekunden.</h2>
 <p class="lead" style="margin-top:8px">Pickleball kombiniert Tennis, Badminton und Tischtennis – und ist in Minuten gelernt.</p>
@@ -270,7 +274,7 @@ def gs_link(v): return C['gs_base']+C['gs_items'][v]
 gs = f'''<section class="page-hero"><div class="wrap split"><div><p class="crumbs"><a href="/">Start</a> / Gutschein</p><h1>Pickleball verschenken in Neumarkt</h1>
 <p class="lead">Der Piba-Gutschein: das Geschenk für Geburtstag, Weihnachten oder als Dankeschön. Einlösbar für Court-Buchung und Open Play, kein Verfallsdatum, sofort per E-Mail.</p>
 <div class="cta-row"><a class="btn" href="#gutscheine">Gutschein kaufen</a><a class="btn ghost" href="/platz-buchen">Zur Buchung</a></div></div>
-{GIFTCARD.format(style=' style="max-width:420px;justify-self:center"')}</div></section>
+{giftpair("#gutscheine")}</div></section>
 <section style="padding-top:0" id="gutscheine"><div class="wrap"><div class="head"><h2>Wähle deinen Wert</h2><p>Sicherer Checkout über CircleSquare. Den Code erhältst du sofort per E-Mail.</p></div>
 <div class="grid3" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr));max-width:760px;margin:0 auto">
 <div class="feat"><div class="ic">🎟️</div><h3>25 € Gutschein</h3><p>Ideal zum Ausprobieren oder als kleines Geschenk.</p><a class="btn" style="margin-top:18px" href="{gs_link(25)}" rel="noopener">25 € Gutschein kaufen</a></div>
