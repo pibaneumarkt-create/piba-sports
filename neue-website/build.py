@@ -15,7 +15,7 @@ C = dict(
     name="Piba Neumarkt",
     street="Dreiangelweg 2a", zip="92318", city="Neumarkt in der Oberpfalz",
     email="pibaneumarkt@gmail.com",
-    google_reviews_url="",         # TODO: Link zum Google-Profil (Bewertungen) eintragen
+    google_reviews_url="https://share.google/21ZyN032xtSU8R9o0",  # vom Kunden geliefert, nicht geprueft
     phone="+49 151 68126520",       # Annahme: +49 (Deutschland), vom Kunden bestaetigen
     instagram="",                  # TODO: Instagram-URL eintragen (optional)
     booking_open=False,            # True setzen, sobald Plätze in Circle Square offen sind
