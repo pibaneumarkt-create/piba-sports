@@ -15,6 +15,7 @@ C = dict(
     name="Piba Neumarkt",
     street="Dreiangelweg 2a", zip="92318", city="Neumarkt in der Oberpfalz",
     email="pibaneumarkt@gmail.com",
+    google_reviews_url="",         # TODO: Link zum Google-Profil (Bewertungen) eintragen
     phone="+49 151 68126520",       # Annahme: +49 (Deutschland), vom Kunden bestaetigen
     instagram="",                  # TODO: Instagram-URL eintragen (optional)
     booking_open=False,            # True setzen, sobald Plätze in Circle Square offen sind
@@ -75,6 +76,17 @@ FAQ = [
 
 def link(h):  # relative to root, works on any static host
     return h
+
+REVIEWS = [
+ ("Luisa J.","Die Pickleball-Plätze in Neumarkt sind wirklich super! Die Anlage ist super gepflegt und modern – da macht es einfach Spaß, direkt loszuspielen. … Man findet total leicht Anschluss und Spielpartner, egal ob man alleine kommt oder mit Freunden."),
+ ("Markus M.","Habe letztens das erste Mal gespielt und nicht das letzte Mal. Buchung funktioniert über die Webseite problemlos und es gibt sehr viele und unterschiedliche Angebote an Termin und Levels der Spielklassen, sodass für jeden was dabei ist."),
+ ("Rico B.","Wunderschöne Plätze, eine super unterstützende Pickleball-Community und mega freundliche Inhaber mit richtig kreativen Event-Ideen. Hier fühlt man sich einfach wohl und hat richtig Spaß am Sport."),
+ ("Lisa P.","Anfänger können entspannt mit einsteigen und sich super schnell verbessern. Drei gepflegte neue Plätze bieten Platz für bis zu 12 Personen. … Bälle und Schläger sind immer vor Ort, die Regeln sind einfach erklärt. Unbedingt ausprobieren!"),
+]
+def reviews_h():
+    cards="".join(f'<figure class="rev reveal"><div class="stars" role="img" aria-label="5 von 5 Sternen">★★★★★</div><blockquote>„{e(q)}“</blockquote><figcaption><span class="av" aria-hidden="true">{e(n[0])}</span><span><b>{e(n)}</b><small>Google-Bewertung</small></span></figcaption></figure>' for n,q in REVIEWS)
+    link=f'<p style="margin-top:28px"><a class="btn ghost" href="{C["google_reviews_url"]}" rel="noopener" target="_blank">Alle Bewertungen bei Google</a></p>' if C["google_reviews_url"] else ""
+    return f'<section style="padding-top:0"><div class="wrap"><div class="head"><p class="eyebrow">Bewertungen</p><h2>Das sagen unsere Spielerinnen und Spieler.</h2></div><div class="grid2 revs">{cards}</div>{link}</div></section>'
 
 def layout(path, title, desc, body, schema=None, noindex=False, dark_footer=True):
     url = C["domain"] + ("" if path == "index" else "/" + path)
@@ -208,6 +220,8 @@ home = f'''
 
 <section id="ablauf"><div class="wrap"><div class="head"><p class="eyebrow">So einfach geht's</p><h2>In 4 Schritten zum ersten Match</h2><p>Keine Vorkenntnisse, keine eigene Ausrüstung – einfach buchen und loslegen.</p></div>
 <div class="steps">{"".join(f'<div class="step reveal"><h3>{e(t)}</h3><p>{e(d)}</p></div>' for t,d in steps)}</div></div></section>
+
+{reviews_h()}
 
 <section style="padding-top:0"><div class="wrap"><div class="head"><p class="eyebrow">Impressionen</p><h2>Echte Spiele. Echte Community.</h2><p>Turniere, Open Play und Abende auf unseren Courts in Neumarkt.</p></div>
 <div class="gallery">{"".join(f'<img class="photo reveal" src="/assets/images/{n}.jpg" width="{w}" height="{h}" loading="lazy" alt="{e(a)}">' for n,w,h,a in GALLERY)}</div></div></section>

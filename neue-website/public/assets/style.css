@@ -238,3 +238,10 @@ fieldset{min-width:0}.opt{position:relative}.wizard{overflow:hidden}
 .tcard{background:linear-gradient(160deg,#1a1f27 0%,#0d0d0d 70%)}
 .tthumb{position:absolute;top:24px;right:24px;width:150px;height:190px;object-fit:cover;object-position:center 30%;border-radius:18px;transform:rotate(3deg);box-shadow:0 14px 30px -10px rgba(0,0,0,.7);border:3px solid rgba(255,255,255,.9)}
 @media(max-width:560px){.tthumb{width:110px;height:140px;top:18px;right:18px}}
+
+.revs{gap:20px}.rev{margin:0;padding:28px;border-radius:var(--r);background:var(--soft);display:flex;flex-direction:column;gap:14px}
+.rev .stars{color:var(--accent);letter-spacing:2px;font-size:18px}
+.rev blockquote{font-size:16.5px;line-height:1.6;margin:0}
+.rev figcaption{display:flex;align-items:center;gap:12px;margin-top:auto}
+.rev .av{width:40px;height:40px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-weight:800}
+.rev figcaption b{display:block;line-height:1.2}.rev small{color:var(--mute);font-size:13.5px}
