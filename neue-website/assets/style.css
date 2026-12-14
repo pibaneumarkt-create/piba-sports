@@ -268,3 +268,11 @@ border:1px solid rgba(255,255,255,.16);box-shadow:0 30px 50px -18px rgba(0,0,0,.
 @media(min-width:981px){.gift{grid-template-columns:.85fr 1.35fr}}
 @media(max-width:700px){.gcpair{grid-template-columns:1fr;gap:22px;max-width:380px;margin:0 auto;width:100%}.gcpair .giftcard:nth-child(2){transform:rotate(2deg)}}
 .gc-mid em{font-size:6.2cqw;letter-spacing:-.02em;margin-top:1cqw}
+
+.comm{display:flex;flex-direction:column;gap:8px;padding:30px;border-radius:var(--r);background:var(--soft);text-decoration:none;color:inherit;border:1.5px solid transparent;transition:.25s}
+.comm:hover,.comm:focus-visible{border-color:var(--ink);transform:translateY(-4px);outline:none}
+.comm .ci{width:52px;height:52px;border-radius:16px;background:var(--ink);color:#fff;display:grid;place-items:center;margin-bottom:6px}
+.comm .ci svg{width:28px;height:28px}
+.comm h3{font-size:1.35rem;letter-spacing:-.02em}.comm p{color:var(--mute);font-size:16px}
+.comm b{margin-top:8px;color:var(--accent)}
+.prose h1{font-size:clamp(1.9rem,8.4vw,4.2rem);overflow-wrap:break-word}

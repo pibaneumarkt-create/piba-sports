@@ -17,7 +17,8 @@ C = dict(
     email="pibaneumarkt@gmail.com",
     google_reviews_url="https://share.google/21ZyN032xtSU8R9o0",  # vom Kunden geliefert, nicht geprueft
     phone="+49 151 68126520",       # Annahme: +49 (Deutschland), vom Kunden bestaetigen
-    instagram="",                  # TODO: Instagram-URL eintragen (optional)
+    instagram="https://www.instagram.com/pibaneumarkt/",
+    whatsapp_group="https://chat.whatsapp.com/KkPwEzR2aiM0sXCNG4aWZj",
     booking_open=False,            # True setzen, sobald Plätze in Circle Square offen sind
     booking_open_text="Buchungen starten im neuen Jahr",
     circle_club_id="5065280c-2e1c-4e52-a499-8928ce00213b",
@@ -98,6 +99,14 @@ def giftcard(val, href, rot=""):
 def giftpair(href):
     return '<div class="gcpair">'+giftcard(25,href)+giftcard(50,href)+'</div>'
 
+IG_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg>'
+WA_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5l1.3-4.3A8.5 8.5 0 1 1 8 19.3z"/><path d="M9 8.6c.3 3 2.6 5.5 5.8 6.4l1.2-1.4-2.2-1.1-.9.8c-1-.4-1.9-1.3-2.4-2.3l.8-.9-1.1-2.2z" fill="currentColor" stroke="none"/></svg>'
+
+def community_h():
+    ig=f'<a class="comm reveal" href="{C["instagram"]}" target="_blank" rel="noopener"><span class="ci">{IG_SVG}</span><h3>Instagram</h3><p>Rund 3.000 Spielerinnen und Spieler folgen uns. Bilder, Turniere und Neuigkeiten von den Courts.</p><b>@pibaneumarkt folgen →</b></a>' if C["instagram"] else ""
+    wa=f'<a class="comm reveal" href="{C["whatsapp_group"]}" target="_blank" rel="noopener"><span class="ci">{WA_SVG}</span><h3>WhatsApp-Gruppe</h3><p>Über 200 Mitglieder tauschen sich aus, suchen Mitspieler und sagen, wo gerade ein Match frei ist.</p><b>Gruppe beitreten →</b></a>' if C["whatsapp_group"] else ""
+    return f'<section style="padding-top:0"><div class="wrap"><div class="head"><p class="eyebrow">Community</p><h2>Bleib dran, spiel mit.</h2><p>Folge uns und finde Mitspieler für dein nächstes Match.</p></div><div class="grid2">{ig}{wa}</div></div></section>'
+
 def layout(path, title, desc, body, schema=None, noindex=False, dark_footer=True):
     url = C["domain"] + ("" if path == "index" else "/" + path)
     nav = "".join(f'<li><a href="{h}">{e(t)}</a></li>' for t, h in NAV[:3])
@@ -139,7 +148,7 @@ def layout(path, title, desc, body, schema=None, noindex=False, dark_footer=True
 <div><a class="logo" href="/" style="color:#fff"><span class="wm">PIBA NEUMARKT</span></a>
 <p style="color:#9a9a9a;margin-top:16px;max-width:300px;font-size:15px">Die Outdoor-Pickleball-Anlage in Neumarkt in der Oberpfalz. Bekannt aus Bayern 3, Sat.1, BR24, NN &amp; Mittelbayerische.</p></div>
 <div><h4>Spielen</h4><ul><li><a href="/platz-buchen">Platz buchen</a></li><li><a href="/platz-buchen#open-play">Open Play</a></li><li><a href="/preise">Preise</a></li><li><a href="/mitgliedschaften">Mit Mitgliedschaft spielen</a></li><li><a href="/pickleball-ausruestung">Ausrüstung</a></li><li><a href="/training">Training</a></li><li><a href="/pickleball-lernen">Pickleball lernen</a></li><li><a href="/firmenevents">Firmenevents</a></li><li><a href="/geburtstage">Geburtstage</a></li><li><a href="/turniere">Turniere</a></li><li><a href="/feriencamps">Feriencamps</a></li></ul></div>
-<div><h4>Piba</h4><ul><li><a href="/ueber-uns">Über uns</a></li><li><a href="{C['gutschein_url']}">Gutschein</a></li><li><a href="/kontakt">Kontakt &amp; Anfahrt</a></li><li><a href="{C['app_store']}" rel="noopener">CircleSquare App</a></li>{f'<li><a href="{C["instagram"]}" rel="noopener">Instagram</a></li>' if C['instagram'] else ''}</ul></div>
+<div><h4>Piba</h4><ul><li><a href="/ueber-uns">Über uns</a></li><li><a href="{C['gutschein_url']}">Gutschein</a></li><li><a href="/kontakt">Kontakt &amp; Anfahrt</a></li><li><a href="{C['app_store']}" rel="noopener">CircleSquare App</a></li>{f'<li><a href="{C["instagram"]}" rel="noopener" target="_blank">Instagram</a></li>' if C['instagram'] else ''}{f'<li><a href="{C["whatsapp_group"]}" rel="noopener" target="_blank">WhatsApp-Gruppe</a></li>' if C['whatsapp_group'] else ''}</ul></div>
 <div><h4>Region</h4><ul><li><a href="/pickleball-nuernberg">Pickleball Nürnberg</a></li><li><a href="/pickleball-regensburg">Pickleball Regensburg</a></li><li><a href="/pickleball-amberg">Pickleball Amberg</a></li></ul><h4 style="margin-top:22px">Besuch uns</h4><p style="color:#e5e5e5;font-size:15px">{C['street']}<br>{C['zip']} {C['city']}<br><br><a href="mailto:{C['email']}">{C['email']}</a>{('<br>'+C['phone']) if C['phone'] else ''}</p></div>
 </div><div class="fbot"><span>© 2026 {C['name']}</span><span><a href="/impressum">Impressum</a> · <a href="/datenschutz">Datenschutz</a></span></div></div></footer>
 <script src="/assets/site.js" defer></script>
@@ -154,7 +163,7 @@ def org_schema():
     return {"@context":"https://schema.org","@type":"SportsActivityLocation","@id":C["domain"]+"/#club","name":"Piba Neumarkt",
      "description":"Outdoor-Pickleball-Anlage in Neumarkt in der Oberpfalz mit 3 Courts: Open Play, Platzbuchung, Firmenevents, Gutscheine.",
      "url":C["domain"],"image":C["domain"]+"/assets/og-image.jpg","email":C["email"],**({"telephone":C["phone"]} if C["phone"] else {}),
-     "sport":"Pickleball","priceRange":"€€","currenciesAccepted":"EUR","areaServed":["Neumarkt in der Oberpfalz","Nürnberg","Regensburg","Amberg","Altdorf"],
+     **({"sameAs":[C["instagram"]]} if C["instagram"] else {}),"sport":"Pickleball","priceRange":"€€","currenciesAccepted":"EUR","areaServed":["Neumarkt in der Oberpfalz","Nürnberg","Regensburg","Amberg","Altdorf"],
      "address":{"@type":"PostalAddress","streetAddress":C["street"],"postalCode":C["zip"],"addressLocality":"Neumarkt in der Oberpfalz","addressRegion":"Bayern","addressCountry":"DE"},
      "amenityFeature":[{"@type":"LocationFeatureSpecification","name":"Schläger-Verleih","value":True}]}
 
@@ -233,6 +242,8 @@ home = f'''
 
 {reviews_h()}
 
+{community_h()}
+
 <section style="padding-top:0"><div class="wrap"><div class="head"><p class="eyebrow">Impressionen</p><h2>Echte Spiele. Echte Community.</h2><p>Turniere, Open Play und Abende auf unseren Courts in Neumarkt.</p></div>
 <div class="gallery">{"".join(f'<img class="photo reveal" src="/assets/images/{n}.jpg" width="{w}" height="{h}" loading="lazy" alt="{e(a)}">' for n,w,h,a in GALLERY)}</div></div></section>
 
@@ -263,7 +274,7 @@ book = f'''<section class="page-hero"><div class="wrap"><p class="crumbs"><a hre
 <section style="padding-top:0"><div class="wrap"><img class="photo" src="/assets/images/gruppe-turnier.jpg" width="1800" height="1350" alt="Viele Spielerinnen und Spieler beim Gruppenfoto auf den Courts von Piba Neumarkt in Neumarkt" style="aspect-ratio:16/9;object-fit:cover;object-position:center 60%;margin-bottom:32px">{notice()}{cards("")}</div></section>
 <section style="padding-top:0" id="kalender"><div class="wrap"><div class="head"><h2>Buchungskalender</h2><p>Court-Verfügbarkeit in Echtzeit.</p></div>
 <div class="booking-box"><div id="circlesquare-court-availability"></div></div></div></section>
-<section style="padding-top:0" id="open-play"><div class="wrap"><div class="head"><h2>Open Play &amp; Events</h2><p>Komm allein, spiel mit anderen: ab {C['price_open']} € pro Person, Schläger inklusive.</p></div>
+<section style="padding-top:0" id="open-play"><div class="wrap"><div class="head"><h2>Open Play &amp; Events</h2><p>Komm allein, spiel mit anderen: ab {C['price_open']} € pro Person, Schläger inklusive. Mitspieler gesucht? <a href="{C['whatsapp_group']}" target="_blank" rel="noopener">Komm in unsere WhatsApp-Gruppe.</a></p></div>
 <div class="booking-box"><div id="circlesquare-events"></div></div></div></section>
 <section class="dark"><div class="wrap" style="max-width:860px"><div class="head"><h2>Fragen zur Buchung</h2></div><div class="faqdark">{faq_html().replace("<details>","<details style='border-color:#2a2a2a'>").replace("<p>","<p style='color:#b5b5b5'>")}</div></div></section>'''
 pages["platz-buchen"] = layout("platz-buchen", "Pickleball Platz buchen Neumarkt | Court ab 22 € – Piba",
@@ -426,6 +437,7 @@ event_page("pickleball-brunch",
 # ───────── KONTAKT ─────────
 ct = f'''<section class="page-hero"><div class="wrap"><p class="crumbs"><a href="/">Start</a> / Kontakt</p><h1>Kontakt &amp; Anfahrt</h1></div></section>
 <section style="padding-top:0"><div class="wrap grid2"><div class="feat info"><h3 style="margin-bottom:16px">Piba Neumarkt</h3><p><strong>Adresse</strong>{ADDR}</p><p><strong>E-Mail</strong><a href="mailto:{C['email']}">{C['email']}</a></p>{f'<p><strong>Telefon</strong><a href="tel:{C["phone"].replace(" ","")}">{C["phone"]}</a></p>' if C['phone'] else ''}
+<p><strong>Social</strong><a href="{C['instagram']}" target="_blank" rel="noopener">Instagram @pibaneumarkt</a><br><a href="{C['whatsapp_group']}" target="_blank" rel="noopener">WhatsApp-Gruppe</a></p>
 <a class="btn sm" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query={e(ADDR.replace(' ','+'))}">Route in Google Maps</a></div>
 <div class="feat"><h3 style="margin-bottom:12px">Öffnungszeiten</h3><ul class="hours">{"".join(f"<li><span>{a}</span><b>{b}</b></li>" for a,b in HOURS)}</ul></div></div></section>'''
 pages["kontakt"] = layout("kontakt", "Kontakt & Anfahrt | Piba Neumarkt Pickleball Neumarkt", f"Piba Neumarkt, {ADDR}. Adresse, Öffnungszeiten, Kontakt.", ct, [org_schema()])
@@ -635,7 +647,7 @@ DATENSCHUTZ = """<h1>Datenschutzerklärung</h1>
 <p>Auf einigen Seiten zeigen wir ein Erklärvideo zu den Pickleball-Regeln von YouTube. Es wird erst geladen, wenn du auf das Vorschaubild klickst. Wir verwenden dafür die erweiterte Datenschutz-Variante (youtube-nocookie.com). Beim Klick wird eine Verbindung zu YouTube (Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland) hergestellt und deine IP-Adresse übermittelt. YouTube kann dabei auf deinem Gerät Informationen speichern oder abrufen.</p>
 <p>Rechtsgrundlage ist deine Einwilligung durch den Klick (Art. 6 Abs. 1 lit. a DSGVO, § 25 Abs. 1 TDDDG). Du kannst sie jederzeit widerrufen, indem du die Seite verlässt oder das Video nicht startest. Mehr erfährst du in der Datenschutzerklärung von Google.</p>
 <h2>7. Externe Links</h2>
-<p>Unsere Seite enthält Links zu anderen Angeboten, zum Beispiel Google Maps (Anfahrt), den App Stores von Apple und Google, pickleball-tournament.de (Turnieranmeldung) und Presseberichten. Beim Anklicken verlässt du unsere Seite. Erst dann werden Daten an den jeweiligen Anbieter übertragen. Für deren Datenverarbeitung gelten die dortigen Datenschutzerklärungen.</p>
+<p>Unsere Seite enthält Links zu anderen Angeboten, zum Beispiel Google Maps (Anfahrt), den App Stores von Apple und Google, pickleball-tournament.de (Turnieranmeldung), Presseberichten sowie unserem Instagram-Profil (Meta Platforms Ireland Limited) und unserer WhatsApp-Gruppe (WhatsApp Ireland Limited). Wer der WhatsApp-Gruppe beitritt, ist für die anderen Mitglieder mit seiner Telefonnummer bzw. seinem Profilnamen sichtbar. Der Beitritt ist freiwillig. Beim Anklicken verlässt du unsere Seite. Erst dann werden Daten an den jeweiligen Anbieter übertragen. Für deren Datenverarbeitung gelten die dortigen Datenschutzerklärungen.</p>
 <h2>8. Cookies und Tracking</h2>
 <p>Wir setzen auf dieser Website selbst keine Cookies, keine Analyse- oder Tracking-Werkzeuge und keine Werbung ein. Wir laden keine Schriftarten von externen Servern. [bitte prüfen: ob der CircleSquare-Kalender oder -Checkout eigene Cookies setzt, und das hier ergänzen]</p>
 <h2>9. Verschlüsselung</h2>
