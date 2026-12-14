@@ -92,7 +92,7 @@ def giftcard(val, href, rot=""):
     return f"""<a class="giftcard" href="{href}" aria-label="{val} € Gutschein ansehen"{rot}>
 <svg class="gc-court" viewBox="0 0 320 200" fill="none" stroke="#fff" stroke-width="1.5" aria-hidden="true"><rect x="150" y="14" width="156" height="172" rx="2"/><path d="M150 100h156M150 52h156M150 148h156M228 52v96"/></svg>
 <span class="gc-top"><span class="gc-brand"><svg viewBox="0 0 729 323" fill="#fff" aria-hidden="true"><rect width="237" height="153"/><rect y="170" width="237" height="153"/><rect x="255" width="102" height="323"/><rect x="373" width="102" height="323"/><rect x="492" width="237" height="153"/><rect x="492" y="170" width="237" height="153"/></svg>PIBA NEUMARKT</span><span class="gc-tag">GIFT CARD</span></span>
-<span class="gc-mid"><strong>Gutschein</strong><em>Eine Runde Pickleball</em></span>
+<span class="gc-mid"><strong>Gutschein</strong><em>Pickleball</em></span>
 <span class="gc-bot"><span class="gc-val">{val}&nbsp;€</span><svg class="gc-ball" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#2da0ff"/><g fill="#0a0a0a" opacity=".55"><circle cx="20" cy="9" r="2.4"/><circle cx="11" cy="15" r="2.4"/><circle cx="29" cy="15" r="2.4"/><circle cx="20" cy="20" r="2.4"/><circle cx="11" cy="26" r="2.4"/><circle cx="29" cy="26" r="2.4"/><circle cx="20" cy="31" r="2.4"/></g></svg></span></a>"""
 
 def giftpair(href):
@@ -237,7 +237,7 @@ home = f'''
 <div class="gallery">{"".join(f'<img class="photo reveal" src="/assets/images/{n}.jpg" width="{w}" height="{h}" loading="lazy" alt="{e(a)}">' for n,w,h,a in GALLERY)}</div></div></section>
 
 <section style="padding-top:0"><div class="wrap"><div class="gift reveal"><div><p class="eyebrow" style="color:#0a0a0a">Geschenkidee</p><h2>Verschenke eine Runde Pickleball.</h2>
-<p>Ob Geburtstag, Weihnachten oder Dankeschön: Mit dem Piba-Gutschein schenkst du Bewegung, Spaß und neue Kontakte.</p><a class="btn" href="{C['gutschein_url']}">Gutschein ansehen</a></div>
+<p>Ob Geburtstag, Weihnachten oder Dankeschön: Mit dem Piba-Gutschein schenkst du Bewegung, Spaß und neue Kontakte. Einlösbar für alle Aktivitäten bei uns auf den Pickleball-Courts: ob Open Play, Court oder Event.</p><a class="btn" href="{C['gutschein_url']}">Gutschein ansehen</a></div>
 {giftpair(C["gutschein_url"]+"#gutscheine")}</div></div></section>
 
 <section style="padding-top:0"><div class="wrap split"><div><p class="eyebrow">Neu beim Pickleball?</p><h2>Die Regeln in 60 Sekunden.</h2>
