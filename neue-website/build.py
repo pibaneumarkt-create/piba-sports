@@ -71,7 +71,7 @@ FAQ = [
  ("Wie buche ich einen Platz?", "Online über unseren Buchungskalender (CircleSquare) oder in der CircleSquare-App. Dort siehst du alle freien Zeiten in Echtzeit."),
  ("Wo finde ich die Courts?", f"Unsere 3 Outdoor-Courts liegen in {ADDR}."),
  ("Kann ich Firmenevent, Geburtstag oder Teamausflug buchen?", "Ja. Wir vermieten die gesamte Anlage exklusiv – auf Wunsch mit Trainer und eigenem Barbetrieb. Schreib uns am besten mindestens eine Woche vorher."),
- ("Gibt es Gutscheine?", "Ja – Pickleball-Gutscheine sind ein perfektes Geschenk für Geburtstag, Weihnachten oder als Dankeschön fürs Team."),
+ ("Gibt es Gutscheine?", "Ja – Pickleball-Gutscheine sind ein perfektes Geschenk für Geburtstag, Jubiläum oder als Dankeschön fürs Team."),
 ]
 
 def link(h):  # relative to root, works on any static host
@@ -237,7 +237,7 @@ home = f'''
 <div class="gallery">{"".join(f'<img class="photo reveal" src="/assets/images/{n}.jpg" width="{w}" height="{h}" loading="lazy" alt="{e(a)}">' for n,w,h,a in GALLERY)}</div></div></section>
 
 <section style="padding-top:0"><div class="wrap"><div class="gift reveal"><div><p class="eyebrow" style="color:#0a0a0a">Geschenkidee</p><h2>Verschenke eine Runde Pickleball.</h2>
-<p>Ob Geburtstag, Weihnachten oder Dankeschön: Mit dem Piba-Gutschein schenkst du Bewegung, Spaß und neue Kontakte. Einlösbar für alle Aktivitäten bei uns auf den Pickleball-Courts: ob Open Play, Court oder Event.</p><a class="btn" href="{C['gutschein_url']}">Gutschein ansehen</a></div>
+<p>Ob Geburtstag, Jubiläum oder Dankeschön: Mit dem Piba-Gutschein schenkst du Bewegung, Spaß und neue Kontakte. Einlösbar für alle Aktivitäten bei uns auf den Pickleball-Courts: ob Open Play, Court oder Event.</p><a class="btn" href="{C['gutschein_url']}">Gutschein ansehen</a></div>
 {giftpair(C["gutschein_url"]+"#gutscheine")}</div></div></section>
 
 <section style="padding-top:0"><div class="wrap split"><div><p class="eyebrow">Neu beim Pickleball?</p><h2>Die Regeln in 60 Sekunden.</h2>
@@ -272,17 +272,17 @@ pages["platz-buchen"] = layout("platz-buchen", "Pickleball Platz buchen Neumarkt
 # ───────── GUTSCHEIN ─────────
 def gs_link(v): return C['gs_base']+C['gs_items'][v]
 gs = f'''<section class="page-hero"><div class="wrap split"><div><p class="crumbs"><a href="/">Start</a> / Gutschein</p><h1>Pickleball verschenken in Neumarkt</h1>
-<p class="lead">Der Piba-Gutschein: das Geschenk für Geburtstag, Weihnachten oder als Dankeschön. Einlösbar für Court-Buchung und Open Play, kein Verfallsdatum, sofort per E-Mail.</p>
+<p class="lead">Der Piba-Gutschein: das Geschenk für Geburtstag, Jubiläum oder als Dankeschön. Einlösbar für Court-Buchung und Open Play, kein Verfallsdatum, sofort per E-Mail.</p>
 <div class="cta-row"><a class="btn" href="#gutscheine">Gutschein kaufen</a><a class="btn ghost" href="/platz-buchen">Zur Buchung</a></div></div>
 {giftpair("#gutscheine")}</div></section>
 <section style="padding-top:0" id="gutscheine"><div class="wrap"><div class="head"><h2>Wähle deinen Wert</h2><p>Sicherer Checkout über CircleSquare. Den Code erhältst du sofort per E-Mail.</p></div>
 <div class="grid3" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr));max-width:760px;margin:0 auto">
 <div class="feat"><div class="ic">🎟️</div><h3>25 € Gutschein</h3><p>Ideal zum Ausprobieren oder als kleines Geschenk.</p><a class="btn" style="margin-top:18px" href="{gs_link(25)}" rel="noopener">25 € Gutschein kaufen</a></div>
-<div class="feat" style="border-color:#0a0a0a"><div class="ic">🎁</div><h3>50 € Gutschein</h3><p>Beliebteste Option: das Geschenk für Geburtstag, Weihnachten oder einfach so.</p><a class="btn lime" style="margin-top:18px" href="{gs_link(50)}" rel="noopener">50 € Gutschein kaufen</a></div></div>
+<div class="feat" style="border-color:#0a0a0a"><div class="ic">🎁</div><h3>50 € Gutschein</h3><p>Beliebteste Option: das Geschenk für Geburtstag, Jubiläum oder einfach so.</p><a class="btn lime" style="margin-top:18px" href="{gs_link(50)}" rel="noopener">50 € Gutschein kaufen</a></div></div>
 <div class="prose" style="margin-top:56px"><h2>So funktioniert's</h2><ul><li>Wert auswählen und sicher bezahlen</li><li>Gutschein-Code sofort per E-Mail erhalten</li><li>Code weitergeben oder ausdrucken</li><li>Beim Buchen von Court oder Open Play in Neumarkt eingeben</li></ul>
 <p>Du möchtest einen anderen Betrag oder einen Firmen-Gutschein? <a href="mailto:{C['email']}?subject=Gutschein%20Piba%20Sports">Schreib uns kurz.</a></p></div></div></section>'''
 pages["gutschein"] = layout("gutschein", "Pickleball-Gutschein Neumarkt | Geschenkidee – Piba Neumarkt",
-    "Pickleball-Gutschein in Neumarkt verschenken: Open Play, Court oder Wertgutschein. Die Geschenkidee für Geburtstag und Weihnachten von Piba Neumarkt.", gs, [org_schema()])
+    "Pickleball-Gutschein in Neumarkt verschenken: Open Play, Court oder Wertgutschein. Die Geschenkidee für jeden Anlass von Piba Neumarkt.", gs, [org_schema()])
 
 # ───────── PICKLEBALL LERNEN ─────────
 learn = f'''<section class="page-hero"><div class="wrap"><p class="crumbs"><a href="/">Start</a> / Pickleball lernen</p><h1>Pickleball lernen: Regeln einfach erklärt</h1>
