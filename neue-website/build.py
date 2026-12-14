@@ -107,6 +107,11 @@ def community_h():
     wa=f'<a class="comm reveal" href="{C["whatsapp_group"]}" target="_blank" rel="noopener"><span class="ci">{WA_SVG}</span><h3>WhatsApp-Community</h3><p>Tritt der Community bei und such dir dort deine Gruppe. Über 200 Mitglieder teilen aktuelle Matches und finden Mitspieler.</p><b>Community beitreten →</b></a>' if C["whatsapp_group"] else ""
     return f'<section style="padding-top:0"><div class="wrap"><div class="head"><p class="eyebrow">Community</p><h2>Bleib dran, spiel mit.</h2><p>Folge uns und finde Mitspieler für dein nächstes Match.</p></div><div class="grid2">{ig}{wa}</div></div></section>'
 
+def ba_slider(before, after, alt_b, alt_a, label):
+    return f"""<figure class="ba reveal" style="--pos:50%"><div class="ba-stage"><img src="/assets/images/{before}.jpg" alt="{alt_b}" width="1800" height="1200" loading="lazy"><img class="ba-after" src="/assets/images/{after}.jpg" alt="{alt_a}" width="1800" height="1200" loading="lazy">
+<span class="ba-tag l">Damals</span><span class="ba-tag r">Heute</span><span class="ba-line" aria-hidden="true"><i>↔</i></span>
+<input type="range" min="0" max="100" value="50" aria-label="{label}: Regler zwischen damals und heute verschieben"></div><figcaption>{label}</figcaption></figure>"""
+
 def layout(path, title, desc, body, schema=None, noindex=False, dark_footer=True):
     url = C["domain"] + ("" if path == "index" else "/" + path)
     nav = "".join(f'<li><a href="{h}">{e(t)}</a></li>' for t, h in NAV[:3])
@@ -459,6 +464,10 @@ about = f"""<section class="page-hero"><div class="wrap split"><div><p class="cr
 <p>Kurzerhand haben wir dort improvisierte Pickleball-Felder abgeklebt und Freunde eingeladen. Die Reaktion: Begeisterung pur. Für uns war das der Startschuss, Pickleball in Neumarkt groß zu machen.</p>
 <p>Heute stehen auf genau diesem Platz unsere professionellen Pickleball-Courts mit hochwertigem Rebound-Ace-Belag. Seit April 2024 haben über 1.000 Spielerinnen und Spieler aus ganz Deutschland bei uns gespielt – darunter auch einige der besten Pickleball-Spieler Europas.</p></div>
 {img("gruender",1050,1400,"Die Gründer Rene und Moritz von Piba Neumarkt in Neumarkt","aspect-ratio:4/5;object-fit:cover;object-position:center 25%")}</div></section>
+<section class="dark"><div class="wrap"><div class="head"><p class="eyebrow">Damals und heute</p><h2>Von der Teerfläche zur Pickleball-Anlage.</h2><p>Zieh den Regler und sieh, was aus Omas altem Tennisplatz geworden ist.</p></div>
+<div class="grid2">{ba_slider("damals-drohne-schraeg","drohne-courts","Der alte Tennisplatz mit abgeklebten Pickleball-Linien, Blick von oben","Die fertigen Pickleball-Courts von Piba Neumarkt, Blick von oben","Der Platz von schräg oben")}{ba_slider("damals-drohne-front","luftbild-top","Drei abgeklebte Pickleball-Felder auf dem alten Tennisplatz, Drohnenfoto","Die drei Profi-Courts mit Rebound-Ace-Belag, Drohnenfoto von oben","Die drei Courts von oben")}</div>
+<div class="head" style="margin-top:56px"><p class="eyebrow">So haben wir angefangen</p><h3 style="font-size:1.6rem">Abgeklebte Linien, Freunde und ganz viel Begeisterung.</h3></div>
+<div class="grid3 old">{img("damals-seite",1800,1199,"Freunde spielen Pickleball auf dem alten Tennisplatz in Neumarkt")}{img("damals-return",1800,1200,"Zwei Spieler beim Return auf dem noch abgeklebten Platz")}{img("damals-rueckhand",1800,1200,"Spieler mit Schläger beim Pickleball auf dem alten Tennisplatz")}</div></div></section>
 <section><div class="wrap split"><div class="prose"><p class="eyebrow">Zu Gast</p><h2>Besuch aus der Stadt</h2><p>Auch Oberbürgermeister Markus Ochsenkühn und sein Team waren bei uns auf dem Court zu Gast.</p></div>
 {img("gaeste-oberbuergermeister",787,1400,"Oberbürgermeister Markus Ochsenkühn und sein Team zu Gast bei Piba Neumarkt in Neumarkt","aspect-ratio:4/5;object-fit:cover;object-position:center 60%")}</div></section>
 <section class="dark"><div class="wrap split"><div><p class="eyebrow">Unsere Vision</p><h2>Pickleball in Deutschland bekannter machen.</h2>
