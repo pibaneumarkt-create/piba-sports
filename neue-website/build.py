@@ -642,7 +642,6 @@ IMPRESSUM = """<h1>Impressum</h1>
 b = f'<section class="page-hero"><div class="wrap prose">{IMPRESSUM}</div></section>'
 pages["impressum"] = layout("impressum", "Impressum | Piba Neumarkt", "Impressum von Piba Neumarkt GbR, Dreiangelweg 2a, 92318 Neumarkt.", b, noindex=True)
 DATENSCHUTZ = """<h1>Datenschutzerklärung</h1>
-<!-- Stand Dezember 2026. Vor dem Livegang rechtlich gegenlesen lassen (nicht anwaltlich geprueft). -->
 <p>Der Schutz deiner Daten ist uns wichtig. Hier erfährst du, welche personenbezogenen Daten beim Besuch dieser Website und bei der Nutzung unserer Angebote verarbeitet werden.</p>
 <h2>1. Verantwortlicher</h2>
 <p>Moritz Mümmler und Rene Zeltner, PIBA Neumarkt GbR<br>Dreiangelweg 2a, 92318 Neumarkt, Deutschland<br>Telefon: <a href="tel:+4915168126520">+49 151 68126520</a><br>E-Mail: <a href="mailto:play@pibaneumarkt.de">play@pibaneumarkt.de</a></p>
