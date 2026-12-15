@@ -68,7 +68,7 @@ FAQ = [
  ("Was kostet Pickleball in Neumarkt?", f"Open Play gibt es ab {C['price_open']} € pro Person (Schläger-Verleih inklusive). Ein kompletter Court kostet ab {C['price_court']} € pro Stunde für bis zu 4 Spieler. Für Firmenevents und die exklusive Buchung der gesamten Anlage erstellen wir ein individuelles Angebot."),
  ("Brauche ich eigene Ausrüstung?", "Nein. Schläger und Bälle kannst du bei uns leihen – beim Open Play ist das im Preis enthalten. Wir empfehlen Sportschuhe mit heller Sohle."),
  ("Was ist der Unterschied zwischen Open Play und Platzbuchung?", "Beim Open Play kommst du allein oder mit Freunden und spielst gemeinsam mit anderen Teilnehmern – ideal zum Einsteigen und Leute kennenlernen. Bei der Platzbuchung hast du den gesamten Court exklusiv für deine Gruppe."),
- ("Kann ich als kompletter Anfänger kommen?", "Unbedingt. Pickleball ist eine der einsteigerfreundlichsten Racketsportarten. Nach ca. 10 Minuten Einweisung spielst du mit – Anfänger sind bei jedem Open Play ausdrücklich willkommen."),
+ ("Kann ich als kompletter Anfänger kommen?", "Unbedingt. Pickleball ist eine der einsteigerfreundlichsten Racketsportarten. Nach ca. 10 Minuten Einweisung spielst du mit – Anfänger sind bei jedem Open Play ausdrücklich willkommen. Im Buchungskalender findest du Open Plays für verschiedene Level (Anfänger, Intermediate, Pro) und monatlich ein Anfängertraining."),
  ("Wie buche ich einen Platz?", "Online über unseren Buchungskalender (CircleSquare) oder in der CircleSquare-App. Dort siehst du alle freien Zeiten in Echtzeit."),
  ("Was passiert bei Regen oder schlechtem Wetter?", "Regnet es zu Beginn oder während des Spielens, kannst du deine Buchung komplett kostenlos stornieren. Schreib uns dazu eine E-Mail mit deiner Buchung. Du bekommst dein Geld zurück oder einen Gutschein zum Neubuchen. Auch vorab geht das: Wenn du im Wetterbericht siehst, dass das Wetter schlecht werden könnte, schreib uns kurz und frag nach einer Sonderkündigung. Dann erstatten wir die Buchung."),
  ("Wo finde ich die Courts?", f"Unsere 3 Outdoor-Courts liegen in {ADDR}."),
@@ -145,7 +145,7 @@ def layout(path, title, desc, body, schema=None, noindex=False, dark_footer=True
 <header class="site"><div class="wrap nav">
 <a class="logo" href="/" aria-label="Piba Neumarkt – Startseite"><span class="wm">PIBA NEUMARKT</span></a>
 <button class="burger" aria-label="Menü" aria-expanded="false"><span></span><span></span><span></span></button>
-<ul class="menu">{nav}<li><a class="giftlink" href="{C['gutschein_url']}">Gutschein</a></li><li><a class="btn sm" style="color:#fff;margin-top:0" href="/platz-buchen">Platz buchen</a></li></ul>
+<ul class="menu">{nav}<li class="menu-cta"><a class="giftlink" href="{C['gutschein_url']}">Gutschein</a></li><li class="menu-cta"><a class="btn sm" style="color:#fff;margin-top:0" href="/platz-buchen">Platz buchen</a></li></ul>
 </div></header>
 <main id="main">
 {body}
@@ -309,8 +309,8 @@ learn = f'''<section class="page-hero"><div class="wrap"><p class="crumbs"><a hr
 <h2>Was ist Pickleball?</h2><p>Pickleball ist ein Racketsport aus einer Mischung von Tennis, Badminton und Tischtennis. Gespielt wird meist im Doppel auf einem Court so groß wie ein Badmintonfeld, mit einem Paddle und einem Lochball. Der Sport ist leicht zu lernen und macht schon im ersten Spiel Spaß – für Jung und Alt.</p>
 <h2>Die wichtigsten Regeln</h2><ul><li><b>Aufschlag:</b> unterhalb der Hüfte, diagonal ins gegnerische Aufschlagfeld.</li><li><b>Double-Bounce-Regel:</b> Aufschlag und Return müssen je einmal aufspringen, erst danach darf volley gespielt werden.</li><li><b>Kitchen-Regel:</b> In der Non-Volley-Zone (2,13 m vor dem Netz) darf nicht volley gespielt werden.</li><li><b>Punkte:</b> Nur das aufschlagende Team kann punkten. Gespielt wird bis 11, mit 2 Punkten Vorsprung.</li></ul>
 <h2>Was brauche ich?</h2><p>Nur Sportschuhe mit heller Sohle und bequeme Kleidung – bei Bedarf wetterfest. Schläger und Bälle leihst du bei uns. Mehr dazu auf der Seite <a href="/pickleball-ausruestung">Pickleball Ausrüstung</a>.</p>
-<h2>Dein erster Besuch bei Piba Neumarkt</h2><p>Buche ein Open Play, komm ein paar Minuten früher, hol dein Equipment und lass dir die Grundlagen zeigen. Nach ca. 10 Minuten stehst du auf dem Court.</p>
-<p style="margin-top:32px"><a class="btn" href="/platz-buchen#open-play">Open Play buchen</a></p></div></section>
+<h2>Dein erster Besuch bei Piba Neumarkt</h2><p>Buche ein Open Play, komm ein paar Minuten früher, hol dein Equipment und lass dir die Grundlagen zeigen. Nach ca. 10 Minuten stehst du auf dem Court.</p><p><b>Tipp für Einsteiger:</b> Im Buchungskalender findest du unter den Open Plays verschiedene Kategorien: Open Play Pro, Open Play Intermediate und Open Play Anfänger. Wenn du ganz neu bist, such nach dem <b>Anfängertraining</b>. Es findet monatlich statt, auf Anfrage auch zu anderen Terminen.</p>
+<p style="margin-top:32px"><a class="btn" href="/platz-buchen#open-play">Open Play &amp; Anfängertraining ansehen</a></p></div></section>
 <section class="dark"><div class="wrap" style="max-width:860px"><div class="head"><h2>Häufige Anfängerfragen</h2></div>''' + faq_html().replace("<details>","<details style='border-color:#2a2a2a'>").replace("<p>","<p style='color:#b5b5b5'>") + '</div></section>'
 pages["pickleball-lernen"] = layout("pickleball-lernen", "Pickleball lernen & Regeln einfach erklärt | Piba Neumarkt",
     "Pickleball-Regeln einfach erklärt: Aufschlag, Double-Bounce, Kitchen-Regel und Punktezählung. Einsteigertipps und Open Play für Anfänger in Neumarkt.", learn, [org_schema(), faq_schema()])

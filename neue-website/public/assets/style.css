@@ -289,3 +289,5 @@ border:1px solid rgba(255,255,255,.16);box-shadow:0 30px 50px -18px rgba(0,0,0,.
 .ba input:focus-visible~.ba-line i{outline:3px solid var(--accent-hi);outline-offset:3px}
 .ba figcaption{margin-top:12px;color:#a5a5a5;font-size:15px}
 .old{margin-top:8px}.old img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:var(--r);display:block}
+
+@media(max-width:1100px){.menu .menu-cta{display:none}}
