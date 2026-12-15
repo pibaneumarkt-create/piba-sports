@@ -47,7 +47,7 @@ C = dict(
               ("Heimatsport","Pickleball: Der US-Trendsport, der auch Agassi und Graf begeistert","https://www.heimatsport.de/sportmix/oberpfalz/mit-video-pickleball-das-ist-der-us-trendsport-der-auch-agassi-und-graf-begeistert-16140852"),
               ("Nürnberger Nachrichten","Trendsportart aus den USA: Neumarkter eröffnen Pickleball-Plätze","https://www.nn.de/region/neumarkt/trendsportart-aus-den-usa-neumarkter-eroffnen-pickleball-platze-und-so-wird-gespielt-1.14300495")],
 )
-HOURS = [("Montag – Sonntag", "08:00 – 20:00 Uhr")]
+HOURS = [("Montag – Samstag", "08:00 – 21:00 Uhr"), ("Sonntag", "08:00 – 20:00 Uhr")]
 NAV = [("Platz buchen", "/platz-buchen"), ("Training", "/training"), ("Pickleball lernen", "/pickleball-lernen"),
        ("Über uns", "/ueber-uns"), ("Kontakt", "/kontakt")]
 EVENTS = [("🏢","Firmenevents","Teambuilding & Firmenfeiern","/firmenevents"),
@@ -173,7 +173,7 @@ def org_schema():
     return {"@context":"https://schema.org","@type":"SportsActivityLocation","@id":C["domain"]+"/#club","name":"Piba Neumarkt",
      "description":"Outdoor-Pickleball-Anlage in Neumarkt in der Oberpfalz mit 3 Courts: Open Play, Platzbuchung, Firmenevents, Gutscheine.",
      "url":C["domain"],"image":C["domain"]+"/assets/og-image.jpg","email":C["email"],**({"telephone":C["phone"]} if C["phone"] else {}),
-     **({"sameAs":[C["instagram"]]} if C["instagram"] else {}),"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"08:00","closes":"20:00"}],"sport":"Pickleball","priceRange":"€€","currenciesAccepted":"EUR","areaServed":["Neumarkt in der Oberpfalz","Nürnberg","Regensburg","Amberg","Altdorf"],
+     **({"sameAs":[C["instagram"]]} if C["instagram"] else {}),"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"08:00","closes":"21:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Sunday","opens":"08:00","closes":"20:00"}],"sport":"Pickleball","priceRange":"€€","currenciesAccepted":"EUR","areaServed":["Neumarkt in der Oberpfalz","Nürnberg","Regensburg","Amberg","Altdorf"],
      "address":{"@type":"PostalAddress","streetAddress":C["street"],"postalCode":C["zip"],"addressLocality":"Neumarkt in der Oberpfalz","addressRegion":"Bayern","addressCountry":"DE"},
      "amenityFeature":[{"@type":"LocationFeatureSpecification","name":"Schläger-Verleih","value":True}]}
 
@@ -293,14 +293,14 @@ pages["platz-buchen"] = layout("platz-buchen", "Pickleball Platz buchen Neumarkt
 # ───────── GUTSCHEIN ─────────
 def gs_link(v): return C['gs_base']+C['gs_items'][v]
 gs = f'''<section class="page-hero"><div class="wrap split"><div><p class="crumbs"><a href="/">Start</a> / Gutschein</p><h1>Pickleball verschenken in Neumarkt</h1>
-<p class="lead">Der Piba-Gutschein: das Geschenk für Geburtstag, Jubiläum oder als Dankeschön. Einlösbar für Court-Buchung und Open Play, kein Verfallsdatum, sofort per E-Mail.</p>
+<p class="lead">Der Piba-Gutschein: das Geschenk für Geburtstag, Jubiläum oder als Dankeschön. Einlösbar für Court, Open Play und Events, kein Verfallsdatum, sofort per E-Mail.</p>
 <div class="cta-row"><a class="btn" href="#gutscheine">Gutschein kaufen</a><a class="btn ghost" href="/platz-buchen">Zur Buchung</a></div></div>
 {giftpair("#gutscheine")}</div></section>
 <section style="padding-top:0" id="gutscheine"><div class="wrap"><div class="head"><h2>Wähle deinen Wert</h2><p>Sicherer Checkout über CircleSquare. Den Code erhältst du sofort per E-Mail.</p></div>
 <div class="grid3" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr));max-width:760px;margin:0 auto">
 <div class="feat"><div class="ic">🎟️</div><h3>25 € Gutschein</h3><p>Ideal zum Ausprobieren oder als kleines Geschenk.</p><a class="btn" style="margin-top:18px" href="{gs_link(25)}" rel="noopener">25 € Gutschein kaufen</a></div>
 <div class="feat" style="border-color:#0a0a0a"><div class="ic">🎁</div><h3>50 € Gutschein</h3><p>Beliebteste Option: das Geschenk für Geburtstag, Jubiläum oder einfach so.</p><a class="btn lime" style="margin-top:18px" href="{gs_link(50)}" rel="noopener">50 € Gutschein kaufen</a></div></div>
-<div class="prose" style="margin-top:56px"><h2>So funktioniert's</h2><ul><li>Wert auswählen und sicher bezahlen</li><li>Gutschein-Code sofort per E-Mail erhalten</li><li>Code weitergeben oder ausdrucken</li><li>Beim Buchen von Court oder Open Play in Neumarkt eingeben</li></ul>
+<div class="prose" style="margin-top:56px"><h2>So funktioniert's</h2><ul><li>Wert auswählen und sicher bezahlen</li><li>Gutschein-Code sofort per E-Mail erhalten</li><li>Code weitergeben oder ausdrucken</li><li>Beim Buchen von Court, Open Play oder Event in Neumarkt eingeben</li></ul>
 <p>Du möchtest einen anderen Betrag oder einen Firmen-Gutschein? <a href="mailto:{C['email']}?subject=Gutschein%20Piba%20Sports">Schreib uns kurz.</a></p></div></div></section>'''
 pages["gutschein"] = layout("gutschein", "Pickleball-Gutschein Neumarkt | Geschenkidee – Piba Neumarkt",
     "Pickleball-Gutschein in Neumarkt verschenken: Open Play, Court oder Wertgutschein. Die Geschenkidee für jeden Anlass von Piba Neumarkt.", gs, [org_schema()])
@@ -572,12 +572,12 @@ info_page("preise","Pickleball Preise Neumarkt | Open Play & Court – Piba",
 <h2>Open Play oder ganzer Court?</h2>
 <p>Beim <b>Open Play</b> kommst du allein oder mit Freunden und spielst mit anderen Teilnehmern. Das ist ideal zum Einsteigen. Beim <b>ganzen Court</b> hast du den Platz exklusiv für deine Gruppe, zum Beispiel für ein Doppel mit vier Spielern.</p>
 <h2>Mit Hansefit, Wellpass &amp; Co.</h2><p>Mit einer Mitgliedschaft kannst du beim Open Play kostenlos mitspielen. Alle Infos auf der Seite <a href="/mitgliedschaften">Mit Mitgliedschaft spielen</a>.</p>
-<h2>Gutscheine verschenken</h2><p>Unsere <a href="{C['gutschein_url']}">Gutscheine</a> gibt es mit 25 € und 50 €. Sie sind für Court und Open Play einlösbar und kommen sofort per E-Mail.</p>
+<h2>Gutscheine verschenken</h2><p>Unsere <a href="{C['gutschein_url']}">Gutscheine</a> gibt es mit 25 € und 50 €. Sie sind für Court, Open Play und Events einlösbar und kommen sofort per E-Mail.</p>
 <h2>Firmen, Vereine und Feiern</h2><p>Für <a href="/firmenevents">Firmenevents</a>, <a href="/geburtstage">Geburtstage</a> und Vereinsausflüge erstellen wir ein individuelles Angebot.</p>
 <p style="margin-top:28px"><a class="btn" href="/platz-buchen">Platz buchen</a></p>''',
  [("Was kostet Pickleball in Neumarkt?",f"Open Play gibt es ab {C['price_open']} € pro Person, ein ganzer Court ab {C['price_court']} € pro Stunde für bis zu 4 Spieler."),
   ("Ist der Schläger-Verleih im Preis enthalten?","Beim Open Play ja. Bei der Court-Buchung kannst du Schläger und Bälle leihen."),
-  ("Gibt es Gutscheine?","Ja, mit 25 € oder 50 €. Sie sind für Court und Open Play einlösbar und haben kein Verfallsdatum."),
+  ("Gibt es Gutscheine?","Ja, mit 25 € oder 50 €. Sie sind für Court, Open Play und Events einlösbar und haben kein Verfallsdatum."),
   ("Was kostet ein Firmenevent?","Das hängt von Gruppengröße, Dauer und Wünschen ab. Schick uns eine Anfrage, dann erhältst du ein Angebot.")])
 
 info_page("pickleball-ausruestung","Pickleball Ausrüstung: Schläger, Bälle, Schuhe | Piba",
