@@ -9,6 +9,10 @@ shutil.copytree(SRC / "assets", OUT / "assets")
 for _f in ("_redirects", "_headers"):
     if (SRC / _f).exists(): shutil.copy(SRC / _f, OUT / _f)
 
+# Versions-Hash an CSS/JS-Links, damit Browser nach Aenderungen sofort die neue Datei laden
+import hashlib
+ASSET_V = {k: hashlib.md5((SRC/"assets"/f).read_bytes()).hexdigest()[:8] for k, f in (("css","style.css"),("js","site.js"))}
+
 # ───────── KONFIGURATION (hier pflegen) ─────────
 C = dict(
     domain="https://www.pibaneumarkt.de",
@@ -138,7 +142,7 @@ def layout(path, title, desc, body, schema=None, noindex=False, dark_footer=True
 <meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{url}">
 <meta property="og:image" content="{C['domain']}/assets/og-image.jpg"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/assets/style.css?v={ASSET_V["css"]}">
 {ld}</head><body>
 <a class="skip" href="#main">Zum Inhalt springen</a>
 <div class="bar"><svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="10" width="18" height="11" rx="2" fill="var(--g1)"/><rect x="2" y="7" width="20" height="4.5" rx="1.5" fill="var(--g1)"/><rect x="10.5" y="7" width="3" height="14" fill="var(--g2)"/><path d="M12 7C9 7 7 6 7 4.5S9.5 2.5 12 7zM12 7c3 0 5-1 5-2.5S14.5 2.5 12 7z" fill="var(--g2)"/></svg> Pickleball verschenken? <a href="{C['gutschein_url']}">Gutschein holen →</a></div>
@@ -157,7 +161,7 @@ def layout(path, title, desc, body, schema=None, noindex=False, dark_footer=True
 <div><h4>Piba</h4><ul><li><a href="/ueber-uns">Über uns</a></li><li><a href="{C['gutschein_url']}">Gutschein</a></li><li><a href="/kontakt">Kontakt &amp; Anfahrt</a></li><li><a href="{C['app_store']}" rel="noopener">CircleSquare App</a></li>{f'<li><a href="{C["instagram"]}" rel="noopener" target="_blank">Instagram</a></li>' if C['instagram'] else ''}{f'<li><a href="{C["whatsapp_group"]}" rel="noopener" target="_blank">WhatsApp-Community</a></li>' if C['whatsapp_group'] else ''}</ul></div>
 <div><h4>Region</h4><ul><li><a href="/pickleball-nuernberg">Pickleball Nürnberg</a></li><li><a href="/pickleball-regensburg">Pickleball Regensburg</a></li><li><a href="/pickleball-amberg">Pickleball Amberg</a></li></ul><h4 style="margin-top:22px">Besuch uns</h4><p style="color:#e5e5e5;font-size:15px">{C['street']}<br>{C['zip']} {C['city']}<br><br><a href="mailto:{C['email']}">{C['email']}</a>{('<br>'+C['phone']) if C['phone'] else ''}</p></div>
 </div><div class="fbot"><span>© 2026 {C['name']}</span><span><a href="/impressum">Impressum</a> · <a href="/datenschutz">Datenschutz</a></span></div></div></footer>
-<script src="/assets/site.js" defer></script>
+<script src="/assets/site.js?v={ASSET_V["js"]}" defer></script>
 {BOOK_JS if 'circlesquare-court-availability' in body else ''}
 {'<script src="/assets/training.js" defer></script>' if 'id="wizard"' in body else ''}
 </body></html>'''
