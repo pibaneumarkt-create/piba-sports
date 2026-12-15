@@ -113,7 +113,7 @@ def ba_slider(before, after, alt_b, alt_a, label):
 <input type="range" min="0" max="100" value="50" aria-label="{label}: Regler zwischen damals und heute verschieben"></div><figcaption>{label}</figcaption></figure>"""
 
 def layout(path, title, desc, body, schema=None, noindex=False, dark_footer=True):
-    url = C["domain"] + ("" if path == "index" else "/" + path)
+    url = C["domain"] + ("" if path == "index" else "/" + path + "/")
     nav = "".join(f'<li><a href="{h}">{e(t)}</a></li>' for t, h in NAV[:3])
     nav += '<li class="dd"><button class="ddbtn" aria-expanded="false" aria-haspopup="true">Events <span aria-hidden="true">▾</span></button><ul class="ddmenu">' + "".join(f'<li><a href="{h}"><span class="ddi">{i}</span><span><b>{e(t)}</b><small>{e(d)}</small></span></a></li>' for i,t,d,h in EVENTS) + '</ul></li>'
     nav += "".join(f'<li><a href="{h}">{e(t)}</a></li>' for t, h in NAV[3:])
@@ -691,7 +691,19 @@ for k, v in pages.items():
 
 urls = [k for k in pages if k not in ("impressum","datenschutz")]
 (OUT/"sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
-  "".join(f'<url><loc>{C["domain"]}{"/" if k=="index" else "/"+k}</loc><changefreq>weekly</changefreq></url>\n' for k in urls) + '</urlset>')
+  "".join(f'<url><loc>{C["domain"]}{"/" if k=="index" else "/"+k+"/"}</loc><changefreq>weekly</changefreq></url>\n' for k in urls) + '</urlset>')
 (OUT/"robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {C['domain']}/sitemap.xml\n")
 (OUT/"404.html").write_text(layout("404","Seite nicht gefunden | Piba Neumarkt","Diese Seite gibt es nicht.",'<section class="page-hero"><div class="wrap"><h1>Seite nicht gefunden</h1><p class="lead">Diese Adresse gibt es nicht (mehr). Hier geht es weiter:</p><div class="cta-row"><a class="btn" href="/">Zur Startseite</a><a class="btn ghost" href="/platz-buchen">Platz buchen</a></div></div></section>',noindex=True),encoding="utf-8")
+# Interne Links auf Verzeichnis-Seiten mit Schrägstrich (Cloudflare Pages liefert /seite/ aus, sonst 308-Umleitung)
+import re as _re
+def _slash(m):
+    return f'href="/{m[1]}/{m[2] or ""}"' if (OUT/m[1]/"index.html").exists() else m[0]
+for _f in list(OUT.glob("**/index.html")) + [OUT/"404.html"]:
+    if "assets" in _f.parts: continue
+    _t = _f.read_text(encoding="utf-8")
+    _f.write_text(_re.sub(r'href="/([a-z0-9-]+)(#[^"]*)?"', _slash, _t), encoding="utf-8")
+# _redirects: Ziele direkt mit Schrägstrich (keine Umleitungskette)
+_rp = OUT/"_redirects"
+if _rp.exists():
+    _rp.write_text(_re.sub(r'^(\S+) (/[^\s.]*[^/\s]) (30\d)$', r'\1 \2/ \3', _rp.read_text(encoding="utf-8"), flags=_re.M), encoding="utf-8")
 print("gebaut:", ", ".join(pages))

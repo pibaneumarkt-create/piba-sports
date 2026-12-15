@@ -10,7 +10,7 @@ for f in src.glob("**/index.html"):
     h = f.read_text(encoding="utf8")
     h = re.sub(r'(href|src)="/assets/', r'\1="assets/', h)
     h = re.sub(r'srcset="([^"]*)"', lambda m: 'srcset="' + m[1].replace('/assets/', 'assets/') + '"', h)
-    h = re.sub(r'href="/([a-z-]+)(#[a-z-]*)?"', lambda m: f'href="{m[1]}.html{m[2] or ""}"', h)
+    h = re.sub(r'href="/([a-z-]+)/?(#[a-z-]*)?"', lambda m: f'href="{m[1]}.html{m[2] or ""}"', h)
     h = h.replace('href="/"', 'href="index.html"').replace('href=""', 'href="platz-buchen.html"')
     h = re.sub(r'<link rel="canonical"[^>]*>|<link rel="icon"[^>]*>|<script type="application/ld\+json">.*?</script>\n?', '', h, flags=re.S)
     h = h.replace('</title>', '</title>\n' + meta, 1)

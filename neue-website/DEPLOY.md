@@ -37,3 +37,10 @@ Cloudflare Pages kann die Hauptadresse (ohne www) nur ausliefern, wenn Cloudflar
 5. Zum Umschalten bei checkdomain die Nameserver auf die beiden von Cloudflare genannten ändern. Wirkung: Minuten bis Stunden. E-Mail danach sofort testen (senden und empfangen).
 6. Sitemap `https://www.pibaneumarkt.de/sitemap.xml` in der Search Console einreichen.
 7. Rückweg: Nameserver bei checkdomain wieder auf ns.checkdomain.de / ns2.checkdomain.de stellen. Dann gelten wieder die alten Wix-Einträge.
+
+## Stand Testphase (15.12.2026)
+- Cloudflare-Pages-Projekt `piba-neumarkt` ist mit dem Repository verbunden (Production branch `claude/affectionate-allen-r67ji7`, kein Build-Befehl, Ausgabeordner `neue-website/public`). Jeder Push auf diesen Zweig veröffentlicht die Test-Seite automatisch.
+- Test-Adresse: https://piba-neumarkt.pages.dev (durch `_headers` für Suchmaschinen gesperrt).
+- Custom Domain `neu.pibaneumarkt.de` ist im Projekt angelegt. Bei checkdomain fehlt noch: CNAME `neu` -> `piba-neumarkt.pages.dev`.
+- Geprüft (curl): Startseite 200, 301-Weiterleitungen (/platzbuchung, /wir, /hansefit) ok, 404 ok, `X-Robots-Tag: noindex` aktiv.
+- Canonical-URLs, Sitemap, interne Links und Weiterleitungsziele enden bei Unterseiten auf `/`, weil Cloudflare Pages `/seite` per 308 auf `/seite/` umleitet.
