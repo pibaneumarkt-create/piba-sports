@@ -14,7 +14,7 @@ C = dict(
     domain="https://www.pibaneumarkt.de",
     name="Piba Neumarkt",
     street="Dreiangelweg 2a", zip="92318", city="Neumarkt in der Oberpfalz",
-    email="pibaneumarkt@gmail.com",
+    email="play@pibaneumarkt.de",
     google_reviews_url="https://share.google/21ZyN032xtSU8R9o0",  # vom Kunden geliefert, nicht geprueft
     phone="+49 151 68126520",       # Annahme: +49 (Deutschland), vom Kunden bestaetigen
     instagram="https://www.instagram.com/pibaneumarkt/",
@@ -43,7 +43,7 @@ C = dict(
               ("Heimatsport","Pickleball: Der US-Trendsport, der auch Agassi und Graf begeistert","https://www.heimatsport.de/sportmix/oberpfalz/mit-video-pickleball-das-ist-der-us-trendsport-der-auch-agassi-und-graf-begeistert-16140852"),
               ("Nürnberger Nachrichten","Trendsportart aus den USA: Neumarkter eröffnen Pickleball-Plätze","https://www.nn.de/region/neumarkt/trendsportart-aus-den-usa-neumarkter-eroffnen-pickleball-platze-und-so-wird-gespielt-1.14300495")],
 )
-HOURS = [("Montag – Freitag", "09:00 – 22:00 Uhr"), ("Samstag", "09:00 – 21:00 Uhr"), ("Sonntag", "09:00 – 21:00 Uhr")]
+HOURS = [("Montag – Sonntag", "08:00 – 20:00 Uhr")]
 NAV = [("Platz buchen", "/platz-buchen"), ("Training", "/training"), ("Pickleball lernen", "/pickleball-lernen"),
        ("Über uns", "/ueber-uns"), ("Kontakt", "/kontakt")]
 EVENTS = [("🏢","Firmenevents","Teambuilding & Firmenfeiern","/firmenevents"),
@@ -70,6 +70,7 @@ FAQ = [
  ("Was ist der Unterschied zwischen Open Play und Platzbuchung?", "Beim Open Play kommst du allein oder mit Freunden und spielst gemeinsam mit anderen Teilnehmern – ideal zum Einsteigen und Leute kennenlernen. Bei der Platzbuchung hast du den gesamten Court exklusiv für deine Gruppe."),
  ("Kann ich als kompletter Anfänger kommen?", "Unbedingt. Pickleball ist eine der einsteigerfreundlichsten Racketsportarten. Nach ca. 10 Minuten Einweisung spielst du mit – Anfänger sind bei jedem Open Play ausdrücklich willkommen."),
  ("Wie buche ich einen Platz?", "Online über unseren Buchungskalender (CircleSquare) oder in der CircleSquare-App. Dort siehst du alle freien Zeiten in Echtzeit."),
+ ("Was passiert bei Regen oder schlechtem Wetter?", "Regnet es zu Beginn oder während des Spielens, kannst du deine Buchung komplett kostenlos stornieren. Schreib uns dazu eine E-Mail mit deiner Buchung. Du bekommst dein Geld zurück oder einen Gutschein zum Neubuchen. Auch vorab geht das: Wenn du im Wetterbericht siehst, dass das Wetter schlecht werden könnte, schreib uns kurz und frag nach einer Sonderkündigung. Dann erstatten wir die Buchung."),
  ("Wo finde ich die Courts?", f"Unsere 3 Outdoor-Courts liegen in {ADDR}."),
  ("Kann ich Firmenevent, Geburtstag oder Teamausflug buchen?", "Ja. Wir vermieten die gesamte Anlage exklusiv – auf Wunsch mit Trainer und eigenem Barbetrieb. Schreib uns am besten mindestens eine Woche vorher."),
  ("Gibt es Gutscheine?", "Ja – Pickleball-Gutscheine sind ein perfektes Geschenk für Geburtstag, Jubiläum oder als Dankeschön fürs Team."),
@@ -168,7 +169,7 @@ def org_schema():
     return {"@context":"https://schema.org","@type":"SportsActivityLocation","@id":C["domain"]+"/#club","name":"Piba Neumarkt",
      "description":"Outdoor-Pickleball-Anlage in Neumarkt in der Oberpfalz mit 3 Courts: Open Play, Platzbuchung, Firmenevents, Gutscheine.",
      "url":C["domain"],"image":C["domain"]+"/assets/og-image.jpg","email":C["email"],**({"telephone":C["phone"]} if C["phone"] else {}),
-     **({"sameAs":[C["instagram"]]} if C["instagram"] else {}),"sport":"Pickleball","priceRange":"€€","currenciesAccepted":"EUR","areaServed":["Neumarkt in der Oberpfalz","Nürnberg","Regensburg","Amberg","Altdorf"],
+     **({"sameAs":[C["instagram"]]} if C["instagram"] else {}),"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"08:00","closes":"20:00"}],"sport":"Pickleball","priceRange":"€€","currenciesAccepted":"EUR","areaServed":["Neumarkt in der Oberpfalz","Nürnberg","Regensburg","Amberg","Altdorf"],
      "address":{"@type":"PostalAddress","streetAddress":C["street"],"postalCode":C["zip"],"addressLocality":"Neumarkt in der Oberpfalz","addressRegion":"Bayern","addressCountry":"DE"},
      "amenityFeature":[{"@type":"LocationFeatureSpecification","name":"Schläger-Verleih","value":True}]}
 
@@ -263,7 +264,7 @@ home = f'''
 <div>{video("schmetterball")}</div></div></section>
 
 <section class="dark" id="anfahrt"><div class="wrap"><div class="head"><p class="eyebrow">Wann &amp; wo</p><h2>Öffnungszeiten &amp; Anfahrt</h2></div>
-<div class="grid2"><div class="feat"><h3 style="margin-bottom:12px">Öffnungszeiten</h3><ul class="hours" style="color:#fff">{"".join(f'<li style="border-color:#2a2a2a"><span>{a}</span><b>{b}</b></li>' for a,b in HOURS)}</ul><p style="margin-top:14px;font-size:14px;color:#9a9a9a">Open-Play-Termine variieren – aktuelle Zeiten im Buchungskalender.</p></div>
+<div class="grid2"><div class="feat"><h3 style="margin-bottom:12px">Öffnungszeiten</h3><ul class="hours" style="color:#fff">{"".join(f'<li style="border-color:#2a2a2a"><span>{a}</span><b>{b}</b></li>' for a,b in HOURS)}</ul><p style="margin-top:14px;font-size:14px;color:#9a9a9a">Open-Play-Termine variieren – aktuelle Zeiten im Buchungskalender. Bei Regen kannst du kostenlos stornieren, Details in den FAQ.</p></div>
 <div class="feat info"><h3 style="margin-bottom:16px">So findest du uns</h3><p><strong>Adresse</strong>{C['street']}, {C['zip']} {C['city']}</p><a class="btn lime sm" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query={e(ADDR.replace(' ','+'))}">Route planen</a></div></div></div></section>
 
 <section id="faq"><div class="wrap" style="max-width:860px"><div class="head"><p class="eyebrow">FAQ</p><h2>Häufige Fragen zu Pickleball in Neumarkt</h2></div>{faq_html()}</div></section>
@@ -621,7 +622,7 @@ region("pickleball-amberg","Amberg","Amberg, Sulzbach-Rosenberg, Oberpfalz",
 # ───────── RECHTLICHES (Platzhalter!) ─────────
 IMPRESSUM = """<h1>Impressum</h1>
 <p>Moritz Mümmler und Rene Zeltner, PIBA Neumarkt GbR<br>Dreiangelweg 2a<br>92318 Neumarkt<br>Deutschland</p>
-<p>Telefon: <a href="tel:+4915168126520">+49 151 68126520</a><br>E-Mail: <a href="mailto:pibaneumarkt@gmail.com">pibaneumarkt@gmail.com</a></p>
+<p>Telefon: <a href="tel:+4915168126520">+49 151 68126520</a><br>E-Mail: <a href="mailto:play@pibaneumarkt.de">play@pibaneumarkt.de</a></p>
 <h2>Vertretungsberechtigte Gesellschafter</h2>
 <p>Moritz Mümmler, Rene Zeltner</p>
 <h2>Umsatzsteuer-Identifikationsnummer gemäß § 27a UStG</h2>
@@ -640,15 +641,15 @@ DATENSCHUTZ = """<h1>Datenschutzerklärung</h1>
 <!-- ENTWURF: nicht anwaltlich geprueft. Eckige Klammern [bitte ergaenzen ...] vor dem Livegang ausfuellen/pruefen. -->
 <p>Der Schutz deiner Daten ist uns wichtig. Hier erfährst du, welche personenbezogenen Daten beim Besuch dieser Website und bei der Nutzung unserer Angebote verarbeitet werden.</p>
 <h2>1. Verantwortlicher</h2>
-<p>Moritz Mümmler und Rene Zeltner, PIBA Neumarkt GbR<br>Dreiangelweg 2a, 92318 Neumarkt, Deutschland<br>Telefon: <a href="tel:+4915168126520">+49 151 68126520</a><br>E-Mail: <a href="mailto:pibaneumarkt@gmail.com">pibaneumarkt@gmail.com</a></p>
+<p>Moritz Mümmler und Rene Zeltner, PIBA Neumarkt GbR<br>Dreiangelweg 2a, 92318 Neumarkt, Deutschland<br>Telefon: <a href="tel:+4915168126520">+49 151 68126520</a><br>E-Mail: <a href="mailto:play@pibaneumarkt.de">play@pibaneumarkt.de</a></p>
 <h2>2. Hosting und Server-Logfiles</h2>
 <p>Diese Website wird bei Cloudflare, Inc. (101 Townsend St, San Francisco, CA 94107, USA) gehostet. Beim Aufruf der Seite verarbeitet der Hosting-Anbieter technisch notwendige Daten, insbesondere deine IP-Adresse, Datum und Uhrzeit, aufgerufene Seite, Browsertyp und Betriebssystem. Das ist nötig, um die Seite auszuliefern und vor Missbrauch zu schützen.</p>
-<p>Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an einem sicheren und stabilen Betrieb). Eine Übermittlung in die USA kann dabei nicht ausgeschlossen werden. Sie stützt sich auf Standardvertragsklauseln bzw. den Angemessenheitsbeschluss zum EU-US Data Privacy Framework, soweit der Anbieter zertifiziert ist. [bitte ergänzen: Auftragsverarbeitungsvertrag mit Cloudflare abschließen und hier bestätigen]</p>
+<p>Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an einem sicheren und stabilen Betrieb). Eine Übermittlung in die USA kann dabei nicht ausgeschlossen werden. Sie stützt sich auf Standardvertragsklauseln bzw. den Angemessenheitsbeschluss zum EU-US Data Privacy Framework, soweit der Anbieter zertifiziert ist. [bitte bestätigen: Auftragsverarbeitungsvertrag (Data Processing Addendum) mit Cloudflare ist abgeschlossen]</p>
 <h2>3. Kontaktaufnahme</h2>
 <p>Wenn du uns per E-Mail oder Telefon kontaktierst oder eine Anfrage zu Training, Events, Geburtstagen oder Firmenveranstaltungen stellst, verarbeiten wir die Angaben, die du uns mitteilst (zum Beispiel Name, Kontaktdaten, Inhalt der Anfrage), um sie zu beantworten. Auf dieser Website gibt es kein Formular, das Daten an unseren Server sendet: Die Anfrage-Schaltflächen öffnen lediglich dein E-Mail-Programm mit einer vorbereiteten Nachricht, die du selbst abschickst.</p>
 <p>Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO, wenn die Anfrage mit einem Vertrag zusammenhängt, sonst Art. 6 Abs. 1 lit. f DSGVO. Wir löschen die Daten, sobald sie für den Zweck nicht mehr erforderlich sind und keine gesetzlichen Aufbewahrungspflichten entgegenstehen.</p>
 <h2>4. Platzbuchung, Open Play und Gutscheine (CircleSquare)</h2>
-<p>Buchungen und Gutscheinkäufe laufen über das Buchungssystem von CircleSquare. [bitte ergänzen: Firmenname und Anschrift des Betreibers von CircleSquare laut dessen Datenschutzerklärung] Auf der Seite „Platz buchen“ wird dafür ein Skript von circlesquare.app geladen. Dabei wird deine IP-Adresse an CircleSquare übertragen. Bei einer Buchung oder einem Gutscheinkauf werden die dafür nötigen Daten dort verarbeitet, zum Beispiel Name, E-Mail-Adresse, gebuchter Termin und Zahlungsinformationen. [bitte ergänzen: Zahlungsdienstleister im Checkout, falls genannt]</p>
+<p>Buchungen und Gutscheinkäufe laufen über das Buchungssystem von CircleSquare. Betreiber von CircleSquare ist die KreisViereck UG (haftungsbeschränkt), c/o PBC Center, Großbeerenstraße 2-10, 12107 Berlin. Auf der Seite „Platz buchen“ wird dafür ein Skript von circlesquare.app geladen. Dabei wird deine IP-Adresse an CircleSquare übertragen. Bei einer Buchung oder einem Gutscheinkauf werden die dafür nötigen Daten dort verarbeitet, zum Beispiel Name, E-Mail-Adresse, gebuchter Termin und Zahlungsinformationen. Zahlungen werden laut der Datenschutzerklärung von CircleSquare über externe Zahlungsdienste wie Stripe, PayPal sowie Apple Pay und Google Pay abgewickelt. Diese sind jeweils eigene Verantwortliche für die Zahlungsdaten.</p>
 <p>Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO (Vertragserfüllung). Für das Laden des Buchungskalenders beim Seitenaufruf ist es Art. 6 Abs. 1 lit. f DSGVO. Mehr dazu findest du in der Datenschutzerklärung von CircleSquare. Buchungsdaten bewahren wir so lange auf, wie es steuer- und handelsrechtlich vorgeschrieben ist (in der Regel bis zu 10 Jahre für Buchungsbelege).</p>
 <h2>5. Mitgliedschaften (zum Beispiel Hansefit, Wellpass, Urban Sports Club)</h2>
 <p>Wenn du mit einer Mitgliedschaft über einen dieser Anbieter spielst, geben wir keine Daten an sie weiter, die über die Abrechnung von Check-ins hinausgehen. [bitte ergänzen: tatsächlichen Datenaustausch mit den Anbietern beschreiben oder diesen Abschnitt streichen]</p>
@@ -658,12 +659,12 @@ DATENSCHUTZ = """<h1>Datenschutzerklärung</h1>
 <h2>7. Externe Links</h2>
 <p>Unsere Seite enthält Links zu anderen Angeboten, zum Beispiel Google Maps (Anfahrt), den App Stores von Apple und Google, pickleball-tournament.de (Turnieranmeldung), Presseberichten sowie unserem Instagram-Profil (Meta Platforms Ireland Limited) und unserer WhatsApp-Community (WhatsApp Ireland Limited). Wer der Community und ihren Gruppen beitritt, ist für andere Mitglieder mit seiner Telefonnummer bzw. seinem Profilnamen sichtbar. Der Beitritt ist freiwillig. Beim Anklicken verlässt du unsere Seite. Erst dann werden Daten an den jeweiligen Anbieter übertragen. Für deren Datenverarbeitung gelten die dortigen Datenschutzerklärungen.</p>
 <h2>8. Cookies und Tracking</h2>
-<p>Wir setzen auf dieser Website selbst keine Cookies, keine Analyse- oder Tracking-Werkzeuge und keine Werbung ein. Wir laden keine Schriftarten von externen Servern. [bitte prüfen: ob der CircleSquare-Kalender oder -Checkout eigene Cookies setzt, und das hier ergänzen]</p>
+<p>Wir setzen auf dieser Website selbst keine Cookies, keine Analyse- oder Tracking-Werkzeuge und keine Werbung ein. Wir laden keine Schriftarten von externen Servern. Der eingebettete Buchungskalender von CircleSquare wird in einem eigenen Rahmen von circlesquare.app geladen. CircleSquare nennt in seiner Datenschutzerklärung Analysewerkzeuge, die nur mit Einwilligung eingesetzt werden. [bitte prüfen: ob der eingebettete Kalender Cookies oder Speicher im Browser nutzt, und das hier ergänzen]</p>
 <h2>9. Verschlüsselung</h2>
 <p>Diese Seite nutzt aus Sicherheitsgründen eine verschlüsselte Übertragung (HTTPS). Du erkennst das am Schloss-Symbol in der Adresszeile deines Browsers.</p>
 <h2>10. Deine Rechte</h2>
 <p>Du hast gegenüber uns das Recht auf Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der Verarbeitung (Art. 18), Datenübertragbarkeit (Art. 20) und Widerspruch gegen Verarbeitungen auf Grundlage berechtigter Interessen (Art. 21). Eine erteilte Einwilligung kannst du jederzeit mit Wirkung für die Zukunft widerrufen. Schreib uns dafür einfach an die oben genannte E-Mail-Adresse.</p>
-<p>Du hast außerdem das Recht, dich bei einer Datenschutz-Aufsichtsbehörde zu beschweren. Für uns zuständig ist das Bayerische Landesamt für Datenschutzaufsicht, Promenade 18, 91522 Ansbach. [bitte prüfen: Anschrift der Behörde]</p>
+<p>Du hast außerdem das Recht, dich bei einer Datenschutz-Aufsichtsbehörde zu beschweren. Für uns zuständig ist das Bayerische Landesamt für Datenschutzaufsicht, Promenade 18, 91522 Ansbach.</p>
 <h2>11. Pflicht zur Bereitstellung von Daten</h2>
 <p>Für den Besuch dieser Website musst du keine Daten angeben. Für eine Buchung oder einen Gutscheinkauf sind die im Buchungssystem abgefragten Angaben nötig, sonst können wir den Vertrag nicht abwickeln.</p>
 <h2>12. Änderungen</h2>
