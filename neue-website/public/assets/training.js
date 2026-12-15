@@ -2,7 +2,7 @@
 var f=document.getElementById('wizard');if(!f)return;
 var steps=[].slice.call(f.querySelectorAll('.wstep')),i=0,N=steps.length;
 var back=document.getElementById('wback'),next=document.getElementById('wnext'),send=document.getElementById('wsend'),err=document.getElementById('werr');
-var MAIL='pibaneumarkt@gmail.com';
+var MAIL='play@pibaneumarkt.de';
 function show(n){i=n;steps.forEach(function(s,k){s.hidden=k!==n});
  document.getElementById('wstep').textContent='Schritt '+(n+1)+' von '+N;document.getElementById('wbar').style.width=((n+1)/N*100)+'%';
  back.hidden=n===0;next.hidden=n===N-1;send.hidden=n!==N-1;err.hidden=true;
