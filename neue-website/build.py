@@ -456,8 +456,10 @@ def table(rows, first="Spieler:in"):
         diff = f"+{d}" if d>0 else (f"−{abs(d)}" if d<0 else "0")
         avs = "".join(pl(n,HUES[n]) for n in ns)
         names = "<br>".join(ns); dus = "<br>".join(du)
-        body += f'<tr class="{"top" if i<=3 else ""}"><td><b class="rk">{i}</b></td><td><span class="lg-pn"><span class="avs">{avs}</span><span class="lg-nm">{names}</span></span></td><td>{sp}</td><td>{sg}</td><td><b>{pk}</b></td><td>{diff}</td><td class="lg-du">{dus}</td></tr>'
-    return f'<div class="lg-tw"><table class="lg-table"><thead><tr><th>#</th><th>{first}</th><th title="Spiele">Sp</th><th title="Siege">S</th><th title="Punkte: 2 pro Sieg">Pkt</th><th title="Punktedifferenz">Diff</th><th>DUPR</th></tr></thead><tbody>{body}</tbody></table></div><p class="lg-leg">Sp = Spiele · S = Siege · Pkt = Punkte (2 pro Sieg) · Diff = Punktedifferenz</p>'
+        cls = "gold" if i<=2 else ("po" if i<=6 else "")
+        if i==6: cls += " lastpo"
+        body += f'<tr class="{cls}"><td><b class="rk">{i}</b></td><td><span class="lg-pn"><span class="avs">{avs}</span><span class="lg-nm">{names}</span></span></td><td>{sp}</td><td>{sg}</td><td><b>{pk}</b></td><td>{diff}</td><td class="lg-du">{dus}</td></tr>'
+    return f'<div class="lg-tw"><table class="lg-table"><thead><tr><th>#</th><th>{first}</th><th title="Spiele">Sp</th><th title="Siege">S</th><th title="Punkte: 2 pro Sieg">Pkt</th><th title="Punktedifferenz">Diff</th><th>DUPR</th></tr></thead><tbody>{body}</tbody></table></div><p class="lg-leg">Sp = Spiele · S = Siege · Pkt = Punkte (2 pro Sieg) · Diff = Punktedifferenz</p><p class="lg-key"><span class="g"><i></i>Platz 1–2: fürs Halbfinale gesetzt</span><span class="p"><i></i>Platz 3–6: Playoffs</span></p>'
 def upcoming():
     return "".join(f'<li><b>Spieltag {n}</b><span>{m}</span><em>Termin folgt</em></li>' for n,m in ((4,"April"),(5,"Mai"),(6,"Juni")))
 def liga_block(eyebrow, h2, intro, days, dupr, first="Spieler:in", show=None, note="Zwei Gewinnsätze bis 11", upc=None, extra=""):
@@ -471,12 +473,6 @@ def liga_block(eyebrow, h2, intro, days, dupr, first="Spieler:in", show=None, no
 <div class="lg-card"><span class="lg-rib">Beispieldaten</span><h3>Tabelle</h3><p class="lg-sub">Stand nach Spieltag 3</p>{table(standings(allm,dupr),first)}</div>
 </div>{extra}</div></section>"""
 R = lambda *x: list(x)
-T1=["Lena B.","Sarah W."];T2=["Tom R.","Clara D."];T3=["Mia S.","Felix H."];T4=["Nina P.","Ben L."];T5=["Jonas K.","Lara H."];T6=["Paul M.","Kai O."]
-DOPPEL_DAYS = [
- [(T1,T6,[(11,5),(11,7)]),(T2,T5,[(9,11),(11,8),(8,11)]),(T3,T4,[(11,9),(11,6)])],
- [(T1,T5,[(11,8),(9,11),(11,6)]),(T4,T6,[(11,4),(11,7)]),(T2,T3,[(11,6),(11,9)])],
- [(T1,T4,[(11,9),(11,8)]),(T3,T5,[(8,11),(11,7),(11,9)]),(T2,T6,[(11,5),(11,3)])]]
-DOPPEL_DUPR = {"Lena B.":"3.84","Tom R.":"3.62","Mia S.":"3.55","Jonas K.":"3.49","Sarah W.":"3.37","Felix H.":"3.30","Nina P.":"3.41","Paul M.":"3.26","Clara D.":"3.33","Ben L.":"3.21","Lara H.":"3.12","Kai O.":"2.98"}
 import random as _rnd, math as _math
 EINZEL_DUPR = {"Max T.":"3.92","Julia F.":"3.80","David N.":"3.66","Jan S.":"3.58","Emma G.":"3.52","Pia R.":"3.45","Leon A.":"3.41","Eric B.":"3.35","Sophie V.":"3.29","Tina M.":"3.20","Noah E.":"3.12","Hannah C.":"3.01","Lisa K.":"2.95"}
 EP = list(EINZEL_DUPR)
@@ -501,9 +497,31 @@ for k in (1,2,3):  # Spieltag k: jeder spielt genau 2 Spiele (Gegner i+k und i-k
         pa=1/(1+_math.exp(-(float(EINZEL_DUPR[a_])-float(EINZEL_DUPR[b_]))*4))
         day.append(([a_],[b_],_sets(_rng,_rng.random()<pa)))
     EINZEL_DAYS.append(day)
+DT = [["Lena B.","Sarah W."],["Tom R.","Clara D."],["Mia S.","Felix H."],["Nina P.","Ben L."],["Jonas K.","Lara H."],["Paul M.","Kai O."],["Ole M.","Ida W."],["Luca B.","Rosa K."],["Eva S.","Finn R."],["Zoe T.","Karl D."]]
+DOPPEL_DUPR = {"Lena B.":"3.84","Sarah W.":"3.37","Tom R.":"3.62","Clara D.":"3.33","Mia S.":"3.55","Felix H.":"3.30","Nina P.":"3.41","Ben L.":"3.21","Jonas K.":"3.49","Lara H.":"3.12","Paul M.":"3.26","Kai O.":"2.98","Ole M.":"3.70","Ida W.":"3.18","Luca B.":"3.44","Rosa K.":"3.06","Eva S.":"3.38","Finn R.":"3.15","Zoe T.":"3.28","Karl D.":"3.02"}
+HUES.update({"Ole M.":60,"Ida W.":310,"Luca B.":200,"Rosa K.":340,"Eva S.":130,"Finn R.":220,"Zoe T.":25,"Karl D.":275})
+_rng2=_rnd.Random(11)
+def _circle(n):  # Runden eines Jeder-gegen-jeden (n gerade)
+    idx=list(range(n)); rounds=[]
+    for _ in range(n-1):
+        rounds.append([(idx[i],idx[n-1-i]) for i in range(n//2)])
+        idx=[idx[0]]+[idx[-1]]+idx[1:-1]
+    return rounds
+_rd=_circle(len(DT)); _str=lambda t: sum(float(DOPPEL_DUPR[x]) for x in t)/2
+DOPPEL_DAYS=[]
+for k in range(3):  # Spieltag = zwei Runden, jedes Team spielt genau 2 Mal
+    day=[]
+    for rnd in (_rd[2*k],_rd[2*k+1]):
+        for i,j in rnd:
+            a_,b_=DT[i],DT[j]
+            pa=1/(1+_math.exp(-(_str(a_)-_str(b_))*4))
+            day.append((a_,b_,_sets(_rng2,_rng2.random()<pa)))
+    DOPPEL_DAYS.append(day)
+DOPPEL_UPC = "".join(f'<li><b>Spieltag {n}</b><span>1. Samstag im Monat</span><em>Termin folgt</em></li>' for n in (4,5,6))
+DOPPEL_INFO = '<p class="notice" style="margin-top:32px"><b>Noch in Planung:</b>Die Doppelliga soll ähnlich ablaufen wie die Einzelliga: eine Hauptrunde und danach Playoffs der besten Teams. Wie viele Teams mitspielen und ob es Gruppen gibt, steht noch nicht fest. Der Spieltag ist immer der 1. Samstag im Monat.</p>'
 DOPPEL = liga_block("Doppelliga","Doppelliga: alle zusammen an einem Tag.",
   "Ihr spielt als festes Team: Frauen-, Männer- und Mixed-Teams treten gemeinsam in einer Liga an. Jede und jeder kann mitmachen. Gespielt wird nach DUPR, alle Ergebnisse werden in DUPR eingetragen. Der Spieltag ist immer am 1. Samstag im Monat. Weitere Infos folgen im Februar 2027.",
-  DOPPEL_DAYS, DOPPEL_DUPR, "Team")
+  DOPPEL_DAYS, DOPPEL_DUPR, "Team", show=4, note="Zwei Gewinnsätze bis 11 · Auswahl aus 10 Spielen", upc=DOPPEL_UPC, extra=DOPPEL_INFO)
 EINZEL_UPC = "".join(f'<li><b>Spieltag {n}</b><span>{d}</span><em>geplant</em></li>' for n,d in ((4,"Sa 31.07."),(5,"Sa 28.08."),(6,"Sa 25.09.")))
 EINZEL_INFO = """<div class="grid2 four" style="margin-top:36px">
 <div class="feat reveal"><div class="ic">📅</div><h3>Termine 2027 (geplant)</h3><p>Hauptrunde jeweils am letzten Samstag im Monat:<br><b>24.04. · 29.05. · 26.06. · 31.07. · 28.08. · 25.09.</b><br>Finaltag: <b>Sa 02.10.2027</b><br>Bei Regen weichen wir auf den Sonntag am selben Wochenende aus. Die Uhrzeit folgt.</p></div>
