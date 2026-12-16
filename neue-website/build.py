@@ -438,38 +438,34 @@ def standings(matches, dupr):
     for t1,t2,sets in matches:
         w1,w2 = sets_won(sets); d1 = sum(x-y for x,y in sets)
         for names,won,d in ((t1,w1>w2,d1),(t2,w2>w1,-d1)):
-            for n in names:
-                r = st.setdefault(n,[0,0,0]); r[0]+=1; r[1]+=1 if won else 0; r[2]+=d
+            r = st.setdefault(tuple(names),[0,0,0]); r[0]+=1; r[1]+=1 if won else 0; r[2]+=d
     rows = sorted(st.items(), key=lambda kv:(-kv[1][1],-kv[1][2],kv[0]))
-    return [(n,sp,sg,2*sg,d,dupr[n]) for n,(sp,sg,d) in rows]
-def table(rows):
+    return [(list(n),sp,sg,2*sg,d,[dupr[x] for x in n]) for n,(sp,sg,d) in rows]
+def table(rows, first="Spieler:in"):
     body = ""
-    for i,(n,sp,sg,pk,d,du) in enumerate(rows,1):
+    for i,(ns,sp,sg,pk,d,du) in enumerate(rows,1):
         diff = f"+{d}" if d>0 else (f"−{abs(d)}" if d<0 else "0")
-        body += f'<tr class="{"top" if i<=3 else ""}"><td><b class="rk">{i}</b></td><td><span class="lg-pn">{pl(n,HUES[n])}{n}</span></td><td>{sp}</td><td>{sg}</td><td><b>{pk}</b></td><td>{diff}</td><td>{du}</td></tr>'
-    return f'<div class="lg-tw"><table class="lg-table"><thead><tr><th>#</th><th>Spieler:in</th><th title="Spiele">Sp</th><th title="Siege">S</th><th title="Punkte: 2 pro Sieg">Pkt</th><th title="Punktedifferenz">Diff</th><th>DUPR</th></tr></thead><tbody>{body}</tbody></table></div><p class="lg-leg">Sp = Spiele · S = Siege · Pkt = Punkte (2 pro Sieg) · Diff = Punktedifferenz</p>'
+        avs = "".join(pl(n,HUES[n]) for n in ns)
+        names = "<br>".join(ns); dus = "<br>".join(du)
+        body += f'<tr class="{"top" if i<=3 else ""}"><td><b class="rk">{i}</b></td><td><span class="lg-pn"><span class="avs">{avs}</span><span class="lg-nm">{names}</span></span></td><td>{sp}</td><td>{sg}</td><td><b>{pk}</b></td><td>{diff}</td><td class="lg-du">{dus}</td></tr>'
+    return f'<div class="lg-tw"><table class="lg-table"><thead><tr><th>#</th><th>{first}</th><th title="Spiele">Sp</th><th title="Siege">S</th><th title="Punkte: 2 pro Sieg">Pkt</th><th title="Punktedifferenz">Diff</th><th>DUPR</th></tr></thead><tbody>{body}</tbody></table></div><p class="lg-leg">Sp = Spiele · S = Siege · Pkt = Punkte (2 pro Sieg) · Diff = Punktedifferenz</p>'
 def upcoming():
     return "".join(f'<li><b>Spieltag {n}</b><span>{m}</span><em>Termin folgt</em></li>' for n,m in ((4,"April"),(5,"Mai"),(6,"Juni")))
-def liga_block(eyebrow, h2, intro, days, dupr):
+def liga_block(eyebrow, h2, intro, days, dupr, first="Spieler:in"):
     allm = [m for d in days for m in d]
     last = "".join(match_html(m) for m in days[-1])
     return f"""<section style="padding-top:0"><div class="wrap"><div class="head"><p class="eyebrow">{eyebrow}</p><h2>{h2}</h2><p>{intro}</p></div>
 <div class="lg-board reveal">
 <div class="lg-card"><span class="lg-rib">Beispieldaten</span><h3>Letzter Spieltag</h3><p class="lg-sub">Spieltag 3 · März</p><p class="lg-leg" style="margin:-8px 0 14px">Zwei Gewinnsätze bis 11</p>{last}
 <h3 style="margin-top:26px">Nächste Spieltage</h3><ul class="lg-up">{upcoming()}</ul></div>
-<div class="lg-card"><span class="lg-rib">Beispieldaten</span><h3>Tabelle</h3><p class="lg-sub">Stand nach Spieltag 3</p>{table(standings(allm,dupr))}</div>
+<div class="lg-card"><span class="lg-rib">Beispieldaten</span><h3>Tabelle</h3><p class="lg-sub">Stand nach Spieltag 3</p>{table(standings(allm,dupr),first)}</div>
 </div></div></section>"""
 R = lambda *x: list(x)
+T1=["Lena B.","Sarah W."];T2=["Tom R.","Clara D."];T3=["Mia S.","Felix H."];T4=["Nina P.","Ben L."];T5=["Jonas K.","Lara H."];T6=["Paul M.","Kai O."]
 DOPPEL_DAYS = [
- [(["Lena B.","Tom R."],["Mia S.","Jonas K."],[(11,6),(11,9)]),
-  (["Sarah W.","Felix H."],["Nina P.","Paul M."],[(9,11),(11,8),(8,11)]),
-  (["Clara D.","Ben L."],["Lara H.","Kai O."],[(11,7),(11,5)])],
- [(["Lena B.","Mia S."],["Sarah W.","Nina P."],[(11,8),(11,6)]),
-  (["Tom R.","Felix H."],["Clara D.","Lara H."],[(7,11),(11,9),(9,11)]),
-  (["Jonas K.","Paul M."],["Ben L.","Kai O."],[(11,4),(11,8)])],
- [(["Lena B.","Sarah W."],["Tom R.","Clara D."],[(11,9),(8,11),(11,7)]),
-  (["Mia S.","Felix H."],["Nina P.","Ben L."],[(6,11),(11,9),(7,11)]),
-  (["Jonas K.","Lara H."],["Paul M.","Kai O."],[(11,6),(11,8)])]]
+ [(T1,T6,[(11,5),(11,7)]),(T2,T5,[(9,11),(11,8),(8,11)]),(T3,T4,[(11,9),(11,6)])],
+ [(T1,T5,[(11,8),(9,11),(11,6)]),(T4,T6,[(11,4),(11,7)]),(T2,T3,[(11,6),(11,9)])],
+ [(T1,T4,[(11,9),(11,8)]),(T3,T5,[(8,11),(11,7),(11,9)]),(T2,T6,[(11,5),(11,3)])]]
 DOPPEL_DUPR = {"Lena B.":"3.84","Tom R.":"3.62","Mia S.":"3.55","Jonas K.":"3.49","Sarah W.":"3.37","Felix H.":"3.30","Nina P.":"3.41","Paul M.":"3.26","Clara D.":"3.33","Ben L.":"3.21","Lara H.":"3.12","Kai O.":"2.98"}
 EINZEL_DAYS = [
  [(["Max T."],["Julia F."],[(11,5),(11,8)]),(["David N."],["Emma G."],[(11,8),(9,11),(11,6)]),(["Leon A."],["Sophie V."],[(7,11),(9,11)]),(["Noah E."],["Hannah C."],[(11,9),(11,9)])],
@@ -477,13 +473,13 @@ EINZEL_DAYS = [
  [(["Max T."],["Emma G."],[(11,7),(11,9)]),(["David N."],["Hannah C."],[(11,5),(11,8)]),(["Julia F."],["Sophie V."],[(8,11),(11,9),(11,8)]),(["Noah E."],["Leon A."],[(11,9),(7,11),(11,8)])]]
 EINZEL_DUPR = {"Max T.":"3.92","Julia F.":"3.80","David N.":"3.66","Emma G.":"3.52","Leon A.":"3.41","Sophie V.":"3.29","Noah E.":"3.12","Hannah C.":"3.01"}
 DOPPEL = liga_block("Doppelliga","Doppelliga: alle zusammen an einem Tag.",
-  "Frauen, Männer und Mixed spielen gemeinsam in einer Liga. Jede und jeder kann mitmachen. Gespielt wird nach DUPR, alle Ergebnisse werden in DUPR eingetragen. Der Spieltag ist immer an einem festen Tag im Monat. Weitere Infos folgen im Februar 2027.",
-  DOPPEL_DAYS, DOPPEL_DUPR)
+  "Ihr spielt als festes Team: Frauen-, Männer- und Mixed-Teams treten gemeinsam in einer Liga an. Jede und jeder kann mitmachen. Gespielt wird nach DUPR, alle Ergebnisse werden in DUPR eingetragen. Der Spieltag ist immer an einem festen Tag im Monat. Weitere Infos folgen im Februar 2027.",
+  DOPPEL_DAYS, DOPPEL_DUPR, "Team")
 EINZEL = liga_block("Einzelliga","Einzelliga: du gegen den Rest.",
   "Du meldest dich allein an und spielst im Einzel. Auch hier zählt DUPR, alle Ergebnisse werden dort eingetragen. Der Spieltag ist ebenfalls immer an einem festen Tag im Monat. Weitere Infos folgen im Februar 2027.",
   EINZEL_DAYS, EINZEL_DUPR)
 lg_faq = [("Wann startet die Liga?","Die Liga ist für 2027 geplant. Genaue Termine und Infos geben wir im Februar 2027 bekannt."),
-  ("Wer kann in der Doppelliga mitspielen?","Alle. Frauen, Männer und Mixed spielen gemeinsam in einer Liga."),
+  ("Wer kann in der Doppelliga mitspielen?","Alle. Ihr spielt als festes Zweier-Team, Frauen-, Männer- und Mixed-Teams treten gemeinsam in einer Liga an."),
   ("Wie funktioniert die Einzelliga?","Du meldest dich einzeln an und spielst im Einzel. Weitere Details folgen im Februar 2027."),
   ("Was ist DUPR?","DUPR ist ein Wertungssystem für Pickleball. In unserer Liga werden alle Ergebnisse in DUPR eingetragen. Wie genau die Anmeldung dafür abläuft, teilen wir mit den weiteren Infos mit."),
   ("Wie wird gespielt?","Geplant sind zwei Gewinnsätze bis 11. Für die Tabelle gibt es 2 Punkte pro Sieg. Alle Details folgen im Februar 2027."),
@@ -499,7 +495,7 @@ lg_form = f"""<section class="dark" id="interesse"><div class="wrap" style="max-
 <div class="wnav"><button type="submit" class="btn lime">Ich bin dabei</button></div>
 <p class="vnote" style="margin-top:14px">Beim Absenden öffnet sich dein E-Mail-Programm mit einer vorbereiteten Nachricht an uns. Wir nutzen deine Angaben nur, um dich über die Liga zu informieren. Mehr dazu in der <a href="/datenschutz" style="color:#fff">Datenschutzerklärung</a>.</p>
 <div id="ldone" class="notice" hidden><b>Fast geschafft!</b>Dein E-Mail-Programm öffnet sich. Falls nicht, schick uns den Text bitte an <a id="lmail" href="#"></a>.<br><button type="button" class="btn sm ghost" id="lcopy" style="margin-top:12px">Text kopieren</button></div></form></div></section>"""
-lg_facts = [("🎯","DUPR-Wertung","Alle Ergebnisse werden in DUPR eingetragen."),("📅","Fester Spieltag","Einmal im Monat, immer am selben Tag."),("🤝","Für alle offen","Doppel: Frauen, Männer und Mixed gemeinsam in einer Liga."),("👤","Auch im Einzel","In der Einzelliga meldest du dich allein an.")]
+lg_facts = [("🎯","DUPR-Wertung","Alle Ergebnisse werden in DUPR eingetragen."),("📅","Fester Spieltag","Einmal im Monat, immer am selben Tag."),("🤝","Für alle offen","Doppel im festen Team: Frauen, Männer und Mixed gemeinsam in einer Liga."),("👤","Auch im Einzel","In der Einzelliga meldest du dich allein an.")]
 lg_body = f"""<section class="page-hero"><div class="wrap split"><div><p class="crumbs"><a href="/">Start</a> / Events / Liga 2027</p>
 <p class="lg-badge"><i></i>Entwurf · Start 2027</p><h1>Die Piba-Liga kommt.</h1>
 <p class="lead">2027 starten wir bei uns in Neumarkt einen Ligabetrieb: eine Doppelliga für alle und eine Einzelliga. Gespielt wird nach DUPR, an einem festen Spieltag im Monat. Weitere Infos folgen im Februar 2027.</p>
