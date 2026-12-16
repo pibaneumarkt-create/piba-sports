@@ -54,7 +54,8 @@ EVENTS = [("🏢","Firmenevents","Teambuilding & Firmenfeiern","/firmenevents"),
           ("🎂","Geburtstage","Feiern auf den Courts","/geburtstage"),
           ("🏆","Turniere","Turniere & Anmeldung","/turniere"),
           ("☀️","Feriencamps","Pickleball-Camps für Kinder","/feriencamps"),
-          ("🥐","Pickleball & Brunch","Spielen und gemeinsam genießen","/pickleball-brunch")]
+          ("🥐","Pickleball & Brunch","Spielen und gemeinsam genießen","/pickleball-brunch"),
+          ("🏅","Liga 2027","Doppel- und Einzelliga mit DUPR","/liga")]
 e = html.escape
 ADDR = f'{C["street"]}, {C["zip"]} {C["city"]}'
 
@@ -123,7 +124,7 @@ def layout(path, title, desc, body, schema=None, noindex=False, dark_footer=True
     nav += '<li class="dd"><button class="ddbtn" aria-expanded="false" aria-haspopup="true">Events <span aria-hidden="true">▾</span></button><ul class="ddmenu">' + "".join(f'<li><a href="{h}"><span class="ddi">{i}</span><span><b>{e(t)}</b><small>{e(d)}</small></span></a></li>' for i,t,d,h in EVENTS) + '</ul></li>'
     nav += "".join(f'<li><a href="{h}">{e(t)}</a></li>' for t, h in NAV[3:])
     ld = ""
-    CR = {"platz-buchen":"Platz buchen","gutschein":"Gutschein","pickleball-lernen":"Pickleball lernen","firmenevents":"Firmenevents","geburtstage":"Geburtstage","turniere":"Turniere","feriencamps":"Feriencamps","pickleball-brunch":"Pickleball & Brunch","kontakt":"Kontakt","ueber-uns":"Über uns","training":"Training","pickleball-nuernberg":"Pickleball Nürnberg","pickleball-regensburg":"Pickleball Regensburg","pickleball-amberg":"Pickleball Amberg","preise":"Preise","mitgliedschaften":"Mitgliedschaften","pickleball-ausruestung":"Pickleball Ausrüstung"}
+    CR = {"platz-buchen":"Platz buchen","gutschein":"Gutschein","pickleball-lernen":"Pickleball lernen","firmenevents":"Firmenevents","geburtstage":"Geburtstage","turniere":"Turniere","feriencamps":"Feriencamps","pickleball-brunch":"Pickleball & Brunch","liga":"Liga 2027","kontakt":"Kontakt","ueber-uns":"Über uns","training":"Training","pickleball-nuernberg":"Pickleball Nürnberg","pickleball-regensburg":"Pickleball Regensburg","pickleball-amberg":"Pickleball Amberg","preise":"Preise","mitgliedschaften":"Mitgliedschaften","pickleball-ausruestung":"Pickleball Ausrüstung"}
     schema = list(schema or [])
     if path in CR:
         schema.append({"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Start","item":C["domain"]+"/"},{"@type":"ListItem","position":2,"name":CR[path],"item":url}]})
@@ -157,13 +158,14 @@ def layout(path, title, desc, body, schema=None, noindex=False, dark_footer=True
 <footer><div class="wrap"><div class="fgrid">
 <div><a class="logo" href="/" style="color:#fff"><span class="wm">PIBA NEUMARKT</span></a>
 <p style="color:#9a9a9a;margin-top:16px;max-width:300px;font-size:15px">Die Outdoor-Pickleball-Anlage in Neumarkt in der Oberpfalz. Bekannt aus Bayern 3, Sat.1, BR24, NN &amp; Mittelbayerische.</p></div>
-<div><h4>Spielen</h4><ul><li><a href="/platz-buchen">Platz buchen</a></li><li><a href="/platz-buchen#open-play">Open Play</a></li><li><a href="/preise">Preise</a></li><li><a href="/mitgliedschaften">Mit Mitgliedschaft spielen</a></li><li><a href="/pickleball-ausruestung">Ausrüstung</a></li><li><a href="/training">Training</a></li><li><a href="/pickleball-lernen">Pickleball lernen</a></li><li><a href="/firmenevents">Firmenevents</a></li><li><a href="/geburtstage">Geburtstage</a></li><li><a href="/turniere">Turniere</a></li><li><a href="/feriencamps">Feriencamps</a></li></ul></div>
+<div><h4>Spielen</h4><ul><li><a href="/platz-buchen">Platz buchen</a></li><li><a href="/platz-buchen#open-play">Open Play</a></li><li><a href="/preise">Preise</a></li><li><a href="/mitgliedschaften">Mit Mitgliedschaft spielen</a></li><li><a href="/pickleball-ausruestung">Ausrüstung</a></li><li><a href="/training">Training</a></li><li><a href="/pickleball-lernen">Pickleball lernen</a></li><li><a href="/firmenevents">Firmenevents</a></li><li><a href="/geburtstage">Geburtstage</a></li><li><a href="/turniere">Turniere</a></li><li><a href="/feriencamps">Feriencamps</a></li><li><a href="/liga">Liga 2027</a></li></ul></div>
 <div><h4>Piba</h4><ul><li><a href="/ueber-uns">Über uns</a></li><li><a href="{C['gutschein_url']}">Gutschein</a></li><li><a href="/kontakt">Kontakt &amp; Anfahrt</a></li><li><a href="{C['app_store']}" rel="noopener">CircleSquare App</a></li>{f'<li><a href="{C["instagram"]}" rel="noopener" target="_blank">Instagram</a></li>' if C['instagram'] else ''}{f'<li><a href="{C["whatsapp_group"]}" rel="noopener" target="_blank">WhatsApp-Community</a></li>' if C['whatsapp_group'] else ''}</ul></div>
 <div><h4>Region</h4><ul><li><a href="/pickleball-nuernberg">Pickleball Nürnberg</a></li><li><a href="/pickleball-regensburg">Pickleball Regensburg</a></li><li><a href="/pickleball-amberg">Pickleball Amberg</a></li></ul><h4 style="margin-top:22px">Besuch uns</h4><p style="color:#e5e5e5;font-size:15px">{C['street']}<br>{C['zip']} {C['city']}<br><br><a href="mailto:{C['email']}">{C['email']}</a>{('<br>'+C['phone']) if C['phone'] else ''}</p></div>
 </div><div class="fbot"><span>© 2026 {C['name']}</span><span><a href="/impressum">Impressum</a> · <a href="/datenschutz">Datenschutz</a></span></div></div></footer>
 <script src="/assets/site.js?v={ASSET_V["js"]}" defer></script>
 {BOOK_JS if 'circlesquare-court-availability' in body else ''}
 {'<script src="/assets/training.js" defer></script>' if 'id="wizard"' in body else ''}
+{'<script src="/assets/liga.js" defer></script>' if 'id="ligaform"' in body else ''}
 </body></html>'''
 
 BOOK_JS = f'''<script src="https://circlesquare.app/ext-scripts/embed.js" type="module"></script>
@@ -414,6 +416,72 @@ def tournaments_page():
         "Pickleball-Turniere in Neumarkt in der Oberpfalz: Volksfest Open und Altstadtfest Open 2027. Infos und Anmeldung bei Piba Neumarkt.",body,[org_schema(),fs])
 tournaments_page()
 
+# ───── LIGA 2027 (Entwurf mit Beispieldaten) ─────
+def av(n, h): return f'<span class="av" style="--h:{h}" aria-hidden="true">{n}</span>'
+def pl(name, h):
+    ini = "".join(w[0] for w in name.replace(".","").split()[:2]).upper()
+    return av(ini, h)
+HUES = {"Lena B.":205,"Tom R.":160,"Mia S.":330,"Jonas K.":30,"Sarah W.":280,"Felix H.":190,"Nina P.":350,"Paul M.":95,"Clara D.":250,"Ben L.":15,
+        "Max T.":210,"Julia F.":320,"David N.":150,"Emma G.":45,"Leon A.":260,"Sophie V.":340,"Noah E.":180,"Hannah C.":20}
+def team(names, win, score):
+    avs = "".join(pl(n, HUES[n]) for n in names)
+    return f'<div class="lg-row{" win" if win else ""}"><span class="avs">{avs}</span><span class="lg-n">{" &amp; ".join(names)}</span><span class="lg-s">{score}</span></div>'
+def match(t1, t2, s1, s2):
+    return f'<div class="lg-m">{team(t1, s1>s2, s1)}{team(t2, s2>s1, s2)}</div>'
+def table(rows):
+    body = ""
+    for i,(n,sp,sg,d,dupr) in enumerate(rows,1):
+        diff = f"+{d}" if d>0 else (f"−{abs(d)}" if d<0 else "0")
+        body += f'<tr class="{"top" if i<=3 else ""}"><td><b class="rk">{i}</b></td><td><span class="lg-pn">{pl(n,HUES[n])}{n}</span></td><td>{sp}</td><td>{sg}</td><td>{diff}</td><td>{dupr}</td></tr>'
+    return f'<div class="lg-tw"><table class="lg-table"><thead><tr><th>#</th><th>Spieler:in</th><th title="Spiele">Sp</th><th title="Siege">S</th><th title="Punktedifferenz">Diff</th><th>DUPR</th></tr></thead><tbody>{body}</tbody></table></div>'
+def upcoming():
+    return "".join(f'<li><b>Spieltag {n}</b><span>{m}</span><em>Termin folgt</em></li>' for n,m in ((4,"April"),(5,"Mai"),(6,"Juni")))
+def liga_block(eyebrow, h2, intro, last, rows):
+    return f"""<section style="padding-top:0"><div class="wrap"><div class="head"><p class="eyebrow">{eyebrow}</p><h2>{h2}</h2><p>{intro}</p></div>
+<div class="lg-board reveal">
+<div class="lg-card"><span class="lg-rib">Beispieldaten</span><h3>Letzter Spieltag</h3><p class="lg-sub">Spieltag 3 · März</p>{last}
+<h3 style="margin-top:26px">Nächste Spieltage</h3><ul class="lg-up">{upcoming()}</ul></div>
+<div class="lg-card"><span class="lg-rib">Beispieldaten</span><h3>Tabelle</h3><p class="lg-sub">Stand nach Spieltag 3</p>{table(rows)}</div>
+</div></div></section>"""
+DOPPEL = liga_block("Doppelliga","Doppelliga: alle zusammen an einem Tag.",
+  "Frauen, Männer und Mixed spielen gemeinsam in einer Liga. Jede und jeder kann mitmachen. Gespielt wird nach DUPR, alle Ergebnisse werden in DUPR eingetragen. Der Spieltag ist immer an einem festen Tag im Monat. Weitere Infos folgen im Februar 2027.",
+  match(["Lena B.","Tom R."],["Mia S.","Jonas K."],11,6)+match(["Sarah W.","Felix H."],["Nina P.","Paul M."],11,9)+match(["Clara D.","Ben L."],["Lena B.","Nina P."],8,11),
+  [("Lena B.",9,8,46,"3.84"),("Tom R.",9,7,31,"3.71"),("Mia S.",9,6,22,"3.55"),("Jonas K.",9,6,12,"3.49"),("Sarah W.",9,5,9,"3.37"),("Felix H.",9,4,-3,"3.30"),("Nina P.",9,3,-14,"3.18"),("Paul M.",9,3,-27,"3.05"),("Clara D.",9,2,-31,"2.97"),("Ben L.",9,1,-45,"2.88")])
+EINZEL = liga_block("Einzelliga","Einzelliga: du gegen den Rest.",
+  "Du meldest dich allein an und spielst im Einzel. Auch hier zählt DUPR, alle Ergebnisse werden dort eingetragen. Der Spieltag ist ebenfalls immer an einem festen Tag im Monat. Weitere Infos folgen im Februar 2027.",
+  match(["Max T."],["Julia F."],11,5)+match(["David N."],["Emma G."],11,8)+match(["Leon A."],["Sophie V."],7,11)+match(["Noah E."],["Hannah C."],11,9),
+  [("Max T.",7,6,38,"3.92"),("Julia F.",7,5,27,"3.80"),("David N.",7,5,18,"3.66"),("Emma G.",7,4,9,"3.52"),("Leon A.",7,3,-5,"3.41"),("Sophie V.",7,2,-17,"3.29"),("Noah E.",7,2,-30,"3.12"),("Hannah C.",7,1,-40,"3.01")])
+lg_faq = [("Wann startet die Liga?","Die Liga ist für 2027 geplant. Genaue Termine und Infos geben wir im Februar 2027 bekannt."),
+  ("Wer kann in der Doppelliga mitspielen?","Alle. Frauen, Männer und Mixed spielen gemeinsam in einer Liga."),
+  ("Wie funktioniert die Einzelliga?","Du meldest dich einzeln an und spielst im Einzel. Weitere Details folgen im Februar 2027."),
+  ("Was ist DUPR?","DUPR ist ein Wertungssystem für Pickleball. In unserer Liga werden alle Ergebnisse in DUPR eingetragen. Wie genau die Anmeldung dafür abläuft, teilen wir mit den weiteren Infos mit."),
+  ("Wann ist der Spieltag?","Der Spieltag ist immer an einem festen Tag im Monat. Welcher Tag das ist, geben wir im Februar 2027 bekannt."),
+  ("Was kostet die Teilnahme?","Das steht noch nicht fest. Wir informieren alle, die ihr Interesse gemeldet haben, sobald es Details gibt.")]
+lg_faq_h = "".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q,a in lg_faq)
+lg_fs = {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in lg_faq]}
+lg_form = f"""<section class="dark" id="interesse"><div class="wrap" style="max-width:820px"><div class="head"><p class="eyebrow">Interesse melden</p><h2>Ich bin dabei.</h2><p>Sag uns, dass du mitspielen willst. Wir melden uns, sobald die Liga steht.</p></div>
+<form id="ligaform" class="wizard" novalidate><p class="wsub" style="margin-bottom:14px">Wofür interessierst du dich?</p>
+<div class="opts"><label class="opt"><input type="checkbox" name="liga" value="Doppelliga"><span><b>Doppelliga</b><small>Frauen, Männer, Mixed</small></span></label><label class="opt"><input type="checkbox" name="liga" value="Einzelliga"><span><b>Einzelliga</b><small>Ich melde mich allein an</small></span></label></div>
+<div class="fields" style="margin-top:22px"><label>Name *<input name="name" autocomplete="name" required></label><label>E-Mail *<input type="email" name="email" autocomplete="email" required></label><label>Telefon (optional)<input type="tel" name="tel" autocomplete="tel"></label><label>DUPR-Wertung (optional)<input name="dupr" inputmode="decimal" placeholder="z. B. 3.2"></label><label class="full">Nachricht (optional)<textarea name="msg" rows="3"></textarea></label></div>
+<p class="werr" id="lerr" role="alert" hidden></p>
+<div class="wnav"><button type="submit" class="btn lime">Ich bin dabei</button></div>
+<p class="vnote" style="margin-top:14px">Beim Absenden öffnet sich dein E-Mail-Programm mit einer vorbereiteten Nachricht an uns. Wir nutzen deine Angaben nur, um dich über die Liga zu informieren. Mehr dazu in der <a href="/datenschutz" style="color:#fff">Datenschutzerklärung</a>.</p>
+<div id="ldone" class="notice" hidden><b>Fast geschafft!</b>Dein E-Mail-Programm öffnet sich. Falls nicht, schick uns den Text bitte an <a id="lmail" href="#"></a>.<br><button type="button" class="btn sm ghost" id="lcopy" style="margin-top:12px">Text kopieren</button></div></form></div></section>"""
+lg_facts = [("🎯","DUPR-Wertung","Alle Ergebnisse werden in DUPR eingetragen."),("📅","Fester Spieltag","Einmal im Monat, immer am selben Tag."),("🤝","Für alle offen","Doppel: Frauen, Männer und Mixed gemeinsam in einer Liga."),("👤","Auch im Einzel","In der Einzelliga meldest du dich allein an.")]
+lg_body = f"""<section class="page-hero"><div class="wrap split"><div><p class="crumbs"><a href="/">Start</a> / Events / Liga 2027</p>
+<p class="lg-badge"><i></i>Entwurf · Start 2027</p><h1>Die Piba-Liga kommt.</h1>
+<p class="lead">2027 starten wir bei uns in Neumarkt einen Ligabetrieb: eine Doppelliga für alle und eine Einzelliga. Gespielt wird nach DUPR, an einem festen Spieltag im Monat. Weitere Infos folgen im Februar 2027.</p>
+<div class="cta-row"><a class="btn" href="#interesse">Ich bin dabei</a><a class="btn ghost" href="#doppel">So könnte es aussehen</a></div></div>
+<img class="photo" src="/assets/images/gruppe-turnier.jpg" width="1800" height="1200" alt="Pickleball-Spielerinnen und -Spieler bei einem Turnier auf den Courts von Piba Neumarkt in Neumarkt" style="aspect-ratio:4/3;object-fit:cover;object-position:center 50%"></div></section>
+<section style="padding-top:0"><div class="wrap"><div class="grid2 four">{"".join(f'<div class="feat reveal"><div class="ic">{i}</div><h3>{t}</h3><p>{d}</p></div>' for i,t,d in lg_facts)}</div>
+<p class="notice" style="margin-top:32px"><b>Noch in Planung:</b>Die Liga steht noch nicht fest. Die Spieltage und Tabellen unten sind <b style="display:inline">Beispieldaten mit erfundenen Namen</b>, damit du siehst, wie es aussehen wird.</p></div></section>
+<div id="doppel"></div>{DOPPEL}<div id="einzel"></div>{EINZEL}{lg_form}
+<section><div class="wrap" style="max-width:860px"><div class="head"><h2>Häufige Fragen zur Liga</h2></div><div class="faq">{lg_faq_h}</div></div></section>"""
+pages["liga"] = layout("liga","Pickleball Liga Neumarkt 2027 | Doppel & Einzel – Piba Neumarkt",
+  "Pickleball-Liga in Neumarkt ab 2027: Doppelliga für alle und Einzelliga, Wertung über DUPR, fester Spieltag im Monat. Jetzt Interesse melden.",
+  lg_body,[org_schema(),lg_fs])
+
+
 event_page("feriencamps",
   "Pickleball Feriencamps für Kinder in Neumarkt | Piba Neumarkt",
   "Pickleball-Feriencamps für Kinder in Neumarkt in der Oberpfalz: spielerisch Pickleball lernen in den Schulferien. Infos und Anfrage.",
@@ -649,7 +717,8 @@ DATENSCHUTZ = """<h1>Datenschutzerklärung</h1>
 <p>Diese Website wird bei Cloudflare, Inc. (101 Townsend St, San Francisco, CA 94107, USA) gehostet. Beim Aufruf der Seite verarbeitet der Hosting-Anbieter technisch notwendige Daten, insbesondere deine IP-Adresse, Datum und Uhrzeit, aufgerufene Seite, Browsertyp und Betriebssystem. Das ist nötig, um die Seite auszuliefern und vor Missbrauch zu schützen.</p>
 <p>Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an einem sicheren und stabilen Betrieb). Eine Übermittlung in die USA kann dabei nicht ausgeschlossen werden. Sie stützt sich auf Standardvertragsklauseln bzw. den Angemessenheitsbeschluss zum EU-US Data Privacy Framework, soweit der Anbieter zertifiziert ist. Mit Cloudflare besteht ein Vertrag zur Auftragsverarbeitung (Data Processing Addendum).</p>
 <h2>3. Kontaktaufnahme</h2>
-<p>Wenn du uns per E-Mail oder Telefon kontaktierst oder eine Anfrage zu Training, Events, Geburtstagen oder Firmenveranstaltungen stellst, verarbeiten wir die Angaben, die du uns mitteilst (zum Beispiel Name, Kontaktdaten, Inhalt der Anfrage), um sie zu beantworten. Auf dieser Website gibt es kein Formular, das Daten an unseren Server sendet: Die Anfrage-Schaltflächen öffnen lediglich dein E-Mail-Programm mit einer vorbereiteten Nachricht, die du selbst abschickst.</p>
+<p>Wenn du uns per E-Mail oder Telefon kontaktierst oder eine Anfrage zu Training, Events, Geburtstagen oder Firmenveranstaltungen stellst oder dein Interesse an unserer Liga meldest, verarbeiten wir die Angaben, die du uns mitteilst (zum Beispiel Name, Kontaktdaten, Inhalt der Anfrage), um sie zu beantworten. Auf dieser Website gibt es kein Formular, das Daten an unseren Server sendet: Die Anfrage-Schaltflächen öffnen lediglich dein E-Mail-Programm mit einer vorbereiteten Nachricht, die du selbst abschickst.</p>
+<p>Meldest du dein Interesse an der Liga, nutzen wir deine Angaben nur, um dich über Start, Termine und Anmeldung zu informieren. Du kannst jederzeit verlangen, dass wir sie löschen.</p>
 <p>Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO, wenn die Anfrage mit einem Vertrag zusammenhängt, sonst Art. 6 Abs. 1 lit. f DSGVO. Wir löschen die Daten, sobald sie für den Zweck nicht mehr erforderlich sind und keine gesetzlichen Aufbewahrungspflichten entgegenstehen.</p>
 <h2>4. Platzbuchung, Open Play und Gutscheine (CircleSquare)</h2>
 <p>Buchungen und Gutscheinkäufe laufen über das Buchungssystem von CircleSquare. Betreiber von CircleSquare ist die KreisViereck UG (haftungsbeschränkt), c/o PBC Center, Großbeerenstraße 2-10, 12107 Berlin. Auf der Seite „Platz buchen“ wird dafür ein Skript von circlesquare.app geladen. Dabei wird deine IP-Adresse an CircleSquare übertragen. Bei einer Buchung oder einem Gutscheinkauf werden die dafür nötigen Daten dort verarbeitet, zum Beispiel Name, E-Mail-Adresse, gebuchter Termin und Zahlungsinformationen. Zahlungen werden laut der Datenschutzerklärung von CircleSquare über externe Zahlungsdienste wie Stripe, PayPal sowie Apple Pay und Google Pay abgewickelt. Diese sind jeweils eigene Verantwortliche für die Zahlungsdaten.</p>
